@@ -567,11 +567,18 @@ class TransactionNotifier extends StateNotifier<TransactionState> {
       final newSpecialType =
           specialType ?? existing.specialType ?? TransactionSpecialType.none;
       // Regular/subscription/repetitive are always paid; only upcoming/credit/debt
-      // can be unpaid (mirrors addTransactionFull).
+      // can be unpaid (mirrors addTransactionFull). The exception is a payment
+      // whose schedule asks first: it is waiting to be confirmed, and editing it
+      // must not count money that has not moved.
+      final isAwaitingConfirmation =
+          !existing.isPaid &&
+          existing.transactionType == TransactionPolicy.recurringInstanceType &&
+          newSpecialType == existing.specialType;
       final effectiveIsPaid =
-          newSpecialType == TransactionSpecialType.none ||
-              newSpecialType == TransactionSpecialType.repetitive ||
-              newSpecialType == TransactionSpecialType.subscription
+          !isAwaitingConfirmation &&
+              (newSpecialType == TransactionSpecialType.none ||
+                  newSpecialType == TransactionSpecialType.repetitive ||
+                  newSpecialType == TransactionSpecialType.subscription)
           ? true
           : (isPaid ?? existing.isPaid);
       final newOriginalDueDate = originalDueDate ?? existing.originalDueDate;

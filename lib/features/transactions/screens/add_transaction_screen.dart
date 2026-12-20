@@ -163,6 +163,10 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   DateTime? _subscriptionEndDate;
   bool _subscriptionAskFirst = false;
 
+  /// The schedule's own setting when the form opened, or null until it is
+  /// read. Saving writes the switch back only when it was really moved.
+  bool? _loadedAskFirst;
+
   // Transfer specific
   String? _fromWalletId;
   String? _toWalletId;
@@ -439,15 +443,25 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       // For subscription/repetitive, restore the recurring schedule from its config.
       if (_specialType == TransactionSpecialType.subscription ||
           _specialType == TransactionSpecialType.repetitive) {
-        final config = await ref
-            .read(recurringServiceProvider)
-            .getRecurringConfigByBaseTransactionId(t.id);
+        // A payment the schedule produced points at it; the entry the schedule
+        // started from is pointed at instead.
+        final scheduleId = _isScheduledOccurrence(t)
+            ? t.recurringConfigId
+            : null;
+        final config = scheduleId != null
+            ? await ref
+                  .read(databaseProvider)
+                  .findRecurringConfigById(scheduleId)
+            : await ref
+                  .read(recurringServiceProvider)
+                  .getRecurringConfigByBaseTransactionId(t.id);
         if (config != null && mounted) {
           setState(() {
             _subscriptionFrequency = config.reoccurrence;
             _subscriptionPeriodLength = config.periodLength;
             _subscriptionEndDate = config.endDate;
             _subscriptionAskFirst = !config.autoPay;
+            _loadedAskFirst = _subscriptionAskFirst;
           });
         }
       }
@@ -722,7 +736,14 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   : null,
             );
       } else if (_isEditing) {
-        final isPaid = !_specialType.startsUnpaid;
+        // An edit does not pay a waiting payment, nor unpay a paid one. Only
+        // turning the entry into another kind decides that afresh.
+        final existing = widget.existingTransaction!;
+        final isPaid =
+            _specialType ==
+                (existing.specialType ?? TransactionSpecialType.none)
+            ? existing.isPaid
+            : !_specialType.startsUnpaid;
         // Loan types override isIncome for correct balance direction (same as add).
         final bool effectiveIsIncome;
         if (_specialType == TransactionSpecialType.credit) {
@@ -928,8 +949,23 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     // record what was really charged this month, say — changes this one entry.
     // Treating it as the start of a schedule of its own created a second
     // schedule beside the first, and every later month came in twice.
-    if (_isScheduledOccurrence(widget.existingTransaction)) return;
+    //
+    // The one thing it does share with its schedule is whether to ask first,
+    // because this is where someone looks for it after a wrong amount.
     final recurringService = ref.read(recurringServiceProvider);
+    if (_isScheduledOccurrence(widget.existingTransaction)) {
+      final scheduleId = widget.existingTransaction!.recurringConfigId;
+      if (scheduleId != null &&
+          _loadedAskFirst != null &&
+          _subscriptionAskFirst != _loadedAskFirst) {
+        await recurringService.updateRecurringConfig(
+          configId: scheduleId,
+          autoPay: !_subscriptionAskFirst,
+        );
+        ref.read(subscriptionDashboardProvider.notifier).refresh();
+      }
+      return;
+    }
     final existingConfig = await recurringService
         .getRecurringConfigByBaseTransactionId(transactionId);
     final isRecurringType =
@@ -1788,118 +1824,140 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
             ],
           ),
           const SizedBox(height: 8),
-          // Frequency chips
-          HorizontalChipSelector<String>(
-            items: frequencies,
-            selectedItem: _subscriptionFrequency,
-            labelBuilder: frequencyLabel,
-            colorBuilder: (_) => sectionColor,
-            onSelected: (freq) {
-              setState(() => _subscriptionFrequency = freq);
-            },
-            padding: EdgeInsets.zero,
-          ),
-          const SizedBox(height: 12),
-          // Period stepper
-          Row(
-            children: [
-              Text(
-                L10n.of(context).budgetEvery,
-                style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
-              ),
-              const SizedBox(width: 8),
-              IconButton(
-                onPressed: _subscriptionPeriodLength > 1
-                    ? () => setState(() => _subscriptionPeriodLength--)
-                    : null,
-                icon: Icon(Icons.remove_circle_outline, size: 22),
-                color: AppColors.textSecondary,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              ),
-              Container(
-                width: 36,
-                alignment: Alignment.center,
-                child: Text(
-                  '$_subscriptionPeriodLength',
+          // How often it repeats belongs to the schedule, and is not changed
+          // from one payment it produced.
+          if (!_isScheduledOccurrence(widget.existingTransaction)) ...[
+            // Frequency chips
+            HorizontalChipSelector<String>(
+              items: frequencies,
+              selectedItem: _subscriptionFrequency,
+              labelBuilder: frequencyLabel,
+              colorBuilder: (_) => sectionColor,
+              onSelected: (freq) {
+                setState(() => _subscriptionFrequency = freq);
+              },
+              padding: EdgeInsets.zero,
+            ),
+            const SizedBox(height: 12),
+            // Period stepper
+            Row(
+              children: [
+                Text(
+                  L10n.of(context).budgetEvery,
                   style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.textPrimary,
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
                   ),
                 ),
-              ),
-              IconButton(
-                onPressed: _subscriptionPeriodLength < 365
-                    ? () => setState(() => _subscriptionPeriodLength++)
-                    : null,
-                icon: Icon(Icons.add_circle_outline, size: 22),
-                color: AppColors.textSecondary,
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
-              ),
-              const SizedBox(width: 4),
-              Text(
-                periodUnit(_subscriptionFrequency),
-                style: TextStyle(fontSize: 14, color: AppColors.textSecondary),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          // End date
-          GestureDetector(
-            onTap: () async {
-              final date = await showDatePicker(
-                context: context,
-                initialDate:
-                    _subscriptionEndDate ??
-                    DateTime.now().add(const Duration(days: 365)),
-                firstDate: DateTime.now(),
-                lastDate: DateTime.now().add(const Duration(days: 3650)),
-              );
-              if (date != null) {
-                setState(() => _subscriptionEndDate = date);
-              }
-            },
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              decoration: BoxDecoration(
-                color: sectionColor.withValues(alpha: 0.05),
-                borderRadius: BorderRadius.circular(10),
-                border: Border.all(color: sectionColor.withValues(alpha: 0.2)),
-              ),
-              child: Row(
-                children: [
-                  Icon(Icons.event, size: 18, color: AppColors.textMuted),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      _subscriptionEndDate != null
-                          ? L10n.of(context).txnEndsOn(
-                              '${_subscriptionEndDate!.day}/${_subscriptionEndDate!.month}/${_subscriptionEndDate!.year}',
-                            )
-                          : L10n.of(context).txnNoEndDate,
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: _subscriptionEndDate != null
-                            ? AppColors.textPrimary
-                            : AppColors.textMuted,
-                      ),
+                const SizedBox(width: 8),
+                IconButton(
+                  onPressed: _subscriptionPeriodLength > 1
+                      ? () => setState(() => _subscriptionPeriodLength--)
+                      : null,
+                  icon: Icon(Icons.remove_circle_outline, size: 22),
+                  color: AppColors.textSecondary,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 32,
+                    minHeight: 32,
+                  ),
+                ),
+                Container(
+                  width: 36,
+                  alignment: Alignment.center,
+                  child: Text(
+                    '$_subscriptionPeriodLength',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.textPrimary,
                     ),
                   ),
-                  if (_subscriptionEndDate != null)
-                    GestureDetector(
-                      onTap: () => setState(() => _subscriptionEndDate = null),
-                      child: Icon(
-                        Icons.clear,
-                        size: 18,
-                        color: AppColors.textMuted,
+                ),
+                IconButton(
+                  onPressed: _subscriptionPeriodLength < 365
+                      ? () => setState(() => _subscriptionPeriodLength++)
+                      : null,
+                  icon: Icon(Icons.add_circle_outline, size: 22),
+                  color: AppColors.textSecondary,
+                  padding: EdgeInsets.zero,
+                  constraints: const BoxConstraints(
+                    minWidth: 32,
+                    minHeight: 32,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  periodUnit(_subscriptionFrequency),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            // End date
+            GestureDetector(
+              onTap: () async {
+                final date = await showDatePicker(
+                  context: context,
+                  initialDate:
+                      _subscriptionEndDate ??
+                      DateTime.now().add(const Duration(days: 365)),
+                  firstDate: DateTime.now(),
+                  lastDate: DateTime.now().add(const Duration(days: 3650)),
+                );
+                if (date != null) {
+                  setState(() => _subscriptionEndDate = date);
+                }
+              },
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 10,
+                ),
+                decoration: BoxDecoration(
+                  color: sectionColor.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: sectionColor.withValues(alpha: 0.2),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.event, size: 18, color: AppColors.textMuted),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        _subscriptionEndDate != null
+                            ? L10n.of(context).txnEndsOn(
+                                '${_subscriptionEndDate!.day}/${_subscriptionEndDate!.month}/${_subscriptionEndDate!.year}',
+                              )
+                            : L10n.of(context).txnNoEndDate,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: _subscriptionEndDate != null
+                              ? AppColors.textPrimary
+                              : AppColors.textMuted,
+                        ),
                       ),
                     ),
-                ],
+                    if (_subscriptionEndDate != null)
+                      GestureDetector(
+                        onTap: () =>
+                            setState(() => _subscriptionEndDate = null),
+                        child: Icon(
+                          Icons.clear,
+                          size: 18,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
-          ),
+          ],
           // The sheet behind this is a painted DecoratedBox, which would hide
           // the tile's ink; a transparent Material gives it its own surface.
           Material(
