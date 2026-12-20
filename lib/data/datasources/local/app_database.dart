@@ -2183,6 +2183,27 @@ class AppDatabase extends _$AppDatabase {
             ..where((t) => t.deletedAt.isNull()))
           .get();
 
+  /// The latest payment of a schedule that was recorded in another currency,
+  /// counting the entry the schedule started from.
+  Future<Transaction?> findLastForeignInSchedule(
+    String recurringConfigId,
+  ) async {
+    final config = await findRecurringConfigById(recurringConfigId);
+    return (select(transactions)
+          ..where(
+            (t) => config == null
+                ? t.recurringConfigId.equals(recurringConfigId)
+                : t.recurringConfigId.equals(recurringConfigId) |
+                      t.id.equals(config.baseTransactionId),
+          )
+          ..where((t) => t.counterCurrency.isNotNull())
+          ..where((t) => t.counterAmount.isBiggerThanValue(0))
+          ..where((t) => t.deletedAt.isNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.date)])
+          ..limit(1))
+        .getSingleOrNull();
+  }
+
   /// Scheduled payments that have fallen due and are waiting for the user to
   /// confirm or skip them — written by a schedule that asks first.
   Future<List<Transaction>> getPaymentsAwaitingConfirmation() =>

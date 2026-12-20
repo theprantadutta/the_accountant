@@ -13,7 +13,12 @@ import 'package:the_accountant/core/utils/number_formatter.dart';
 import 'package:the_accountant/data/datasources/local/app_database.dart';
 import 'package:the_accountant/features/recurring/domain/scheduled_payment.dart';
 import 'package:the_accountant/features/settings/providers/settings_provider.dart';
+import 'package:the_accountant/data/datasources/local/database_provider.dart';
 import 'package:the_accountant/features/transactions/providers/upcoming_provider.dart';
+import 'package:the_accountant/features/transactions/services/foreign_amount_service.dart';
+import 'package:the_accountant/features/transactions/widgets/confirm_payment_dialog.dart';
+import 'package:the_accountant/features/wallets/providers/wallet_provider.dart'
+    show walletProvider;
 import 'package:the_accountant/shared/widgets/shimmer_loading.dart';
 import 'package:the_accountant/features/categories/providers/category_provider.dart'
     as cat_provider;
@@ -538,13 +543,26 @@ class _UpcomingTransactionsScreenState
   /// a bill that came in higher — is corrected here rather than recorded
   /// wrong and fixed later.
   void _markAsPaid(Transaction transaction) async {
-    final charged = await _askAmountCharged(transaction);
-    if (charged == null || !mounted) return;
+    final suggested = await ForeignAmountService(
+      ref.read(databaseProvider),
+    ).suggestionFor(transaction);
+    if (!mounted) return;
+    final confirmed = await showConfirmPaymentDialog(
+      context,
+      transaction: transaction,
+      wallets: ref.read(walletProvider).wallets,
+      initialForeign: suggested,
+    );
+    if (confirmed == null || !mounted) return;
 
-    final changed = charged != transaction.amount;
+    final changed = confirmed.amount != transaction.amount;
     await ref
         .read(upcomingProvider.notifier)
-        .markAsPaid(transaction.id, amount: changed ? charged : null);
+        .markAsPaid(
+          transaction.id,
+          amount: changed ? confirmed.amount : null,
+          foreign: confirmed.foreign,
+        );
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -559,56 +577,18 @@ class _UpcomingTransactionsScreenState
                   .markAsUnpaid(
                     transaction.id,
                     amount: changed ? transaction.amount : null,
+                    foreign: transaction.counterCurrency == null
+                        ? null
+                        : ForeignAmount(
+                            currency: transaction.counterCurrency!,
+                            amount: transaction.counterAmount ?? 0,
+                          ),
                   );
             },
           ),
         ),
       );
     }
-  }
-
-  /// The amount charged, in minor units, or null if the user backed out.
-  Future<int?> _askAmountCharged(Transaction transaction) {
-    final controller = TextEditingController(
-      text: (transaction.amount / 100).toStringAsFixed(2),
-    );
-    int? parse() {
-      final value = double.tryParse(controller.text.trim().replaceAll(',', ''));
-      if (value == null || value <= 0) return null;
-      return (value * 100).round();
-    }
-
-    return showDialog<int>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text(L10n.of(context).txConfirmPayment),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: L10n.of(context).txAmountCharged,
-          ),
-          onSubmitted: (_) {
-            final amount = parse();
-            if (amount != null) Navigator.of(context).pop(amount);
-          },
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: Text(L10n.of(context).actionCancel),
-          ),
-          FilledButton(
-            onPressed: () {
-              final amount = parse();
-              if (amount != null) Navigator.of(context).pop(amount);
-            },
-            child: Text(L10n.of(context).actionConfirm),
-          ),
-        ],
-      ),
-    ).whenComplete(controller.dispose);
   }
 
   void _skipTransaction(Transaction transaction) async {

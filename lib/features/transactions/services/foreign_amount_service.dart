@@ -133,6 +133,25 @@ class ForeignAmountService {
     });
   }
 
+  /// What to suggest for a waiting payment: its own foreign amount, or else the
+  /// one recorded last time on the same schedule.
+  ///
+  /// The fee is not carried over, since a fee is a real charge and must be
+  /// entered each time it happens.
+  Future<ForeignAmount?> suggestionFor(Transaction transaction) async {
+    final source =
+        transaction.counterCurrency != null && transaction.counterAmount != null
+        ? transaction
+        : transaction.recurringConfigId == null
+        ? null
+        : await _db.findLastForeignInSchedule(transaction.recurringConfigId!);
+    if (source == null) return null;
+    return ForeignAmount(
+      currency: source.counterCurrency!,
+      amount: source.counterAmount!,
+    );
+  }
+
   /// The fee charged for [transactionId], if any.
   Future<Transaction?> feeFor(String transactionId) =>
       _db.findFeeForTransfer(transactionId);

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:the_accountant/features/transactions/services/foreign_amount_service.dart';
 import 'package:the_accountant/core/services/wallet_balance_service.dart';
 import 'package:the_accountant/data/datasources/local/app_database.dart';
 import 'package:the_accountant/data/datasources/local/database_provider.dart';
@@ -142,10 +143,19 @@ class UpcomingNotifier extends StateNotifier<UpcomingState> {
   }
 
   /// Mark a transaction as paid, at [amount] when what was charged differs
-  /// from what was expected.
-  Future<void> markAsPaid(String transactionId, {int? amount}) async {
+  /// from what was expected. [foreign] is what it was in another currency.
+  Future<void> markAsPaid(
+    String transactionId, {
+    int? amount,
+    ForeignAmount? foreign,
+  }) async {
     try {
+      final before = await _db.findTransactionById(transactionId);
       await _db.markTransactionAsPaid(transactionId, amount: amount);
+      // After the amount, because the rate is worked out from it.
+      if (foreign != null || before?.counterCurrency != null) {
+        await ForeignAmountService(_db).apply(transactionId, foreign);
+      }
 
       // Update wallet balance — the transaction is now paid so it should
       // affect the wallet balance
@@ -162,13 +172,20 @@ class UpcomingNotifier extends StateNotifier<UpcomingState> {
   }
 
   /// Mark a transaction as unpaid, putting back [amount] if confirming it
-  /// changed what it was for.
-  Future<void> markAsUnpaid(String transactionId, {int? amount}) async {
+  /// changed what it was for, and [foreign] if it had one before.
+  Future<void> markAsUnpaid(
+    String transactionId, {
+    int? amount,
+    ForeignAmount? foreign,
+  }) async {
     try {
       // Read the transaction before marking unpaid to get its current state
       final transaction = await _db.findTransactionById(transactionId);
 
       await _db.markTransactionAsUnpaid(transactionId, amount: amount);
+      if (foreign != null || transaction?.counterCurrency != null) {
+        await ForeignAmountService(_db).apply(transactionId, foreign);
+      }
 
       // Reverse the wallet balance effect — the transaction is no longer paid
       // so its effect on the wallet should be removed
