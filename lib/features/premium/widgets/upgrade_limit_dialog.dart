@@ -72,10 +72,10 @@ class UpgradeLimitDialog extends StatelessWidget {
                 gradient: AppColors.primaryGradient,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.diamond_outlined,
                 size: 36,
-                color: Colors.white,
+                color: AppColors.onAccent,
               ),
             ),
             const SizedBox(height: 20),
@@ -139,7 +139,7 @@ class UpgradeLimitDialog extends StatelessWidget {
                         },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primaryAccent,
-                      foregroundColor: Colors.white,
+                      foregroundColor: AppColors.onAccent,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),

@@ -13,7 +13,6 @@ class PaywallUtils {
     BuildContext context, {
     String? featureName,
     String? customTitle,
-    String? customDescription,
     String? source,
   }) {
     return Navigator.of(context).push<bool>(
@@ -23,7 +22,6 @@ class PaywallUtils {
           triggerFeatureName: featureName,
           source: source,
           customTitle: customTitle,
-          customDescription: customDescription,
         ),
       ),
     );

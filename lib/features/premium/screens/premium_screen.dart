@@ -2,28 +2,26 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:the_accountant/core/services/analytics_service.dart';
+import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/data/models/premium_features.dart';
+import 'package:the_accountant/features/legal/legal_document_viewer.dart';
 import 'package:the_accountant/features/premium/providers/iap_provider.dart';
 import 'package:the_accountant/features/premium/providers/premium_provider.dart';
 import 'package:the_accountant/features/premium/services/iap_service.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 
-/// The paywall: what Premium includes, a plan picker with real store prices,
-/// and a sticky purchase button.
+/// The paywall: the landscape and what Premium does for you, then the plans,
+/// then the questions people ask, with the purchase button always in reach.
 ///
-/// The mock shows lifetime only; the app sells monthly, yearly and lifetime,
-/// so all three stay, picked first and then bought with the button. A plan
-/// the store did not return is never shown.
+/// Every price, saving and per-month figure comes from the store; a plan it
+/// did not return is never shown, and nor is a comparison that needs it.
 class PremiumScreen extends ConsumerStatefulWidget {
   /// Optional name of the feature that triggered this paywall (e.g. "AI Chat").
   final String? triggerFeatureName;
 
   /// Overrides the default heading.
   final String? customTitle;
-
-  /// Overrides the default tagline below the heading.
-  final String? customDescription;
 
   /// Where the paywall was opened from, for Analytics: a fixed tag such as
   /// `settings` or `ai_assistant`. Through the `/premium` route it comes as
@@ -35,7 +33,6 @@ class PremiumScreen extends ConsumerStatefulWidget {
     this.triggerFeatureName,
     this.source,
     this.customTitle,
-    this.customDescription,
   });
 
   @override
@@ -137,127 +134,225 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
 
     PremiumProduct? productFor(String id) =>
         iapState.products.where((p) => p.id == id).firstOrNull;
+    final yearly = productFor(PremiumProductIds.yearly);
+    final monthly = productFor(PremiumProductIds.monthly);
+    final saving = _YearlySaving.of(yearly, monthly);
     final plans = [
+      ?_plan(yearly, l10n, saving: saving),
+      ?_plan(monthly, l10n),
       ?_plan(productFor(PremiumProductIds.lifetime), l10n),
-      ?_plan(productFor(PremiumProductIds.yearly), l10n),
-      ?_plan(productFor(PremiumProductIds.monthly), l10n),
     ];
     final chosen =
         plans.where((p) => p.id == _chosenProductId).firstOrNull ??
-        plans.where((p) => p.id == PremiumProductIds.lifetime).firstOrNull ??
         plans.firstOrNull;
-
     final busy = iapState.isLoading;
-    final cta = !isPremium && chosen != null
-        ? Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SunriseButton(
-                label: chosen.cta,
-                loading: busy && _selectedProductId == chosen.id,
-                onPressed: busy ? null : () => _purchaseProduct(chosen.id),
-              ),
-              const SizedBox(height: 10),
-              Text(
-                chosen.id == PremiumProductIds.lifetime
-                    ? l10n.paywallFootLifetime
-                    : l10n.paywallFootSubscription,
-                textAlign: TextAlign.center,
-                style: SunriseType.label.copyWith(color: c.subtle),
-              ),
-            ],
-          )
-        : null;
 
-    return SunrisePushPage(
-      title: '',
-      close: true,
-      actions: [
-        TextButton(
-          onPressed: busy ? null : _restorePurchases,
-          child: Text(
-            busy ? l10n.paywallProcessing : l10n.paywallRestore,
-            style: SunriseType.rowTitle.copyWith(
-              color: c.accentText,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ],
-      bottom: cta,
-      children: [
-        _Header(
-          isPremium: isPremium,
-          title:
-              widget.customTitle ??
-              (isPremium ? l10n.paywallActiveTitle : l10n.paywallTitle),
-          tagline:
-              widget.customDescription ??
-              (isPremium ? l10n.paywallActiveTagline : l10n.paywallTagline),
-          trigger: !isPremium && widget.triggerFeatureName != null
-              ? l10n.paywallTriggered(widget.triggerFeatureName!)
-              : null,
-        ),
-        const SizedBox(height: 22),
-        if (isPremium) ...[
-          _StatusCard(state: premiumState),
-          const SizedBox(height: SunriseSpace.section),
-        ],
-        _FeatureGrid(unlocked: isPremium),
-        if (!isPremium) ...[
-          const SizedBox(height: 22),
-          _iapBanner(iapState, l10n),
-          for (final p in plans) ...[
-            _PlanCard(
-              plan: p,
-              selected: p.id == chosen?.id,
-              onTap: busy
-                  ? null
-                  : () => setState(() => _chosenProductId = p.id),
-            ),
-            const SizedBox(height: 10),
-          ],
-        ],
-        if (_errorMessage != null) ...[
-          const SizedBox(height: 8),
-          SunriseCard(
-            color: c.tintRose,
-            shadow: false,
-            padding: const EdgeInsets.fromLTRB(14, 10, 4, 10),
-            child: Row(
+    final features = _features(l10n);
+    final info = isPremium
+        ? [
+            _StatusCard(state: premiumState),
+            const SizedBox(height: 22),
+            _heading(l10n.paywallYourBenefits),
+            const SizedBox(height: 14),
+            _Benefits(features, unlocked: true),
+          ]
+        : [
+            if (widget.triggerFeatureName != null) ...[
+              SunrisePill(
+                label: l10n.paywallTriggered(widget.triggerFeatureName!),
+                icon: Symbols.lock_rounded,
+              ),
+              const SizedBox(height: 16),
+            ],
+            _Benefits(features.take(3).toList()),
+            const SizedBox(height: 20),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
               children: [
-                Icon(Symbols.error_rounded, color: c.negative),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    _errorMessage!,
-                    style: SunriseType.label.copyWith(color: c.ink),
+                Expanded(child: _heading(l10n.paywallChoosePlan)),
+                if (yearly?.amount case final amount?) ...[
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Text(
+                      l10n.paywallMonthlyEquivalent(
+                        _money(amount / 12, yearly!.currency),
+                      ),
+                      maxLines: 2,
+                      textAlign: TextAlign.end,
+                      style: SunriseType.caption.copyWith(
+                        color: c.muted,
+                        fontSize: 12,
+                      ),
+                    ),
                   ),
-                ),
-                IconButton(
-                  icon: Icon(Symbols.close_rounded, color: c.subtle, size: 18),
-                  onPressed: () => setState(() => _errorMessage = null),
-                ),
+                ],
               ],
             ),
-          ),
-        ],
-        if (!isPremium) ...[
-          const SizedBox(height: 14),
-          Text(
-            l10n.paywallTerms,
-            textAlign: TextAlign.center,
-            style: SunriseType.caption.copyWith(color: c.faint, fontSize: 11),
-          ),
-        ],
-      ],
+            const SizedBox(height: 10),
+            _iapBanner(iapState, l10n),
+            for (final p in plans) ...[
+              _PlanRow(
+                plan: p,
+                selected: p.id == chosen?.id,
+                onTap: busy
+                    ? null
+                    : () => setState(() => _chosenProductId = p.id),
+              ),
+              const SizedBox(height: 7),
+            ],
+            const SizedBox(height: 7),
+            _Question(
+              l10n.paywallWhatElse,
+              child: _Benefits(features.skip(3).toList()),
+            ),
+            if (saving != null)
+              _Question(
+                l10n.paywallFaqSaveQ,
+                child: _answer(
+                  l10n.paywallFaqSaveA(
+                    _money(saving.monthlyTotal, yearly!.currency),
+                    yearly.price,
+                    _money(saving.saved, yearly.currency),
+                  ),
+                ),
+              ),
+            _Question(
+              l10n.paywallFaqCancelQ,
+              child: _answer(l10n.paywallFaqCancelA),
+            ),
+            const SizedBox(height: 10),
+            Text(
+              l10n.paywallTerms,
+              style: SunriseType.caption.copyWith(color: c.subtle),
+            ),
+          ];
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: c.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: c.base,
+        body: Stack(
+          children: [
+            Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _Sky(
+                          title:
+                              widget.customTitle ??
+                              (isPremium
+                                  ? l10n.paywallHeadlineMember
+                                  : l10n.paywallHeadline),
+                        ),
+                        // The sheet laps over the foot of the mountains.
+                        Transform.translate(
+                          offset: const Offset(0, -19),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              color: c.base,
+                              borderRadius: const BorderRadius.vertical(
+                                top: Radius.circular(22),
+                              ),
+                            ),
+                            child: SunriseContentWidth(
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(
+                                  18,
+                                  18,
+                                  18,
+                                  0,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    ...info,
+                                    const SizedBox(height: 6),
+                                    const _LegalLinks(),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                if (!isPremium && chosen != null)
+                  _Footer(
+                    plan: chosen,
+                    error: _errorMessage,
+                    onClearError: () => setState(() => _errorMessage = null),
+                    loading: busy && _selectedProductId == chosen.id,
+                    onBuy: busy ? null : () => _purchaseProduct(chosen.id),
+                  )
+                else
+                  SizedBox(height: MediaQuery.paddingOf(context).bottom),
+              ],
+            ),
+            Positioned(
+              top: MediaQuery.paddingOf(context).top + 8,
+              left: 12,
+              right: 15,
+              child: Row(
+                children: [
+                  _Haze(
+                    round: true,
+                    onTap: () => Navigator.of(context).maybePop(),
+                    label: MaterialLocalizations.of(context).closeButtonTooltip,
+                    child: const Icon(Symbols.close_rounded, size: 20),
+                  ),
+                  const Spacer(),
+                  _Haze(
+                    onTap: busy ? null : _restorePurchases,
+                    label: l10n.paywallRestorePurchases,
+                    child: Text(
+                      busy
+                          ? l10n.paywallProcessing
+                          : l10n.paywallRestorePurchases,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
-  _Plan? _plan(PremiumProduct? product, L10n l10n) {
+  Widget _heading(String text) => Semantics(
+    header: true,
+    child: Text(
+      text,
+      style: SunriseType.section.copyWith(
+        color: context.sunrise.ink,
+        fontSize: 17,
+      ),
+    ),
+  );
+
+  Widget _answer(String text) => Text(
+    text,
+    style: SunriseType.body.copyWith(
+      color: context.sunrise.muted,
+      fontSize: 14,
+    ),
+  );
+
+  static String _money(double amount, String currency) =>
+      (amount * 100).round().formatCurrency(currency);
+
+  _Plan? _plan(PremiumProduct? product, L10n l10n, {_YearlySaving? saving}) {
     if (product == null) return null;
-    String withTrial(String rest) => product.freeTrial == null
-        ? rest
+    // "7 days free, then billed yearly": only when there is a trial to tell.
+    String? withTrial(String rest) => product.freeTrial == null
+        ? null
         : l10n.paywallTrial(product.freeTrial!, rest);
     return switch (product.id) {
       final id when id == PremiumProductIds.monthly => _Plan(
@@ -275,16 +370,16 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
         period: l10n.paywallPerYear,
         description: withTrial(l10n.paywallYearlyDesc),
         cta: l10n.paywallCtaYearly,
-        badge: l10n.paywallBestValue,
+        badge: saving == null
+            ? null
+            : l10n.paywallSavePercent('${saving.percent}'),
       ),
       _ => _Plan(
         id: product.id,
         title: l10n.premiumLifetime,
         price: product.price,
         period: l10n.paywallOnce,
-        description: l10n.paywallLifetimeDesc,
         cta: l10n.paywallCtaLifetime,
-        badge: l10n.paywallForever,
       ),
     };
   }
@@ -384,14 +479,35 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
   }
 }
 
+/// What a year costs less than twelve months, worked out from the store's own
+/// prices. Null when either is missing, or when yearly would save nothing.
+class _YearlySaving {
+  const _YearlySaving(this.monthlyTotal, this.saved);
+
+  final double monthlyTotal;
+  final double saved;
+
+  int get percent => (saved / monthlyTotal * 100).floor();
+
+  static _YearlySaving? of(PremiumProduct? yearly, PremiumProduct? monthly) {
+    final year = yearly?.amount;
+    final month = monthly?.amount;
+    if (year == null || month == null) return null;
+    if (yearly!.currency != monthly!.currency) return null;
+    final total = month * 12;
+    if (total <= 0 || total - year < total / 100) return null;
+    return _YearlySaving(total, total - year);
+  }
+}
+
 class _Plan {
   const _Plan({
     required this.id,
     required this.title,
     required this.price,
     required this.period,
-    required this.description,
     required this.cta,
+    this.description,
     this.badge,
   });
 
@@ -399,63 +515,174 @@ class _Plan {
   final String title;
   final String price;
   final String period;
-  final String description;
   final String cta;
+
+  /// The free trial, when there is one.
+  final String? description;
   final String? badge;
 }
 
-class _Header extends StatelessWidget {
-  const _Header({
-    required this.isPremium,
-    required this.title,
-    required this.tagline,
-    this.trigger,
-  });
+typedef _Feature = (IconData, String, String);
 
-  final bool isPremium;
+List<_Feature> _features(L10n l10n) => [
+  (
+    Symbols.document_scanner_rounded,
+    l10n.paywallFeatOcr,
+    l10n.paywallFeatOcrSub,
+  ),
+  (Symbols.auto_awesome_rounded, l10n.paywallFeatAi, l10n.paywallFeatAiSub),
+  (
+    Symbols.leaderboard_rounded,
+    l10n.paywallFeatInsights,
+    l10n.paywallFeatInsightsSub,
+  ),
+  (Symbols.cloud_rounded, l10n.paywallFeatSync, l10n.paywallFeatSyncSub),
+  (
+    Symbols.all_inclusive_rounded,
+    l10n.paywallFeatUnlimited,
+    l10n.paywallFeatUnlimitedSub,
+  ),
+  (Symbols.palette_rounded, l10n.paywallFeatThemes, l10n.paywallFeatThemesSub),
+  (Symbols.description_rounded, l10n.paywallFeatPdf, l10n.paywallFeatPdfSub),
+  (
+    Symbols.headphones_rounded,
+    l10n.paywallFeatSupport,
+    l10n.paywallFeatSupportSub,
+  ),
+];
+
+/// The mountains under the promise; the sun comes up once, as it opens.
+class _Sky extends StatelessWidget {
+  const _Sky({required this.title});
+
   final String title;
-  final String tagline;
-  final String? trigger;
 
   @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
-    return Column(
-      children: [
-        Container(
-          width: 84,
-          height: 84,
-          decoration: BoxDecoration(
-            gradient: c.gradient,
-            borderRadius: BorderRadius.circular(26),
-            boxShadow: c.gradientShadow,
+    final top = MediaQuery.paddingOf(context).top;
+    final still = MediaQuery.disableAnimationsOf(context);
+    return DecoratedBox(
+      decoration: alpineSky(c.isDark),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 128,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(begin: still ? 1 : 0, end: 1),
+              duration: const Duration(milliseconds: 900),
+              curve: Curves.easeOutCubic,
+              builder: (_, rise, _) =>
+                  AlpineRange(night: c.isDark, compact: true, rise: rise),
+            ),
           ),
-          child: Icon(
-            isPremium
-                ? Symbols.verified_rounded
-                : Symbols.workspace_premium_rounded,
-            color: c.onFill,
-            size: 44,
-            fill: 1,
+          SunriseContentWidth(
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(20, top + 58, 20, 118),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Symbols.crown_rounded,
+                        size: 18,
+                        color: c.isDark
+                            ? const Color(0xFFE0D6FF)
+                            : const Color(0xFF5836B7),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        'PREMIUM',
+                        style: SunriseType.caption.copyWith(
+                          color: c.isDark
+                              ? const Color(0xFFE0D6FF)
+                              : const Color(0xFF5836B7),
+                          fontSize: 11.5,
+                          letterSpacing: 1.7,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 7),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 300),
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        title,
+                        style: SunriseType.heroTitle.copyWith(
+                          color: c.ink,
+                          fontSize: 26,
+                          height: 1.08,
+                          letterSpacing: -1,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-        const SizedBox(height: 20),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: SunriseType.heroTitle.copyWith(color: c.ink),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          tagline,
-          textAlign: TextAlign.center,
-          style: SunriseType.body.copyWith(color: c.muted, fontSize: 16),
-        ),
-        if (trigger != null) ...[
-          const SizedBox(height: 12),
-          SunrisePill(label: trigger!, icon: Symbols.lock_rounded),
         ],
-      ],
+      ),
+    );
+  }
+}
+
+/// A frosted button on the sky.
+class _Haze extends StatelessWidget {
+  const _Haze({
+    required this.child,
+    required this.onTap,
+    required this.label,
+    this.round = false,
+  });
+
+  final Widget child;
+  final VoidCallback? onTap;
+  final String label;
+  final bool round;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sunrise;
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: label,
+      child: SizedBox(
+        height: 48,
+        width: round ? 48 : null,
+        child: Center(
+          widthFactor: 1,
+          child: SunriseGlass(
+            radius: BorderRadius.circular(28),
+            blur: 18,
+            color: c.surface.withValues(alpha: .62),
+            child: Padding(
+              padding: round
+                  ? const EdgeInsets.all(8)
+                  : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: IconTheme(
+                data: IconThemeData(color: c.ink),
+                child: DefaultTextStyle(
+                  style: SunriseType.label.copyWith(
+                    color: c.ink,
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                  ),
+                  child: child,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -470,33 +697,32 @@ class _StatusCard extends StatelessWidget {
     final l10n = L10n.of(context);
     final c = context.sunrise;
     final days = state.daysRemaining;
-    return GradientCard(
+    final note = state.tier == SubscriptionTier.premiumLifetime
+        ? l10n.paywallLifetimeNever
+        : days != null
+        ? l10n.paywallDaysRemaining(days)
+        : l10n.paywallActiveTagline;
+    return SunriseCard(
+      color: c.tintPeach,
+      shadow: false,
+      padding: const EdgeInsets.all(15),
       child: Row(
         children: [
-          Icon(Symbols.verified_rounded, fill: 1, size: 30, color: c.onFill),
-          const SizedBox(width: 14),
+          IconTile(
+            icon: Symbols.verified_rounded,
+            color: c.onFill,
+            background: c.accent,
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   state.tier.displayName,
-                  style: SunriseType.section.copyWith(color: c.onFill),
+                  style: SunriseType.rowTitle.copyWith(color: c.ink),
                 ),
-                if (state.tier == SubscriptionTier.premiumLifetime)
-                  Text(
-                    l10n.paywallLifetimeNever,
-                    style: SunriseType.label.copyWith(
-                      color: c.onFill.withValues(alpha: .9),
-                    ),
-                  )
-                else if (days != null)
-                  Text(
-                    l10n.paywallDaysRemaining(days),
-                    style: SunriseType.label.copyWith(
-                      color: c.onFill.withValues(alpha: .9),
-                    ),
-                  ),
+                Text(note, style: SunriseType.caption.copyWith(color: c.muted)),
               ],
             ),
           ),
@@ -506,115 +732,56 @@ class _StatusCard extends StatelessWidget {
   }
 }
 
-/// What Premium includes, two to a row.
-class _FeatureGrid extends StatelessWidget {
-  const _FeatureGrid({required this.unlocked});
+class _Benefits extends StatelessWidget {
+  const _Benefits(this.features, {this.unlocked = false});
 
+  final List<_Feature> features;
   final bool unlocked;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = L10n.of(context);
     final c = context.sunrise;
-    final features = [
-      (Symbols.auto_awesome_rounded, l10n.paywallFeatAi, l10n.paywallFeatAiSub),
-      (
-        Symbols.document_scanner_rounded,
-        l10n.paywallFeatOcr,
-        l10n.paywallFeatOcrSub,
-      ),
-      (
-        Symbols.cloud_sync_rounded,
-        l10n.paywallFeatSync,
-        l10n.paywallFeatSyncSub,
-      ),
-      (
-        Symbols.insights_rounded,
-        l10n.paywallFeatInsights,
-        l10n.paywallFeatInsightsSub,
-      ),
-      (
-        Symbols.palette_rounded,
-        l10n.paywallFeatThemes,
-        l10n.paywallFeatThemesSub,
-      ),
-      (
-        Symbols.all_inclusive_rounded,
-        l10n.paywallFeatUnlimited,
-        l10n.paywallFeatUnlimitedSub,
-      ),
-      (
-        Symbols.picture_as_pdf_rounded,
-        l10n.paywallFeatPdf,
-        l10n.paywallFeatPdfSub,
-      ),
-      (
-        Symbols.support_agent_rounded,
-        l10n.paywallFeatSupport,
-        l10n.paywallFeatSupportSub,
-      ),
-    ];
-    Widget tile((IconData, String, String) f) {
-      final (icon, title, sub) = f;
-      // Icon above the words, not beside them. Beside them, an icon and a
-      // check mark left a half-width tile about eighty points for the name,
-      // so "AI assistant" and "PDF reports" broke mid-phrase on a phone.
-      return SunriseCard(
-        radius: 18,
-        padding: const EdgeInsets.fromLTRB(12, 12, 10, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, color: c.accent, size: 22),
-                const Spacer(),
-                if (unlocked)
-                  Icon(
-                    Symbols.check_circle_rounded,
-                    fill: 1,
-                    size: 18,
-                    color: c.positive,
-                  ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: SunriseType.rowTitle.copyWith(color: c.ink),
-            ),
-            Text(
-              sub,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: SunriseType.caption.copyWith(color: c.subtle),
-            ),
-          ],
-        ),
-      );
-    }
-
-    // Pairs, each pair as tall as its taller tile so the grid stays even
-    // when one name wraps and its neighbour does not.
     return Column(
       children: [
-        for (var i = 0; i < features.length; i += 2) ...[
-          if (i > 0) const SizedBox(height: 10),
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: tile(features[i])),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: i + 1 < features.length
-                      ? tile(features[i + 1])
-                      : const SizedBox(),
+        for (final (i, (icon, title, sub)) in features.indexed) ...[
+          if (i > 0) const SizedBox(height: 14),
+          Row(
+            children: [
+              IconTile(
+                icon: icon,
+                color: c.accentText,
+                background: c.tintPeach,
+                size: 36,
+                radius: 12,
+                iconSize: 19,
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: SunriseType.rowTitle.copyWith(color: c.ink),
+                    ),
+                    Text(
+                      sub,
+                      style: SunriseType.caption.copyWith(
+                        color: c.muted,
+                        fontSize: 12.8,
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              if (unlocked)
+                Icon(
+                  Symbols.check_circle_rounded,
+                  fill: 1,
+                  size: 20,
+                  color: c.positive,
+                ),
+            ],
           ),
         ],
       ],
@@ -622,9 +789,9 @@ class _FeatureGrid extends StatelessWidget {
   }
 }
 
-/// One plan: radio, name, description, store price.
-class _PlanCard extends StatelessWidget {
-  const _PlanCard({
+/// One plan on one line: radio, name, saving, store price.
+class _PlanRow extends StatelessWidget {
+  const _PlanRow({
     required this.plan,
     required this.selected,
     required this.onTap,
@@ -643,78 +810,82 @@ class _PlanCard extends StatelessWidget {
       child: Pressable(
         onTap: onTap,
         haptic: true,
+        scale: .985,
         child: AnimatedContainer(
           duration: SunriseMotion.press,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          constraints: const BoxConstraints(minHeight: 53),
+          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 9),
           decoration: BoxDecoration(
-            color: selected ? c.tintOrange : c.surface,
-            borderRadius: SunriseRadius.cardAll,
+            color: selected ? c.tintPeach : c.surface,
+            borderRadius: BorderRadius.circular(15),
             border: Border.all(
-              color: selected ? c.accent : Colors.transparent,
+              color: selected ? c.accent : c.tabBarBorder,
               width: 2,
+              strokeAlign: BorderSide.strokeAlignInside,
             ),
-            boxShadow: selected ? null : c.cardShadow,
           ),
           child: Row(
             children: [
+              // The dot fills from the rim inwards.
               AnimatedContainer(
-                duration: SunriseMotion.press,
-                width: 22,
-                height: 22,
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutBack,
+                width: 18,
+                height: 18,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: selected ? c.accent : Colors.transparent,
-                  border: selected
-                      ? null
-                      : Border.all(color: c.chevron, width: 1.6),
+                  color: c.surface,
+                  border: Border.all(
+                    color: selected ? c.accent : c.subtle,
+                    width: selected ? 5 : 1.5,
+                  ),
                 ),
-                child: selected
-                    ? Icon(
-                        Symbols.check_rounded,
-                        size: 15,
-                        color: c.onFill,
-                        weight: 700,
-                      )
-                    : null,
               ),
-              const SizedBox(width: 14),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // The badge sits above the name rather than beside it.
-                    // Beside it, a badge and a local-currency price left the
-                    // name a few letters on a 360dp phone — "Lif…", and
-                    // nothing at all for the yearly plan.
-                    if (plan.badge != null) ...[
-                      SunrisePill(
-                        label: plan.badge!,
-                        gradient: c.gradient,
-                        fontSize: 10,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 3,
+                    // Wraps rather than squeezing the name, which a badge and
+                    // a long local price did on a 360dp phone.
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 3,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          plan.title,
+                          style: SunriseType.rowTitle.copyWith(
+                            color: c.ink,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
-                    ],
-                    Text(
-                      plan.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: SunriseType.rowTitle.copyWith(
-                        color: c.ink,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
+                        if (plan.badge != null)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: c.accent,
+                              borderRadius: BorderRadius.circular(7),
+                            ),
+                            child: Text(
+                              plan.badge!,
+                              style: SunriseType.caption.copyWith(
+                                color: c.onFill,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                      ],
                     ),
-                    const SizedBox(height: 2),
-                    Text(
-                      plan.description,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: SunriseType.caption.copyWith(color: c.subtle),
-                    ),
+                    if (plan.description != null)
+                      Text(
+                        plan.description!,
+                        style: SunriseType.caption.copyWith(color: c.muted),
+                      ),
                   ],
                 ),
               ),
@@ -723,30 +894,213 @@ class _PlanCard extends StatelessWidget {
               // shrinks to fit before it takes the name's room.
               ConstrainedBox(
                 constraints: BoxConstraints(
-                  maxWidth: MediaQuery.sizeOf(context).width * .36,
+                  maxWidth: MediaQuery.sizeOf(context).width * .4,
                 ),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        plan.price,
-                        style: SunriseType.statValue.copyWith(
-                          color: c.ink,
-                          fontSize: 19,
+                  child: Text.rich(
+                    TextSpan(
+                      text: plan.price,
+                      style: SunriseType.rowTitle.copyWith(
+                        color: c.ink,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      children: [
+                        TextSpan(
+                          text: plan.period.startsWith('/')
+                              ? plan.period
+                              : ' ${plan.period}',
+                          style: SunriseType.caption.copyWith(color: c.muted),
                         ),
-                      ),
-                      Text(
-                        plan.period,
-                        style: SunriseType.caption.copyWith(color: c.subtle),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A question that opens in place.
+class _Question extends StatefulWidget {
+  const _Question(this.title, {required this.child});
+
+  final String title;
+  final Widget child;
+
+  @override
+  State<_Question> createState() => _QuestionState();
+}
+
+class _QuestionState extends State<_Question> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sunrise;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border(top: BorderSide(color: c.divider)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: true,
+            expanded: _open,
+            child: InkWell(
+              onTap: () => setState(() => _open = !_open),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 14),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        widget.title,
+                        style: SunriseType.rowTitle.copyWith(
+                          color: c.ink,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+                    AnimatedRotation(
+                      turns: _open ? .125 : 0,
+                      duration: const Duration(milliseconds: 240),
+                      curve: Curves.easeOutBack,
+                      child: Icon(
+                        Symbols.add_rounded,
+                        size: 20,
+                        color: c.muted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: _open
+                ? Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: widget.child,
+                  )
+                : const SizedBox(width: double.infinity),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LegalLinks extends StatelessWidget {
+  const _LegalLinks();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final c = context.sunrise;
+    Widget link(String title, String asset) => TextButton(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => LegalDocumentViewer(title: title, assetPath: asset),
+        ),
+      ),
+      child: Text(
+        title,
+        style: SunriseType.label.copyWith(color: c.muted, fontSize: 12.5),
+      ),
+    );
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        link(l10n.settingsTermsOfService, 'assets/legal/terms.md'),
+        Text('·', style: SunriseType.label.copyWith(color: c.muted)),
+        link(l10n.settingsPrivacyPolicy, 'assets/legal/privacy.md'),
+      ],
+    );
+  }
+}
+
+/// The purchase button and what it commits you to, always on screen.
+class _Footer extends StatelessWidget {
+  const _Footer({
+    required this.plan,
+    required this.loading,
+    required this.onBuy,
+    required this.error,
+    required this.onClearError,
+  });
+
+  final _Plan plan;
+  final bool loading;
+  final VoidCallback? onBuy;
+  final String? error;
+  final VoidCallback onClearError;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final c = context.sunrise;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: c.surface,
+        border: Border(top: BorderSide(color: c.divider)),
+      ),
+      child: SafeArea(
+        top: false,
+        child: SunriseContentWidth(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(17, 12, 17, 12),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      children: [
+                        Icon(Symbols.error_rounded, color: c.negative),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            error!,
+                            style: SunriseType.label.copyWith(color: c.ink),
+                          ),
+                        ),
+                        IconButton(
+                          icon: Icon(
+                            Symbols.close_rounded,
+                            color: c.muted,
+                            size: 18,
+                          ),
+                          onPressed: onClearError,
+                        ),
+                      ],
+                    ),
+                  ),
+                SunriseButton(
+                  label: '${plan.cta} · ${plan.price}',
+                  loading: loading,
+                  onPressed: onBuy,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  plan.id == PremiumProductIds.lifetime
+                      ? l10n.paywallFootLifetime
+                      : l10n.paywallFootSubscription,
+                  textAlign: TextAlign.center,
+                  style: SunriseType.caption.copyWith(color: c.muted),
+                ),
+              ],
+            ),
           ),
         ),
       ),

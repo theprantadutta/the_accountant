@@ -173,6 +173,19 @@ String displayPriceFor(ProductCommon product) {
   return paid.last.formattedPrice;
 }
 
+/// The recurring price of [product] as a number, for comparing plans, or null
+/// when the store gave none. The same phase [displayPriceFor] shows.
+double? recurringAmountFor(ProductCommon product) {
+  if (product is! ProductSubscriptionAndroid) return product.price;
+
+  final offer = pickAndroidOffer(product);
+  final phases = offer?.pricingPhasesAndroid?.pricingPhaseList ?? const [];
+  final paid = phases.where((p) => p.priceAmountMicros != '0').toList();
+  if (paid.isEmpty) return product.price;
+  final micros = int.tryParse(paid.last.priceAmountMicros);
+  return micros == null ? null : micros / 1000000;
+}
+
 /// The trial length to advertise for [product], or null when there is none.
 String? freeTrialLabelFor(ProductCommon product) {
   if (product is! ProductSubscriptionAndroid) return null;

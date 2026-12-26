@@ -660,6 +660,10 @@ class PremiumProduct {
   /// The recurring price, not the trial price. See [displayPriceFor].
   String get price => displayPriceFor(details);
 
+  /// [price] as a number, and its currency code, for comparing plans.
+  double? get amount => recurringAmountFor(details);
+  String get currency => details.currency;
+
   /// "7 days", when the plan opens with a free trial.
   String? get freeTrial => freeTrialLabelFor(details);
 
