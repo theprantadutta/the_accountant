@@ -9857,4 +9857,28 @@ class L10nSw extends L10n {
 
   @override
   String get subNoEndDate => 'Hakuna tarehe ya mwisho';
+
+  @override
+  String get themeAccentAlpine => 'Milimani';
+
+  @override
+  String get themeDisplayMode => 'Hali ya onyesho';
+
+  @override
+  String get themeColorTheme => 'Mandhari ya rangi';
+
+  @override
+  String get themeSystem => 'Mfumo';
+
+  @override
+  String get themeDefaultLabel => 'Chaguo-msingi';
+
+  @override
+  String get themeReset => 'Weka upya';
+
+  @override
+  String get themeAllIncluded => 'Mandhari zote zimo kwenye Premium';
+
+  @override
+  String get themeNetWorthPreview => 'Onyesho la mandhari kwenye Leo';
 }

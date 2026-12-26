@@ -2668,5 +2668,13 @@
   "subUnitMonth": "{count, plural, =1{महीना} other{महीने}}",
   "subUnitYear": "{count, plural, =1{साल} other{साल}}",
   "subEndsOn": "ख़त्म: {date}",
-  "subNoEndDate": "कोई आख़िरी तारीख़ नहीं"
+  "subNoEndDate": "कोई आख़िरी तारीख़ नहीं",
+  "themeAccentAlpine": "अल्पाइन",
+  "themeDisplayMode": "डिस्प्ले मोड",
+  "themeColorTheme": "रंग थीम",
+  "themeSystem": "सिस्टम",
+  "themeDefaultLabel": "डिफ़ॉल्ट",
+  "themeReset": "रीसेट",
+  "themeAllIncluded": "प्रीमियम में सभी थीम शामिल",
+  "themeNetWorthPreview": "आज स्क्रीन पर थीम का पूर्वावलोकन"
 }

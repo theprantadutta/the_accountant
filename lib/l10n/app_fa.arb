@@ -2668,5 +2668,13 @@
   "subUnitMonth": "{count, plural, =1{ماه} other{ماه}}",
   "subUnitYear": "{count, plural, =1{سال} other{سال}}",
   "subEndsOn": "پایان: {date}",
-  "subNoEndDate": "بدون تاریخ پایان"
+  "subNoEndDate": "بدون تاریخ پایان",
+  "themeAccentAlpine": "آلپاین",
+  "themeDisplayMode": "حالت نمایش",
+  "themeColorTheme": "تم رنگی",
+  "themeSystem": "سیستم",
+  "themeDefaultLabel": "پیش‌فرض",
+  "themeReset": "بازنشانی",
+  "themeAllIncluded": "همه تم‌ها با پریمیوم",
+  "themeNetWorthPreview": "پیش‌نمایش تم در صفحه امروز"
 }

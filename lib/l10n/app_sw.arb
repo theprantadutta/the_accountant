@@ -2668,5 +2668,13 @@
   "subUnitMonth": "{count, plural, =1{mwezi} other{miezi}}",
   "subUnitYear": "{count, plural, =1{mwaka} other{miaka}}",
   "subEndsOn": "Inaisha: {date}",
-  "subNoEndDate": "Hakuna tarehe ya mwisho"
+  "subNoEndDate": "Hakuna tarehe ya mwisho",
+  "themeAccentAlpine": "Milimani",
+  "themeDisplayMode": "Hali ya onyesho",
+  "themeColorTheme": "Mandhari ya rangi",
+  "themeSystem": "Mfumo",
+  "themeDefaultLabel": "Chaguo-msingi",
+  "themeReset": "Weka upya",
+  "themeAllIncluded": "Mandhari zote zimo kwenye Premium",
+  "themeNetWorthPreview": "Onyesho la mandhari kwenye Leo"
 }

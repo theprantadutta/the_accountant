@@ -2668,5 +2668,13 @@
   "subUnitMonth": "{count, plural, =1{bulan} other{bulan}}",
   "subUnitYear": "{count, plural, =1{tahun} other{tahun}}",
   "subEndsOn": "Tamat: {date}",
-  "subNoEndDate": "Tiada tarikh tamat"
+  "subNoEndDate": "Tiada tarikh tamat",
+  "themeAccentAlpine": "Alpine",
+  "themeDisplayMode": "Mod paparan",
+  "themeColorTheme": "Tema warna",
+  "themeSystem": "Sistem",
+  "themeDefaultLabel": "Lalai",
+  "themeReset": "Set semula",
+  "themeAllIncluded": "Semua tema disertakan dengan Premium",
+  "themeNetWorthPreview": "Pratonton tema pada Hari ini"
 }

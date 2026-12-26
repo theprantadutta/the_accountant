@@ -9610,4 +9610,28 @@ class L10nAm extends L10n {
 
   @override
   String get subNoEndDate => 'የማብቂያ ቀን የለም';
+
+  @override
+  String get themeAccentAlpine => 'አልፓይን';
+
+  @override
+  String get themeDisplayMode => 'የማሳያ ሁነታ';
+
+  @override
+  String get themeColorTheme => 'የቀለም ገጽታ';
+
+  @override
+  String get themeSystem => 'ሲስተም';
+
+  @override
+  String get themeDefaultLabel => 'ነባሪ';
+
+  @override
+  String get themeReset => 'ዳግም አስጀምር';
+
+  @override
+  String get themeAllIncluded => 'ሁሉም ገጽታዎች ከፕሪሚየም ጋር ተካትተዋል';
+
+  @override
+  String get themeNetWorthPreview => 'የገጽታው ቅድመ እይታ በዛሬ ገጽ';
 }

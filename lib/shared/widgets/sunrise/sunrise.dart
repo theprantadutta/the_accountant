@@ -6,6 +6,7 @@ export 'package:the_accountant/core/themes/sunrise/sunrise_accent.dart';
 export 'package:the_accountant/core/themes/sunrise/sunrise_colors.dart';
 export 'package:the_accountant/core/themes/sunrise/sunrise_tokens.dart';
 
+export 'alpine_scene.dart';
 export 'cards.dart';
 export 'category_tile.dart';
 export 'controls.dart';

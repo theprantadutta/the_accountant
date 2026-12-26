@@ -9802,4 +9802,28 @@ class L10nFa extends L10n {
 
   @override
   String get subNoEndDate => 'بدون تاریخ پایان';
+
+  @override
+  String get themeAccentAlpine => 'آلپاین';
+
+  @override
+  String get themeDisplayMode => 'حالت نمایش';
+
+  @override
+  String get themeColorTheme => 'تم رنگی';
+
+  @override
+  String get themeSystem => 'سیستم';
+
+  @override
+  String get themeDefaultLabel => 'پیش‌فرض';
+
+  @override
+  String get themeReset => 'بازنشانی';
+
+  @override
+  String get themeAllIncluded => 'همه تم‌ها با پریمیوم';
+
+  @override
+  String get themeNetWorthPreview => 'پیش‌نمایش تم در صفحه امروز';
 }

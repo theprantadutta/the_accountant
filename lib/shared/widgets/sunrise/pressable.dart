@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_tokens.dart';
 
-/// Scales its child to 0.97 while pressed (120ms), the Sunrise press feedback.
+/// Scales its child to 0.97 while pressed (120ms) and springs it back on
+/// release: the press feedback used everywhere.
 ///
 /// Use it instead of an ink ripple on cards, tiles and buttons. A null [onTap]
 /// and [onLongPress] make it inert, with no feedback.
@@ -46,10 +47,12 @@ class _PressableState extends State<Pressable> {
 
   @override
   Widget build(BuildContext context) {
+    // Press: sinks quickly; release: springs back with a slight overshoot so
+    // the tap feels answered rather than just undone.
     final child = AnimatedScale(
       scale: _down ? widget.scale : 1,
-      duration: SunriseMotion.press,
-      curve: Curves.easeOut,
+      duration: _down ? SunriseMotion.press : const Duration(milliseconds: 260),
+      curve: _down ? Curves.easeOut : Curves.easeOutBack,
       child: widget.child,
     );
     if (!_enabled) return child;

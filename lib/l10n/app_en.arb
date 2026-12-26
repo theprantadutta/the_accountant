@@ -8757,5 +8757,13 @@
   "subNoEndDate": "No end date",
   "@subNoEndDate": {
     "description": "Subscription has no end date."
-  }
+  },
+  "themeAccentAlpine": "Alpine",
+  "themeDisplayMode": "Display mode",
+  "themeColorTheme": "Color theme",
+  "themeSystem": "System",
+  "themeDefaultLabel": "Default",
+  "themeReset": "Reset",
+  "themeAllIncluded": "All themes included with Premium",
+  "themeNetWorthPreview": "Preview of the theme on Today"
 }

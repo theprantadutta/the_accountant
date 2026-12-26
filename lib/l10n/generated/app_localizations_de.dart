@@ -9910,4 +9910,28 @@ class L10nDe extends L10n {
 
   @override
   String get subNoEndDate => 'Kein Enddatum';
+
+  @override
+  String get themeAccentAlpine => 'Alpin';
+
+  @override
+  String get themeDisplayMode => 'Darstellung';
+
+  @override
+  String get themeColorTheme => 'Farbthema';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeDefaultLabel => 'Standard';
+
+  @override
+  String get themeReset => 'Zurücksetzen';
+
+  @override
+  String get themeAllIncluded => 'Alle Themen mit Premium inklusive';
+
+  @override
+  String get themeNetWorthPreview => 'Vorschau des Themas auf Heute';
 }

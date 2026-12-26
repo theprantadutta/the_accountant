@@ -62,11 +62,11 @@ void main() {
       expect(AppColors.usePalette(AppPalette.dark), isTrue);
     });
 
-    test('the legacy palette is Sunrise underneath', () {
-      expect(AppPalette.light.primaryDark, const Color(0xFFFFFAF6));
-      expect(AppPalette.dark.primaryDark, const Color(0xFF140D0A));
-      expect(AppPalette.light.primaryAccent, const Color(0xFFEA580C));
-      expect(AppPalette.dark.textPrimary, const Color(0xFFFFF4EC));
+    test('the legacy palette is Alpine underneath', () {
+      expect(AppPalette.light.primaryDark, const Color(0xFFF6F5FC));
+      expect(AppPalette.dark.primaryDark, const Color(0xFF0B1020));
+      expect(AppPalette.light.primaryAccent, const Color(0xFF6744DF));
+      expect(AppPalette.dark.textPrimary, const Color(0xFFF2F5FF));
     });
   });
 
@@ -123,16 +123,29 @@ void main() {
       }
     });
 
-    test('white labels sit on the gradient, not on the bare accent', () {
-      // Sunrise puts white button labels on the brand gradient, whose deep end
-      // carries them; the flat accent is for icons and rings. The ThemeData
-      // still says onPrimary is white for the stock buttons that use it.
-      for (final c in [SunriseColors.light, SunriseColors.dark]) {
-        expect(
-          _contrast(const Color(0xFFFFFFFF), c.gradientEnd),
-          greaterThanOrEqualTo(3.0),
-        );
-        expect(AppTheme.themeFor(c).colorScheme.onPrimary, Colors.white);
+    test('labels on filled buttons and hero skies read, in every theme', () {
+      // By day the fill is a deep accent under white labels; at night it is a
+      // pale tint under a deep ink. Either way the label colour comes from the
+      // tokens, and the stock buttons are told the same.
+      for (final accent in SunriseAccent.values) {
+        for (final b in Brightness.values) {
+          final c = SunriseColors.resolve(b, accent);
+          for (final stop in [c.gradientStart, c.gradientMid, c.gradientEnd]) {
+            expect(
+              _contrast(c.onFill, stop),
+              greaterThanOrEqualTo(3.0),
+              reason: '${accent.name} ${b.name} button label on its fill',
+            );
+          }
+          for (final sky in c.heroColors) {
+            expect(
+              _contrast(c.onHero, sky),
+              greaterThanOrEqualTo(4.5),
+              reason: '${accent.name} ${b.name} hero text on its sky',
+            );
+          }
+          expect(AppTheme.themeFor(c).colorScheme.onPrimary, c.onFill);
+        }
       }
     });
 
@@ -151,7 +164,7 @@ void main() {
   group('choosing a theme', () {
     ThemeState stateFor(ThemeMode mode, [SunriseAccent? accent]) => ThemeState(
       mode: mode,
-      accent: accent ?? SunriseAccent.sunrise,
+      accent: accent ?? SunriseAccent.fallback,
       premiumUnlocked: true,
     );
 
@@ -300,12 +313,22 @@ void main() {
       expect(reopened.state.accent, SunriseAccent.emerald);
     });
 
-    test('the default follows the phone, in Sunrise', () {
+    test('the default follows the phone, in Alpine', () {
       TestWidgetsFlutterBinding.ensureInitialized();
       final state = ThemeNotifier().state;
 
       expect(state.mode, ThemeMode.system);
-      expect(state.accent, SunriseAccent.sunrise);
+      expect(state.accent, SunriseAccent.alpine);
+    });
+
+    test('someone who chose Sunrise keeps it, and it stays free', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      SharedPreferences.setMockInitialValues({'theme_accent': 'Sunrise'});
+
+      final n = await reopen();
+
+      expect(n.state.accent, SunriseAccent.sunrise);
+      expect(SunriseAccent.sunrise.isPremium, isFalse);
     });
 
     test('an old Dark choice migrates to the dark mode', () async {
@@ -315,7 +338,7 @@ void main() {
       final n = await reopen();
 
       expect(n.state.mode, ThemeMode.dark);
-      expect(n.state.accent, SunriseAccent.sunrise);
+      expect(n.state.accent, SunriseAccent.alpine);
     });
 
     test('an old premium theme keeps its look: that accent, in dark', () async {
@@ -340,10 +363,10 @@ void main() {
 
       notifier.setAccent(SunriseAccent.ruby);
 
-      expect(notifier.state.accent, SunriseAccent.sunrise);
+      expect(notifier.state.accent, SunriseAccent.alpine);
     });
 
-    test('losing premium falls back to Sunrise and keeps the mode', () {
+    test('losing premium falls back to Alpine and keeps the mode', () {
       TestWidgetsFlutterBinding.ensureInitialized();
       final notifier = ThemeNotifier()..unlockPremiumThemes();
       notifier.setMode(ThemeMode.light);
@@ -351,7 +374,7 @@ void main() {
 
       notifier.lockPremiumThemes();
 
-      expect(notifier.state.accent, SunriseAccent.sunrise);
+      expect(notifier.state.accent, SunriseAccent.alpine);
       expect(notifier.state.mode, ThemeMode.light);
       expect(notifier.state.premiumUnlocked, isFalse);
     });

@@ -67,6 +67,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: c.brightness,
       fontFamily: kSunriseFont,
+      fontFamilyFallback: kSunriseFontFallback,
       extensions: [c],
       // Transparent so the screen's Sunrise wash shows through.
       scaffoldBackgroundColor: Colors.transparent,
@@ -76,17 +77,17 @@ class AppTheme {
       colorScheme: ColorScheme(
         brightness: c.brightness,
         primary: c.accent,
-        onPrimary: Colors.white,
+        onPrimary: c.onFill,
         primaryContainer: c.tintOrange,
         onPrimaryContainer: c.accentText,
         secondary: c.gradientEnd,
-        onSecondary: Colors.white,
+        onSecondary: c.onFill,
         secondaryContainer: c.tintRose,
         onSecondaryContainer: c.ink,
         tertiary: c.gradientStart,
-        onTertiary: Colors.white,
+        onTertiary: c.onFill,
         error: c.negative,
-        onError: Colors.white,
+        onError: c.onNegative,
         errorContainer: c.tintRose,
         onErrorContainer: c.negative,
         surface: c.surface,
@@ -142,7 +143,7 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: c.accent,
-          foregroundColor: Colors.white,
+          foregroundColor: c.onFill,
           elevation: 0,
           textStyle: SunriseType.button,
           shape: buttonShape,
@@ -153,7 +154,7 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           backgroundColor: c.accent,
-          foregroundColor: Colors.white,
+          foregroundColor: c.onFill,
           textStyle: SunriseType.button,
           shape: buttonShape,
           minimumSize: const Size(0, 52),
@@ -241,7 +242,7 @@ class AppTheme {
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: c.accent,
-        foregroundColor: Colors.white,
+        foregroundColor: c.onFill,
         elevation: 0,
         shape: buttonShape,
       ),
@@ -346,7 +347,7 @@ class AppTheme {
               ? c.accent
               : Colors.transparent,
         ),
-        checkColor: const WidgetStatePropertyAll(Colors.white),
+        checkColor: WidgetStatePropertyAll(c.onFill),
         side: BorderSide(color: c.chevron, width: 1.5),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(6)),
@@ -377,7 +378,7 @@ class AppTheme {
         backgroundColor: c.base,
         surfaceTintColor: Colors.transparent,
         headerBackgroundColor: c.accent,
-        headerForegroundColor: Colors.white,
+        headerForegroundColor: c.onFill,
         todayBorder: BorderSide(color: c.accent),
         shape: heroShape,
       ),
@@ -391,7 +392,7 @@ class AppTheme {
           (s) => s.contains(WidgetState.selected) ? c.accent : c.surface,
         ),
         dayPeriodTextColor: WidgetStateColor.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? Colors.white : c.ink,
+          (s) => s.contains(WidgetState.selected) ? c.onFill : c.ink,
         ),
         dayPeriodBorderSide: BorderSide(color: c.accent),
         hourMinuteTextColor: WidgetStateColor.resolveWith(

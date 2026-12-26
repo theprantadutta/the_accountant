@@ -9802,4 +9802,28 @@ class L10nHi extends L10n {
 
   @override
   String get subNoEndDate => 'कोई आख़िरी तारीख़ नहीं';
+
+  @override
+  String get themeAccentAlpine => 'अल्पाइन';
+
+  @override
+  String get themeDisplayMode => 'डिस्प्ले मोड';
+
+  @override
+  String get themeColorTheme => 'रंग थीम';
+
+  @override
+  String get themeSystem => 'सिस्टम';
+
+  @override
+  String get themeDefaultLabel => 'डिफ़ॉल्ट';
+
+  @override
+  String get themeReset => 'रीसेट';
+
+  @override
+  String get themeAllIncluded => 'प्रीमियम में सभी थीम शामिल';
+
+  @override
+  String get themeNetWorthPreview => 'आज स्क्रीन पर थीम का पूर्वावलोकन';
 }

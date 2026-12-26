@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_colors.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_tokens.dart';
+import 'package:the_accountant/shared/widgets/sunrise/alpine_scene.dart';
 import 'package:the_accountant/shared/widgets/sunrise/pressable.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise_background.dart';
 
@@ -66,7 +67,15 @@ class SunriseCard extends StatelessWidget {
   }
 }
 
-/// A card filled with the brand gradient and its warm glow.
+/// The hero card: the theme's sky with its mountains along the bottom.
+///
+/// Pass [gradient] for a card painted in its own colour (a wallet's), which
+/// keeps white text and leaves the landscape out.
+///
+/// Motion: the sun (or moon) leads, rising into place over 900 ms the first
+/// time the card is built, driven by time and settling without overshoot so
+/// it reads as dawn rather than a bounce. Skipped when the system asks for
+/// reduced motion.
 class GradientCard extends StatelessWidget {
   const GradientCard({
     super.key,
@@ -77,6 +86,7 @@ class GradientCard extends StatelessWidget {
     this.height,
     this.gradient,
     this.highlight = true,
+    this.scenery = true,
   });
 
   final Widget child;
@@ -86,19 +96,28 @@ class GradientCard extends StatelessWidget {
   final double? height;
   final Gradient? gradient;
 
-  /// The soft radial bloom in the upper right of hero cards.
+  /// The soft bloom of light on the sky.
   final bool highlight;
+
+  /// Whether the mountains are drawn. Off for cards too short to hold them.
+  final bool scenery;
 
   @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
     final r = BorderRadius.circular(radius);
+    final custom = gradient != null;
+    final ink = custom ? Colors.white : c.onHero;
+    final still = MediaQuery.disableAnimationsOf(context);
     Widget card = Container(
       height: height,
       decoration: BoxDecoration(
-        gradient: gradient ?? c.gradient,
+        gradient: gradient ?? c.heroGradient,
         borderRadius: r,
-        boxShadow: c.gradientShadow,
+        border: c.isDark && !custom
+            ? Border.all(color: const Color(0x33B4B6FF))
+            : null,
+        boxShadow: custom ? c.gradientShadow : c.cardShadow,
       ),
       child: ClipRRect(
         borderRadius: r,
@@ -108,23 +127,41 @@ class GradientCard extends StatelessWidget {
               Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      center: const Alignment(.6, -.55),
-                      radius: .8,
-                      colors: [
-                        Colors.white.withValues(alpha: .22),
-                        Colors.white.withValues(alpha: 0),
-                      ],
-                    ),
+                    gradient: custom
+                        ? RadialGradient(
+                            center: const Alignment(.6, -.55),
+                            radius: .8,
+                            colors: [
+                              Colors.white.withValues(alpha: .22),
+                              Colors.white.withValues(alpha: 0),
+                            ],
+                          )
+                        : RadialGradient(
+                            center: const Alignment(.68, .56),
+                            radius: .9,
+                            colors: [
+                              c.heroBloom,
+                              c.heroBloom.withValues(alpha: 0),
+                            ],
+                          ),
                   ),
+                ),
+              ),
+            if (scenery && !custom)
+              Positioned.fill(
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: still ? 1 : 0, end: 1),
+                  duration: const Duration(milliseconds: 900),
+                  curve: SunriseMotion.emphasized,
+                  builder: (context, rise, _) => AlpineScene(rise: rise),
                 ),
               ),
             Padding(
               padding: padding,
               child: DefaultTextStyle.merge(
-                style: const TextStyle(color: Colors.white),
+                style: TextStyle(color: ink),
                 child: IconTheme.merge(
-                  data: const IconThemeData(color: Colors.white),
+                  data: IconThemeData(color: ink),
                   child: child,
                 ),
               ),
@@ -135,6 +172,51 @@ class GradientCard extends StatelessWidget {
     );
     if (onTap != null) card = Pressable(onTap: onTap, child: card);
     return card;
+  }
+}
+
+/// A small frosted pill on a hero sky ("+৳3,198 this month").
+class HeroTag extends StatelessWidget {
+  const HeroTag({super.key, required this.label, this.icon});
+
+  final String label;
+  final IconData? icon;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sunrise;
+    final fg = c.isDark ? const Color(0xFFE1E7FF) : const Color(0xFF332969);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: c.isDark ? const Color(0xBF161B40) : const Color(0xBAFFFFFF),
+        borderRadius: BorderRadius.circular(30),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(
+              icon,
+              size: 15,
+              color: c.isDark ? const Color(0xFF9AEFCE) : fg,
+            ),
+            const SizedBox(width: 4),
+          ],
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: SunriseType.caption.copyWith(
+                color: fg,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 

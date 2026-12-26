@@ -9869,4 +9869,28 @@ class L10nMs extends L10n {
 
   @override
   String get subNoEndDate => 'Tiada tarikh tamat';
+
+  @override
+  String get themeAccentAlpine => 'Alpine';
+
+  @override
+  String get themeDisplayMode => 'Mod paparan';
+
+  @override
+  String get themeColorTheme => 'Tema warna';
+
+  @override
+  String get themeSystem => 'Sistem';
+
+  @override
+  String get themeDefaultLabel => 'Lalai';
+
+  @override
+  String get themeReset => 'Set semula';
+
+  @override
+  String get themeAllIncluded => 'Semua tema disertakan dengan Premium';
+
+  @override
+  String get themeNetWorthPreview => 'Pratonton tema pada Hari ini';
 }

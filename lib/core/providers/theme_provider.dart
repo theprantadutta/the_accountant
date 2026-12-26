@@ -99,7 +99,7 @@ class ThemeNotifier extends StateNotifier<ThemeState> {
               _modeFromStorage(prefs?.getString(_modeKey)) ?? ThemeMode.system,
           accent:
               SunriseAccent.fromStorage(prefs?.getString(_accentKey)) ??
-              SunriseAccent.sunrise,
+              SunriseAccent.fallback,
           premiumUnlocked: false,
         ),
       ) {
@@ -214,7 +214,7 @@ class ThemeNotifier extends StateNotifier<ThemeState> {
     super.dispose();
   }
 
-  /// Premium lapsed: back to Sunrise, keeping the brightness they chose.
+  /// Premium lapsed: back to the default accent, keeping the brightness they chose.
   /// A trial still running keeps its themes until it ends.
   void lockPremiumThemes() {
     _subscribed = false;
@@ -222,11 +222,11 @@ class ThemeNotifier extends StateNotifier<ThemeState> {
     final wasPremium = state.accent.isPremium;
     state = state.copyWith(
       premiumUnlocked: false,
-      accent: wasPremium ? SunriseAccent.sunrise : state.accent,
+      accent: wasPremium ? SunriseAccent.fallback : state.accent,
     );
     // Persist the fallback too, or the next launch restores an accent the user
     // is no longer entitled to.
-    if (wasPremium) _persist(_accentKey, SunriseAccent.sunrise.storageName);
+    if (wasPremium) _persist(_accentKey, SunriseAccent.fallback.storageName);
   }
 }
 

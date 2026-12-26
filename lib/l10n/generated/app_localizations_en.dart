@@ -9801,4 +9801,28 @@ class L10nEn extends L10n {
 
   @override
   String get subNoEndDate => 'No end date';
+
+  @override
+  String get themeAccentAlpine => 'Alpine';
+
+  @override
+  String get themeDisplayMode => 'Display mode';
+
+  @override
+  String get themeColorTheme => 'Color theme';
+
+  @override
+  String get themeSystem => 'System';
+
+  @override
+  String get themeDefaultLabel => 'Default';
+
+  @override
+  String get themeReset => 'Reset';
+
+  @override
+  String get themeAllIncluded => 'All themes included with Premium';
+
+  @override
+  String get themeNetWorthPreview => 'Preview of the theme on Today';
 }

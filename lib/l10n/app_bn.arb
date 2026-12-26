@@ -2689,5 +2689,13 @@
   "subUnitMonth": "{count, plural, =1{মাস} other{মাস}}",
   "subUnitYear": "{count, plural, =1{বছর} other{বছর}}",
   "subEndsOn": "শেষ: {date}",
-  "subNoEndDate": "কোনো শেষ তারিখ নেই"
+  "subNoEndDate": "কোনো শেষ তারিখ নেই",
+  "themeAccentAlpine": "আলপাইন",
+  "themeDisplayMode": "ডিসপ্লে মোড",
+  "themeColorTheme": "রঙের থিম",
+  "themeSystem": "সিস্টেম",
+  "themeDefaultLabel": "ডিফল্ট",
+  "themeReset": "রিসেট",
+  "themeAllIncluded": "প্রিমিয়ামে সব থিম অন্তর্ভুক্ত",
+  "themeNetWorthPreview": "আজ স্ক্রিনে থিমের প্রিভিউ"
 }

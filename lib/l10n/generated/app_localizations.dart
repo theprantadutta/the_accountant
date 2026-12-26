@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_am.dart';
@@ -85,8 +85,7 @@ abstract class L10n {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -94,9 +93,7 @@ abstract class L10n {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -16151,6 +16148,54 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'No end date'**
   String get subNoEndDate;
+
+  /// No description provided for @themeAccentAlpine.
+  ///
+  /// In en, this message translates to:
+  /// **'Alpine'**
+  String get themeAccentAlpine;
+
+  /// No description provided for @themeDisplayMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Display mode'**
+  String get themeDisplayMode;
+
+  /// No description provided for @themeColorTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Color theme'**
+  String get themeColorTheme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get themeSystem;
+
+  /// No description provided for @themeDefaultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get themeDefaultLabel;
+
+  /// No description provided for @themeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get themeReset;
+
+  /// No description provided for @themeAllIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'All themes included with Premium'**
+  String get themeAllIncluded;
+
+  /// No description provided for @themeNetWorthPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview of the theme on Today'**
+  String get themeNetWorthPreview;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

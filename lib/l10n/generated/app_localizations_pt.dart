@@ -9888,4 +9888,28 @@ class L10nPt extends L10n {
 
   @override
   String get subNoEndDate => 'Sem data de fim';
+
+  @override
+  String get themeAccentAlpine => 'Alpino';
+
+  @override
+  String get themeDisplayMode => 'Modo de exibição';
+
+  @override
+  String get themeColorTheme => 'Tema de cores';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeDefaultLabel => 'Padrão';
+
+  @override
+  String get themeReset => 'Redefinir';
+
+  @override
+  String get themeAllIncluded => 'Todos os temas incluídos no Premium';
+
+  @override
+  String get themeNetWorthPreview => 'Prévia do tema em Hoje';
 }

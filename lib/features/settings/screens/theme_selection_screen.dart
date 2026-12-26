@@ -9,12 +9,9 @@ import 'package:the_accountant/features/premium/providers/premium_provider.dart'
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 
-/// White in the theme previews: part of the fixed preview art, not page chrome.
-const _previewWhite = Color(0xFFFFFFFF);
-
-/// Appearance: Sunrise Light / Dark, Match system, and the accent swatches.
+/// Appearance: a live preview, the display mode and the colour themes.
 ///
-/// A premium accent swaps only the gradient, accent and wash, never the
+/// A colour theme swaps only the accent, the sky and the mountains, never the
 /// layout, and applies to light and dark alike.
 class ThemeSelectionScreen extends ConsumerWidget {
   const ThemeSelectionScreen({super.key});
@@ -29,85 +26,174 @@ class ThemeSelectionScreen extends ConsumerWidget {
     final unlocked = theme.premiumUnlocked;
     final trialEnds = subscribed ? null : notifier.trialEndsAt;
     final c = context.sunrise;
-    final effective = theme.brightnessFor(
-      MediaQuery.platformBrightnessOf(context),
+    final platform = MediaQuery.platformBrightnessOf(context);
+    final effective = theme.brightnessFor(platform);
+    final night = effective == Brightness.dark;
+    final isDefault =
+        theme.accent == SunriseAccent.fallback && theme.matchSystem;
+
+    void pick(SunriseAccent accent) {
+      if (accent.isPremium && !unlocked) {
+        _tryAccent(context, ref, accent);
+      } else {
+        notifier.setAccent(accent);
+      }
+    }
+
+    Widget choice(SunriseAccent accent) => _PaletteChoice(
+      accent: accent,
+      night: night,
+      label: accentLabel(accent, l10n),
+      isDefault: accent == SunriseAccent.fallback,
+      defaultLabel: l10n.themeDefaultLabel,
+      selected: theme.accent == accent,
+      locked: accent.isPremium && !unlocked,
+      onTap: () => pick(accent),
     );
+
+    final others = SunriseAccent.values
+        .where((a) => a != SunriseAccent.fallback)
+        .toList(growable: false);
 
     return SunrisePushPage(
       title: l10n.appearanceTitle,
+      actions: [
+        AnimatedOpacity(
+          duration: SunriseMotion.press,
+          opacity: isDefault ? .4 : 1,
+          child: Pressable(
+            onTap: isDefault
+                ? null
+                : () {
+                    notifier.setMode(ThemeMode.system);
+                    notifier.setAccent(SunriseAccent.fallback);
+                  },
+            semanticLabel: l10n.themeReset,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+              child: Text(
+                l10n.themeReset,
+                style: SunriseType.label.copyWith(
+                  color: c.accent,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
       bottom: subscribed
           ? null
           : SunriseButton(
               label: l10n.themeUnlockAll,
+              icon: Symbols.workspace_premium_rounded,
               onPressed: () =>
                   Navigator.pushNamed(context, '/premium', arguments: 'themes'),
             ),
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: _ModeCard(
-                label: theme.accent == SunriseAccent.sunrise
-                    ? l10n.themeSunriseLight
-                    : l10n.themeAppearanceValue(
-                        accentLabel(theme.accent, l10n),
-                        l10n.themeLight,
-                      ),
-                preview: theme.colorsFor(Brightness.light),
-                selected: effective == Brightness.light,
-                onTap: () => notifier.setMode(ThemeMode.light),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _ModeCard(
-                label: theme.accent == SunriseAccent.sunrise
-                    ? l10n.themeSunriseDark
-                    : l10n.themeAppearanceValue(
-                        accentLabel(theme.accent, l10n),
-                        l10n.themeDark,
-                      ),
-                preview: theme.colorsFor(Brightness.dark),
-                selected: effective == Brightness.dark,
-                onTap: () => notifier.setMode(ThemeMode.dark),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: SunriseSpace.sectionTight),
-        SunriseCard(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: SettingsRow(
-            icon: Symbols.contrast_rounded,
-            iconBackground: Colors.transparent,
-            title: l10n.themeMatchSystem,
-            subtitle: l10n.themeMatchSystemHint,
-            trailing: SettingsTrailing.none,
-            onTap: () => notifier.setMode(
-              theme.matchSystem ? effective.mode : ThemeMode.system,
-            ),
-            trailingWidget: SunriseToggle(
-              value: theme.matchSystem,
-              semanticLabel: l10n.themeMatchSystem,
-              onChanged: (on) =>
-                  notifier.setMode(on ? ThemeMode.system : effective.mode),
+        Semantics(
+          label: l10n.themeNetWorthPreview,
+          child: GradientCard(
+            height: 174,
+            padding: const EdgeInsets.fromLTRB(19, 18, 19, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.themeColorTheme,
+                  style: SunriseType.label.copyWith(
+                    color: c.onHero.withValues(alpha: .85),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                AnimatedSwitcher(
+                  duration: SunriseMotion.modal,
+                  switchInCurve: SunriseMotion.emphasized,
+                  transitionBuilder: (child, a) => FadeTransition(
+                    opacity: a,
+                    child: SlideTransition(
+                      position: Tween(
+                        begin: const Offset(0, .25),
+                        end: Offset.zero,
+                      ).animate(a),
+                      child: child,
+                    ),
+                  ),
+                  child: Text(
+                    accentLabel(theme.accent, l10n),
+                    key: ValueKey(theme.accent),
+                    style: SunriseType.balance.copyWith(
+                      color: c.onHero,
+                      fontSize: 34,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8),
+                HeroTag(
+                  icon: night
+                      ? Symbols.dark_mode_rounded
+                      : Symbols.light_mode_rounded,
+                  label: theme.matchSystem
+                      ? '${night ? l10n.themeDark : l10n.themeLight} · ${l10n.themeSystem}'
+                      : (night ? l10n.themeDark : l10n.themeLight),
+                ),
+              ],
             ),
           ),
         ),
-        const SizedBox(height: 28),
+        const SizedBox(height: 22),
+        Text(
+          l10n.themeDisplayMode,
+          style: SunriseType.section.copyWith(color: c.ink, fontSize: 17),
+        ),
+        const SizedBox(height: 11),
+        SunriseSegmented<ThemeMode>(
+          height: 47,
+          value: theme.mode,
+          onChanged: notifier.setMode,
+          options: [
+            SegmentOption(
+              ThemeMode.light,
+              l10n.themeLight,
+              icon: Symbols.light_mode_rounded,
+            ),
+            SegmentOption(
+              ThemeMode.dark,
+              l10n.themeDark,
+              icon: Symbols.dark_mode_rounded,
+            ),
+            SegmentOption(
+              ThemeMode.system,
+              l10n.themeSystem,
+              icon: Symbols.contrast_rounded,
+            ),
+          ],
+        ),
+        const SizedBox(height: 22),
         Row(
           children: [
-            Flexible(
+            Expanded(
               child: Text(
-                l10n.themePremiumHeading,
-                style: SunriseType.section.copyWith(color: c.ink, fontSize: 20),
+                l10n.themeColorTheme,
+                style: SunriseType.section.copyWith(color: c.ink, fontSize: 17),
               ),
             ),
-            const SizedBox(width: 10),
-            SunrisePill(
-              label: l10n.themeProBadge,
-              gradient: c.gradient,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(
+                color: c.accent,
+                shape: BoxShape.circle,
+              ),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              accentLabel(theme.accent, l10n),
+              style: SunriseType.label.copyWith(
+                color: c.accent,
+                fontWeight: FontWeight.w700,
+              ),
             ),
           ],
         ),
@@ -122,35 +208,37 @@ class ThemeSelectionScreen extends ConsumerWidget {
             ),
           ),
         ],
-        const SizedBox(height: 14),
-        LayoutBuilder(
-          builder: (context, box) {
-            const gap = 12.0;
-            final w = (box.maxWidth - gap) / 2;
-            return Wrap(
-              spacing: gap,
-              runSpacing: 16,
-              children: [
-                for (final accent in SunriseAccent.values)
-                  SizedBox(
-                    width: w,
-                    child: _AccentSwatch(
-                      accent: accent,
-                      label: accentLabel(accent, l10n),
-                      selected: theme.accent == accent,
-                      locked: accent.isPremium && !unlocked,
-                      onTap: () {
-                        if (accent.isPremium && !unlocked) {
-                          _tryAccent(context, ref, accent);
-                        } else {
-                          notifier.setAccent(accent);
-                        }
-                      },
-                    ),
-                  ),
-              ],
-            );
-          },
+        const SizedBox(height: 11),
+        choice(SunriseAccent.fallback),
+        const SizedBox(height: 9),
+        for (var i = 0; i < others.length; i += 2) ...[
+          Row(
+            children: [
+              Expanded(child: choice(others[i])),
+              const SizedBox(width: 9),
+              Expanded(
+                child: i + 1 < others.length
+                    ? choice(others[i + 1])
+                    : const SizedBox.shrink(),
+              ),
+            ],
+          ),
+          const SizedBox(height: 9),
+        ],
+        const SizedBox(height: 8),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Symbols.workspace_premium_rounded, size: 17, color: c.accent),
+            const SizedBox(width: 7),
+            Flexible(
+              child: Text(
+                l10n.themeAllIncluded,
+                textAlign: TextAlign.center,
+                style: SunriseType.caption.copyWith(color: c.muted),
+              ),
+            ),
+          ],
         ),
       ],
     );
@@ -178,6 +266,7 @@ class ThemeSelectionScreen extends ConsumerWidget {
   /// The accent's name as the user reads it (stored names stay English).
   static String accentLabel(SunriseAccent accent, L10n l10n) =>
       switch (accent) {
+        SunriseAccent.alpine => l10n.themeAccentAlpine,
         SunriseAccent.sunrise => l10n.themeAccentSunrise,
         SunriseAccent.sapphire => l10n.themeAccentSapphire,
         SunriseAccent.emerald => l10n.themeAccentEmerald,
@@ -192,6 +281,7 @@ class ThemeSelectionScreen extends ConsumerWidget {
     if (theme.accent == SunriseAccent.sunrise) {
       return dark ? l10n.themeSunriseDark : l10n.themeSunriseLight;
     }
+    // "Alpine Light", "Sapphire Dark", ...
     return l10n.themeAppearanceValue(
       accentLabel(theme.accent, l10n),
       dark ? l10n.themeDark : l10n.themeLight,
@@ -199,169 +289,27 @@ class ThemeSelectionScreen extends ConsumerWidget {
   }
 }
 
-extension on Brightness {
-  ThemeMode get mode =>
-      this == Brightness.dark ? ThemeMode.dark : ThemeMode.light;
-}
-
-/// A light or dark preview card with a selection ring.
-class _ModeCard extends StatelessWidget {
-  const _ModeCard({
-    required this.label,
-    required this.preview,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final SunriseColors preview;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.sunrise;
-    final p = preview;
-    return Semantics(
-      selected: selected,
-      child: Pressable(
-        onTap: onTap,
-        haptic: true,
-        child: AnimatedContainer(
-          duration: SunriseMotion.press,
-          padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: BorderRadius.circular(SunriseRadius.card),
-            border: Border.all(
-              color: selected ? c.accent : Colors.transparent,
-              width: 2,
-            ),
-            boxShadow: c.cardShadow,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              AspectRatio(
-                aspectRatio: 1.05,
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: p.base,
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [p.washTop, p.washLow, p.base],
-                      stops: const [0, .45, .8],
-                    ),
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      FractionallySizedBox(
-                        widthFactor: .55,
-                        child: Container(
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: p.ink.withValues(alpha: .18),
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Expanded(
-                        flex: 3,
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: p.isDark
-                                ? p.ink.withValues(alpha: .08)
-                                : p.surface.withValues(alpha: .8),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        height: 18,
-                        decoration: BoxDecoration(
-                          gradient: p.gradient,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                      const Spacer(flex: 2),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 4),
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: SunriseType.rowTitle.copyWith(color: c.ink),
-                      ),
-                    ),
-                  ),
-                  _Check(selected: selected),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Check extends StatelessWidget {
-  const _Check({required this.selected, this.color});
-
-  final bool selected;
-  final Color? color;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.sunrise;
-    return AnimatedContainer(
-      duration: SunriseMotion.press,
-      width: 22,
-      height: 22,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: selected ? (color ?? c.accent) : Colors.transparent,
-        border: selected ? null : Border.all(color: c.chevron, width: 1.6),
-      ),
-      child: selected
-          ? const Icon(
-              Symbols.check_rounded,
-              size: 15,
-              color: _previewWhite,
-              weight: 700,
-            )
-          : null,
-    );
-  }
-}
-
-/// A theme shown as the app wearing it: the wash, a gradient balance card,
-/// a couple of rows and the tab bar, in that accent and the current mode.
-class _AccentSwatch extends StatelessWidget {
-  const _AccentSwatch({
+/// One colour theme: its peak, its name and a check when chosen.
+///
+/// Choosing one brings the check in with a small scale-up and a fade, so the
+/// pick reads as settled rather than swapped.
+class _PaletteChoice extends StatelessWidget {
+  const _PaletteChoice({
     required this.accent,
+    required this.night,
     required this.label,
+    required this.isDefault,
+    required this.defaultLabel,
     required this.selected,
     required this.locked,
     required this.onTap,
   });
 
   final SunriseAccent accent;
+  final bool night;
   final String label;
+  final bool isDefault;
+  final String defaultLabel;
   final bool selected;
   final bool locked;
   final VoidCallback onTap;
@@ -369,135 +317,6 @@ class _AccentSwatch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
-    final p = SunriseColors.resolve(c.brightness, accent);
-    final card = p.isDark ? const Color(0xFF221813) : _previewWhite;
-
-    Widget bar(double w, Color color, {double h = 6}) => Container(
-      width: w,
-      height: h,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(h / 2),
-      ),
-    );
-
-    final preview = ClipRRect(
-      borderRadius: BorderRadius.circular(SunriseRadius.card - 4),
-      child: DecoratedBox(
-        decoration: BoxDecoration(gradient: p.washTall, color: p.base),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    bar(46, p.ink.withValues(alpha: .55), h: 7),
-                    const SizedBox(height: 6),
-                    // The hero card in the accent's gradient.
-                    Container(
-                      width: double.infinity,
-                      height: 40,
-                      padding: const EdgeInsets.all(7),
-                      decoration: BoxDecoration(
-                        gradient: p.gradient,
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            offset: const Offset(0, 6),
-                            blurRadius: 12,
-                            spreadRadius: -6,
-                            color: p.glow.withValues(alpha: .7),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          bar(26, _previewWhite.withValues(alpha: .7), h: 4),
-                          bar(52, _previewWhite, h: 8),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    for (final w in [42.0, 30.0]) ...[
-                      Container(
-                        height: 20,
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        decoration: BoxDecoration(
-                          color: card,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              width: 12,
-                              height: 12,
-                              decoration: BoxDecoration(
-                                color: p.tintOrange,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Center(
-                                child: Container(
-                                  width: 5,
-                                  height: 5,
-                                  decoration: BoxDecoration(
-                                    color: p.accent,
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: 5),
-                            bar(w, p.ink.withValues(alpha: .3), h: 4),
-                            const Spacer(),
-                            bar(14, p.ink.withValues(alpha: .5), h: 4),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-            // Tab bar with the accent's active tab and Add pill.
-            Container(
-              height: 18,
-              color: p.tabBar,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: BoxDecoration(
-                      color: p.accent,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  bar(6, p.faint.withValues(alpha: .6)),
-                  Container(
-                    width: 16,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      gradient: p.gradient,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-                  bar(6, p.faint.withValues(alpha: .6)),
-                  bar(6, p.faint.withValues(alpha: .6)),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-
     return Semantics(
       selected: selected,
       button: true,
@@ -506,71 +325,78 @@ class _AccentSwatch extends StatelessWidget {
         onTap: onTap,
         haptic: true,
         child: AnimatedContainer(
-          duration: SunriseMotion.press,
-          padding: const EdgeInsets.all(6),
+          duration: SunriseMotion.tab,
+          curve: SunriseMotion.standard,
+          height: 57,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
           decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: BorderRadius.circular(SunriseRadius.card),
+            color: selected ? c.tintOrange : c.surface,
+            borderRadius: BorderRadius.circular(17),
             border: Border.all(
-              color: selected ? p.accent : Colors.transparent,
-              width: 2,
+              color: selected ? c.accent : c.tabBarBorder,
+              width: selected ? 1.6 : 1,
             ),
-            boxShadow: c.cardShadow,
+            boxShadow: selected ? null : c.cardShadow,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: Row(
             children: [
-              SizedBox(
-                height: 150,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    preview,
-                    if (locked)
-                      Positioned(
-                        top: 6,
-                        right: 6,
-                        child: Container(
-                          width: 26,
-                          height: 26,
-                          decoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: .45),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Symbols.lock_rounded,
-                            size: 15,
-                            color: _previewWhite,
-                          ),
-                        ),
-                      ),
-                  ],
+              AlpinePeak(accent: accent, night: night),
+              const SizedBox(width: 9),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: SunriseType.rowTitle.copyWith(
+                    color: c.ink,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(6, 10, 4, 4),
-                child: Row(
-                  children: [
-                    Container(
-                      width: 14,
-                      height: 14,
-                      decoration: BoxDecoration(
-                        gradient: p.gradientShort,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: SunriseType.rowTitle.copyWith(color: c.ink),
-                      ),
-                    ),
-                    _Check(selected: selected, color: p.accent),
-                  ],
+              if (isDefault) ...[
+                const SizedBox(width: 6),
+                Text(
+                  defaultLabel,
+                  style: SunriseType.caption.copyWith(color: c.muted),
                 ),
+              ],
+              const Spacer(),
+              AnimatedSwitcher(
+                duration: SunriseMotion.tab,
+                transitionBuilder: (child, a) => FadeTransition(
+                  opacity: a,
+                  child: ScaleTransition(
+                    scale: Tween(begin: .6, end: 1.0).animate(
+                      CurvedAnimation(parent: a, curve: Curves.easeOutBack),
+                    ),
+                    child: child,
+                  ),
+                ),
+                child: selected
+                    ? Container(
+                        key: const ValueKey('on'),
+                        width: 20,
+                        height: 20,
+                        decoration: BoxDecoration(
+                          color: c.accent,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          Symbols.check_rounded,
+                          size: 14,
+                          weight: 700,
+                          color: c.onFill,
+                        ),
+                      )
+                    : locked
+                    ? Icon(
+                        Symbols.lock_rounded,
+                        key: const ValueKey('lock'),
+                        size: 17,
+                        color: c.subtle,
+                      )
+                    : const SizedBox(key: ValueKey('off'), width: 20),
               ),
             ],
           ),

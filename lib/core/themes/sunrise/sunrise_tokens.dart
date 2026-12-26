@@ -2,23 +2,26 @@ import 'package:flutter/animation.dart';
 import 'package:flutter/painting.dart';
 
 /// The family every Sunrise style is set in (bundled, see pubspec).
-const String kSunriseFont = 'Lexend';
+const String kSunriseFont = 'DMSans';
+
+/// Drawn from when [kSunriseFont] has no glyph (₹ and other symbols).
+const List<String> kSunriseFontFallback = ['Lexend'];
 
 /// Corner radii (dp).
 abstract final class SunriseRadius {
   static const double chip = 999;
   static const double iconTileSm = 11;
-  static const double iconTile = 12;
-  static const double iconTileLg = 14;
+  static const double iconTile = 14;
+  static const double iconTileLg = 17;
   static const double input = 14;
-  static const double segmented = 14;
+  static const double segmented = 15;
   static const double segmentedItem = 11;
-  static const double category = 18;
-  static const double button = 18;
-  static const double card = 22;
-  static const double hero = 26;
-  static const double heroBig = 28;
-  static const double sheet = 32;
+  static const double category = 17;
+  static const double button = 16;
+  static const double card = 21;
+  static const double hero = 22;
+  static const double heroBig = 24;
+  static const double sheet = 28;
 
   static const BorderRadius cardAll = BorderRadius.all(Radius.circular(card));
   static const BorderRadius inputAll = BorderRadius.all(Radius.circular(input));
@@ -74,6 +77,7 @@ abstract final class SunriseType {
 
   static const TextStyle amountHero = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 64,
     fontWeight: FontWeight.w600,
     letterSpacing: -2.56,
@@ -82,6 +86,7 @@ abstract final class SunriseType {
   );
   static const TextStyle largeTitle = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 34,
     fontWeight: FontWeight.w600,
     letterSpacing: -1,
@@ -89,6 +94,7 @@ abstract final class SunriseType {
   );
   static const TextStyle greeting = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 30,
     fontWeight: FontWeight.w600,
     letterSpacing: -.9,
@@ -96,6 +102,7 @@ abstract final class SunriseType {
   );
   static const TextStyle balance = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 40,
     fontWeight: FontWeight.w600,
     letterSpacing: -1.2,
@@ -104,6 +111,7 @@ abstract final class SunriseType {
   );
   static const TextStyle heroTitle = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 28,
     fontWeight: FontWeight.w600,
     letterSpacing: -.56,
@@ -111,6 +119,7 @@ abstract final class SunriseType {
   );
   static const TextStyle statValue = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 22,
     fontWeight: FontWeight.w600,
     height: 1.2,
@@ -118,30 +127,35 @@ abstract final class SunriseType {
   );
   static const TextStyle pushTitle = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 20,
     fontWeight: FontWeight.w600,
     height: 1.25,
   );
   static const TextStyle section = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 18,
     fontWeight: FontWeight.w600,
     height: 1.3,
   );
   static const TextStyle button = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 16,
     fontWeight: FontWeight.w600,
     height: 1.25,
   );
   static const TextStyle rowTitle = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 15,
     fontWeight: FontWeight.w500,
     height: 1.3,
   );
   static const TextStyle amount = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 15,
     fontWeight: FontWeight.w600,
     height: 1.3,
@@ -149,18 +163,21 @@ abstract final class SunriseType {
   );
   static const TextStyle body = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 15,
     fontWeight: FontWeight.w400,
     height: 1.5,
   );
   static const TextStyle label = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 13,
     fontWeight: FontWeight.w500,
     height: 1.35,
   );
   static const TextStyle overline = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 13,
     fontWeight: FontWeight.w600,
     letterSpacing: .6,
@@ -168,12 +185,14 @@ abstract final class SunriseType {
   );
   static const TextStyle caption = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 12,
     fontWeight: FontWeight.w400,
     height: 1.35,
   );
   static const TextStyle tabLabel = TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 10,
     fontWeight: FontWeight.w500,
     height: 1.2,

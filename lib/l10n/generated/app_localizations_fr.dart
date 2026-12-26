@@ -9943,4 +9943,28 @@ class L10nFr extends L10n {
 
   @override
   String get subNoEndDate => 'Pas de date de fin';
+
+  @override
+  String get themeAccentAlpine => 'Alpin';
+
+  @override
+  String get themeDisplayMode => 'Mode d\'affichage';
+
+  @override
+  String get themeColorTheme => 'Thème de couleur';
+
+  @override
+  String get themeSystem => 'Système';
+
+  @override
+  String get themeDefaultLabel => 'Par défaut';
+
+  @override
+  String get themeReset => 'Réinitialiser';
+
+  @override
+  String get themeAllIncluded => 'Tous les thèmes inclus avec Premium';
+
+  @override
+  String get themeNetWorthPreview => 'Aperçu du thème sur Aujourd\'hui';
 }

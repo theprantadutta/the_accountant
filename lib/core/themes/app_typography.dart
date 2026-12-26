@@ -24,6 +24,7 @@ class AppTypography {
   /// Extra large display - main balance
   static TextStyle get displayLarge => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 48,
     fontWeight: FontWeight.w700,
     height: 1.1,
@@ -34,6 +35,7 @@ class AppTypography {
   /// Large display - section headers
   static TextStyle get displayMedium => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 36,
     fontWeight: FontWeight.w700,
     height: 1.2,
@@ -44,6 +46,7 @@ class AppTypography {
   /// Small display - card titles
   static TextStyle get displaySmall => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 28,
     fontWeight: FontWeight.w600,
     height: 1.2,
@@ -58,6 +61,7 @@ class AppTypography {
   /// Large headline - screen titles
   static TextStyle get headlineLarge => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 24,
     fontWeight: FontWeight.w600,
     height: 1.3,
@@ -68,6 +72,7 @@ class AppTypography {
   /// Medium headline - section headers
   static TextStyle get headlineMedium => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 20,
     fontWeight: FontWeight.w600,
     height: 1.3,
@@ -77,6 +82,7 @@ class AppTypography {
   /// Small headline - card headers
   static TextStyle get headlineSmall => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 18,
     fontWeight: FontWeight.w500,
     height: 1.4,
@@ -90,6 +96,7 @@ class AppTypography {
   /// Large title
   static TextStyle get titleLarge => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 18,
     fontWeight: FontWeight.w600,
     height: 1.4,
@@ -99,6 +106,7 @@ class AppTypography {
   /// Medium title
   static TextStyle get titleMedium => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 16,
     fontWeight: FontWeight.w600,
     height: 1.4,
@@ -108,6 +116,7 @@ class AppTypography {
   /// Small title
   static TextStyle get titleSmall => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 14,
     fontWeight: FontWeight.w600,
     height: 1.4,
@@ -121,6 +130,7 @@ class AppTypography {
   /// Large body text
   static TextStyle get bodyLarge => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 16,
     fontWeight: FontWeight.w400,
     height: 1.5,
@@ -130,6 +140,7 @@ class AppTypography {
   /// Medium body text (default)
   static TextStyle get bodyMedium => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 14,
     fontWeight: FontWeight.w400,
     height: 1.5,
@@ -139,6 +150,7 @@ class AppTypography {
   /// Small body text
   static TextStyle get bodySmall => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 12,
     fontWeight: FontWeight.w400,
     height: 1.5,
@@ -152,6 +164,7 @@ class AppTypography {
   /// Large label - primary buttons
   static TextStyle get labelLarge => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 14,
     fontWeight: FontWeight.w600,
     height: 1.4,
@@ -162,6 +175,7 @@ class AppTypography {
   /// Medium label - secondary buttons
   static TextStyle get labelMedium => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 12,
     fontWeight: FontWeight.w500,
     height: 1.4,
@@ -172,6 +186,7 @@ class AppTypography {
   /// Small label - chips, tags
   static TextStyle get labelSmall => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontSize: 10,
     fontWeight: FontWeight.w500,
     height: 1.4,
@@ -186,6 +201,7 @@ class AppTypography {
   /// Large mono - main balance display
   static TextStyle get monoLarge => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontFeatures: _tabular,
     fontSize: 36,
     fontWeight: FontWeight.w700,
@@ -197,6 +213,7 @@ class AppTypography {
   /// Medium mono - transaction amounts
   static TextStyle get monoMedium => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontFeatures: _tabular,
     fontSize: 18,
     fontWeight: FontWeight.w600,
@@ -207,6 +224,7 @@ class AppTypography {
   /// Small mono - stats, small numbers
   static TextStyle get monoSmall => TextStyle(
     fontFamily: kSunriseFont,
+    fontFamilyFallback: kSunriseFontFallback,
     fontFeatures: _tabular,
     fontSize: 14,
     fontWeight: FontWeight.w500,

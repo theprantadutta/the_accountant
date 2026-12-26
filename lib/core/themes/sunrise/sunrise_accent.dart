@@ -1,13 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
-/// The colour a theme is "about": its gradient, its accent and the wash at the
-/// top of every screen.
+/// The colour a theme is "about": its accent, the sky at the top of every
+/// screen and the mountains in the hero cards.
 ///
-/// Sunrise is free; the other five are premium. Picking one swaps only these
-/// values, never neutrals, surfaces or the positive and negative colours, so
-/// every accent keeps the contrast Sunrise was designed with and a premium
-/// theme can never make an amount unreadable.
+/// Alpine is the default and, with Sunrise, free; the other five are premium.
+/// Picking one swaps only these values, never neutrals, surfaces or the
+/// positive and negative colours, so every accent keeps the contrast Alpine was
+/// designed with and a premium theme can never make an amount unreadable.
 enum SunriseAccent {
+  alpine('Alpine', isPremium: false),
   sunrise('Sunrise', isPremium: false),
   sapphire('Sapphire'),
   emerald('Emerald'),
@@ -20,6 +21,9 @@ enum SunriseAccent {
   /// What is written to preferences. English on purpose: it is data, not copy.
   final String storageName;
   final bool isPremium;
+
+  /// What a new install starts with.
+  static const SunriseAccent fallback = alpine;
 
   static List<SunriseAccent> get premium =>
       values.where((a) => a.isPremium).toList(growable: false);
@@ -36,9 +40,23 @@ enum SunriseAccent {
     return null;
   }
 
-  AccentSwatch swatch(Brightness brightness) =>
-      brightness == Brightness.dark ? _dark[this]! : _light[this]!;
+  AccentSwatch swatch(Brightness brightness) => _swatches.putIfAbsent(
+    (this, brightness),
+    () => brightness == Brightness.dark
+        ? _seed.night(this == alpine)
+        : _seed.day(this == alpine),
+  );
+
+  _AccentSeed get _seed => _seeds[this]!;
+
+  /// The landscape's sky, ridge and forest, for drawings that are not tied to
+  /// the theme in force (the swatches on Appearance).
+  Color get sky => _seed.sky;
+  Color get ridge => _seed.ridge;
+  Color get forest => _seed.forest;
 }
+
+final Map<(SunriseAccent, Brightness), AccentSwatch> _swatches = {};
 
 /// Everything an accent decides, for one brightness.
 @immutable
@@ -49,6 +67,7 @@ class AccentSwatch {
     required this.orbHighlight,
     required this.accent,
     required this.accentText,
+    required this.onAccent,
     required this.washTop,
     required this.washMid,
     required this.washLow,
@@ -57,9 +76,14 @@ class AccentSwatch {
     required this.tintAccent,
     required this.tintAccentSoft,
     required this.glow,
+    required this.hero,
+    required this.heroBloom,
+    required this.onHero,
+    required this.scene,
   });
 
-  /// Three stops of the main 135° gradient: start, middle, end.
+  /// Three stops of the main fill: primary buttons, Add, the selected
+  /// category. Close to the flat accent, with just enough travel to catch light.
   final List<Color> gradient;
 
   /// Three stops of the full-bleed header behind Add.
@@ -69,257 +93,234 @@ class AccentSwatch {
   final Color orbHighlight;
   final Color accent;
   final Color accentText;
+
+  /// Text and icons on [accent] and [gradient]. White by day; a deep ink at
+  /// night, where the accent is a pale tint.
+  final Color onAccent;
   final Color washTop;
   final Color washMid;
   final Color washLow;
   final Color washShortTop;
   final Color barIdle;
 
-  /// Tinted fill for accent icon tiles (Sunrise's `tintOrange`).
+  /// Tinted fill for accent icon tiles.
   final Color tintAccent;
 
-  /// A second, slightly deeper tint (Sunrise's `tintPeach`).
+  /// A second, slightly deeper tint.
   final Color tintAccentSoft;
 
-  /// What the coloured shadows under gradient surfaces are tinted with.
+  /// What the coloured shadows under filled surfaces are tinted with.
   final Color glow;
+
+  /// The sky behind the mountains in hero cards, start to end.
+  final List<Color> hero;
+
+  /// A soft glow low on the right of the hero sky, or transparent.
+  final Color heroBloom;
+
+  /// Text and icons on the hero sky.
+  final Color onHero;
+
+  /// The mountains themselves.
+  final SceneColors scene;
 }
 
-const _sunriseGradient = [
-  Color(0xFFF59E0B),
-  Color(0xFFF97316),
-  Color(0xFFF43F5E),
-];
-const _sunriseHeader = [
-  Color(0xFFFDBA74),
-  Color(0xFFFB923C),
-  Color(0xFFF43F5E),
-];
-const _sapphireGradient = [
-  Color(0xFF60A5FA),
-  Color(0xFF2563EB),
-  Color(0xFF1E3A8A),
-];
-const _sapphireHeader = [
-  Color(0xFF93C5FD),
-  Color(0xFF60A5FA),
-  Color(0xFF2563EB),
-];
-const _emeraldGradient = [
-  Color(0xFF34D399),
-  Color(0xFF059669),
-  Color(0xFF065F46),
-];
-const _emeraldHeader = [
-  Color(0xFF6EE7B7),
-  Color(0xFF34D399),
-  Color(0xFF059669),
-];
-const _rubyGradient = [Color(0xFFFB7185), Color(0xFFE11D48), Color(0xFF9F1239)];
-const _rubyHeader = [Color(0xFFFDA4AF), Color(0xFFFB7185), Color(0xFFBE123C)];
-const _amethystGradient = [
-  Color(0xFFA78BFA),
-  Color(0xFF7C3AED),
-  Color(0xFF5B21B6),
-];
-const _amethystHeader = [
-  Color(0xFFC4B5FD),
-  Color(0xFFA78BFA),
-  Color(0xFF7C3AED),
-];
-const _graphiteGradient = [
-  Color(0xFF9CA3AF),
-  Color(0xFF4B5563),
-  Color(0xFF111827),
-];
-const _graphiteHeader = [
-  Color(0xFFBFC4CC),
-  Color(0xFF6B7280),
-  Color(0xFF374151),
-];
+/// The colours of the mountain range drawn into hero cards and the splash.
+///
+/// [ranges] run from the farthest ridge to the nearest; [trees] is the forest
+/// on the front slopes. At night [snow] caps the main peak and [orb] is the
+/// moon; by day [orb] is the sun.
+@immutable
+class SceneColors {
+  const SceneColors({
+    required this.orb,
+    required this.ranges,
+    required this.trees,
+    required this.snow,
+    required this.birds,
+    required this.night,
+  });
 
-const Map<SunriseAccent, AccentSwatch> _light = {
-  SunriseAccent.sunrise: AccentSwatch(
-    gradient: _sunriseGradient,
-    header: _sunriseHeader,
-    orbHighlight: Color(0xFFFDE68A),
-    accent: Color(0xFFEA580C),
-    accentText: Color(0xFFC2410C),
-    washTop: Color(0xFFFFD7A8),
-    washMid: Color(0xFFFFC4B4),
-    washLow: Color(0xFFFFF3EA),
-    washShortTop: Color(0xFFFFE4CC),
-    barIdle: Color(0xFFFED7AA),
-    tintAccent: Color(0xFFFFF0E5),
-    tintAccentSoft: Color(0xFFFFEDD5),
-    glow: Color(0xFFF43F5E),
-  ),
-  SunriseAccent.sapphire: AccentSwatch(
-    gradient: _sapphireGradient,
-    header: _sapphireHeader,
-    orbHighlight: Color(0xFFBAE6FD),
-    accent: Color(0xFF2563EB),
-    accentText: Color(0xFF1D4ED8),
-    washTop: Color(0xFFCFE0FF),
-    washMid: Color(0xFFD9D9FF),
-    washLow: Color(0xFFF2F5FF),
-    washShortTop: Color(0xFFDCE8FF),
-    barIdle: Color(0xFFBFDBFE),
-    tintAccent: Color(0xFFEAF2FF),
-    tintAccentSoft: Color(0xFFDBEAFE),
-    glow: Color(0xFF2563EB),
-  ),
-  SunriseAccent.emerald: AccentSwatch(
-    gradient: _emeraldGradient,
-    header: _emeraldHeader,
-    orbHighlight: Color(0xFFD1FAE5),
-    accent: Color(0xFF059669),
-    accentText: Color(0xFF047857),
-    washTop: Color(0xFFC9F2DD),
-    washMid: Color(0xFFD3EFE5),
-    washLow: Color(0xFFF0FAF5),
-    washShortTop: Color(0xFFDDF5E9),
-    barIdle: Color(0xFFA7F3D0),
-    tintAccent: Color(0xFFE8F8F0),
-    tintAccentSoft: Color(0xFFD1FAE5),
-    glow: Color(0xFF059669),
-  ),
-  SunriseAccent.ruby: AccentSwatch(
-    gradient: _rubyGradient,
-    header: _rubyHeader,
-    orbHighlight: Color(0xFFFFE4E6),
-    accent: Color(0xFFE11D48),
-    accentText: Color(0xFFBE123C),
-    washTop: Color(0xFFFFC9D2),
-    washMid: Color(0xFFFFD2DA),
-    washLow: Color(0xFFFFF1F3),
-    washShortTop: Color(0xFFFFDDE3),
-    barIdle: Color(0xFFFECDD3),
-    tintAccent: Color(0xFFFFEEF1),
-    tintAccentSoft: Color(0xFFFFE4E6),
-    glow: Color(0xFFE11D48),
-  ),
-  SunriseAccent.amethyst: AccentSwatch(
-    gradient: _amethystGradient,
-    header: _amethystHeader,
-    orbHighlight: Color(0xFFEDE9FE),
-    accent: Color(0xFF7C3AED),
-    accentText: Color(0xFF6D28D9),
-    washTop: Color(0xFFE2D6FF),
-    washMid: Color(0xFFEBD5F5),
-    washLow: Color(0xFFF7F3FF),
-    washShortTop: Color(0xFFE9E1FF),
-    barIdle: Color(0xFFDDD6FE),
-    tintAccent: Color(0xFFF3EEFF),
-    tintAccentSoft: Color(0xFFEDE9FE),
-    glow: Color(0xFF7C3AED),
-  ),
-  SunriseAccent.graphite: AccentSwatch(
-    gradient: _graphiteGradient,
-    header: _graphiteHeader,
-    orbHighlight: Color(0xFFF3F4F6),
-    accent: Color(0xFF4B5563),
-    accentText: Color(0xFF374151),
-    washTop: Color(0xFFE1E3E8),
-    washMid: Color(0xFFE8E5E6),
-    washLow: Color(0xFFF7F7F7),
-    washShortTop: Color(0xFFEBECEF),
-    barIdle: Color(0xFFD1D5DB),
-    tintAccent: Color(0xFFF1F2F4),
-    tintAccentSoft: Color(0xFFE5E7EB),
-    glow: Color(0xFF374151),
-  ),
-};
+  final Color orb;
+  final List<Color> ranges;
+  final Color trees;
+  final Color snow;
+  final Color birds;
+  final bool night;
 
-const Map<SunriseAccent, AccentSwatch> _dark = {
-  SunriseAccent.sunrise: AccentSwatch(
-    gradient: _sunriseGradient,
-    header: _sunriseHeader,
-    orbHighlight: Color(0xFFFDE68A),
-    accent: Color(0xFFFB923C),
-    accentText: Color(0xFFFDBA74),
-    washTop: Color(0xFF4A2410),
-    washMid: Color(0xFF3E1A1C),
-    washLow: Color(0xFF1E1410),
-    washShortTop: Color(0xFF3A1F10),
-    barIdle: Color(0xFF4A2C18),
-    tintAccent: Color(0xFF3A2214),
-    tintAccentSoft: Color(0xFF3A2414),
-    glow: Color(0xFFF43F5E),
+  static SceneColors lerp(SceneColors a, SceneColors b, double t) {
+    if (a.ranges.length != b.ranges.length) return t < .5 ? a : b;
+    Color l(Color x, Color y) => Color.lerp(x, y, t)!;
+    return SceneColors(
+      orb: l(a.orb, b.orb),
+      ranges: [
+        for (var i = 0; i < a.ranges.length; i++) l(a.ranges[i], b.ranges[i]),
+      ],
+      trees: l(a.trees, b.trees),
+      snow: l(a.snow, b.snow),
+      birds: l(a.birds, b.birds),
+      night: t < .5 ? a.night : b.night,
+    );
+  }
+}
+
+Color _mix(Color a, Color b, double t) => Color.lerp(a, b, t)!;
+const _white = Color(0xFFFFFFFF);
+const _black = Color(0xFF000000);
+
+/// The night card colour, which accent tints are mixed into.
+const _nightCard = Color(0xFF192136);
+
+/// The five colours each theme is drawn from: its accent by day and by night,
+/// and the sky, ridges and forest of its landscape.
+class _AccentSeed {
+  const _AccentSeed(this.dayAccent, this.nightAccent, this.sky, this.ridge, this.forest);
+
+  final Color dayAccent;
+  final Color nightAccent;
+  final Color sky;
+  final Color ridge;
+  final Color forest;
+
+  AccentSwatch day(bool alpine) {
+    final a = dayAccent;
+    return AccentSwatch(
+      gradient: [_mix(a, _white, .14), a, _mix(a, _black, .1)],
+      header: [_mix(sky, _white, .4), sky, ridge],
+      orbHighlight: _mix(sky, _white, .55),
+      accent: a,
+      accentText: _mix(a, _black, .14),
+      onAccent: _white,
+      washTop: alpine ? const Color(0xFFE5E1FF) : _mix(_white, sky, .46),
+      washMid: alpine ? const Color(0xFFEDEAFE) : _mix(_white, sky, .24),
+      washLow: alpine ? const Color(0xFFF6F5FC) : const Color(0xFFF7F8FC),
+      washShortTop: alpine ? const Color(0xFFEAE6FF) : _mix(_white, sky, .34),
+      barIdle: _mix(_white, a, .28),
+      tintAccent: _mix(_white, a, .12),
+      tintAccentSoft: _mix(_white, a, .18),
+      glow: a,
+      hero: alpine
+          ? const [Color(0xFFBBAEFF), Color(0xFFFFE1D7)]
+          : [_mix(sky, _white, .17), const Color(0xFFFFF3E6)],
+      heroBloom: const Color(0x00FFFFFF),
+      onHero: alpine ? const Color(0xFF241C4A) : const Color(0xFF211D3C),
+      scene: SceneColors(
+        orb: const Color(0xFFFFF6D9),
+        ranges: alpine
+            ? const [Color(0xFFB29AEA), Color(0xFF8C78DF), Color(0xFF6F54C3)]
+            : [_mix(ridge, sky, .4), ridge, _mix(ridge, forest, .5)],
+        trees: alpine ? const Color(0xFF463383) : forest,
+        snow: _white,
+        birds: alpine ? const Color(0xFF5B488B) : _mix(forest, _white, .2),
+        night: false,
+      ),
+    );
+  }
+
+  AccentSwatch night(bool alpine) {
+    final a = nightAccent;
+    final ink = alpine ? const Color(0xFF191437) : _mix(forest, _black, .62);
+    return AccentSwatch(
+      gradient: [_mix(a, _white, .28), a, _mix(a, _black, .06)],
+      header: [_mix(ridge, _nightCard, .2), _mix(forest, _nightCard, .3), _nightCard],
+      orbHighlight: _mix(a, _white, .5),
+      accent: a,
+      accentText: _mix(a, _white, .22),
+      onAccent: ink,
+      washTop: alpine
+          ? const Color(0xFF1F2547)
+          : _mix(const Color(0xFF16213A), forest, .45),
+      washMid: alpine
+          ? const Color(0xFF141B33)
+          : _mix(const Color(0xFF0F1628), forest, .16),
+      washLow: const Color(0xFF0D1222),
+      washShortTop: alpine
+          ? const Color(0xFF1A2140)
+          : _mix(const Color(0xFF131C33), forest, .32),
+      barIdle: alpine ? const Color(0xFF57518B) : _mix(_nightCard, a, .36),
+      tintAccent: alpine ? const Color(0xFF2B3053) : _mix(_nightCard, a, .13),
+      tintAccentSoft: _mix(_nightCard, a, .2),
+      glow: _mix(a, _black, .2),
+      hero: alpine
+          ? const [Color(0xFF222954), Color(0xFF393E80), Color(0xFF6856AC)]
+          : [
+              _mix(const Color(0xFF0D1733), forest, .42),
+              _mix(const Color(0xFF142142), ridge, .61),
+            ],
+      heroBloom: alpine ? const Color(0xFFA481DF) : const Color(0x00000000),
+      onHero: _white,
+      scene: SceneColors(
+        orb: const Color(0xFFFFF9DF),
+        ranges: alpine
+            ? const [
+                Color(0xFF807ADA),
+                Color(0xFF5856AB),
+                Color(0xFF38397F),
+                Color(0xFF25285D),
+              ]
+            : [
+                _mix(ridge, sky, .4),
+                _mix(forest, ridge, .68),
+                _mix(ridge, forest, .5),
+                _mix(const Color(0xFF070C1A), forest, .65),
+              ],
+        trees: alpine ? const Color(0xFF121637) : _mix(const Color(0xFF070C1A), forest, .4),
+        snow: alpine ? const Color(0xFFC1B5FA) : sky,
+        birds: _white,
+        night: true,
+      ),
+    );
+  }
+}
+
+const Map<SunriseAccent, _AccentSeed> _seeds = {
+  SunriseAccent.alpine: _AccentSeed(
+    Color(0xFF6744DF),
+    Color(0xFFB9ABFF),
+    Color(0xFFC4B8FF),
+    Color(0xFF8372DC),
+    Color(0xFF403582),
   ),
-  SunriseAccent.sapphire: AccentSwatch(
-    gradient: _sapphireGradient,
-    header: _sapphireHeader,
-    orbHighlight: Color(0xFFBAE6FD),
-    accent: Color(0xFF60A5FA),
-    accentText: Color(0xFF93C5FD),
-    washTop: Color(0xFF10264D),
-    washMid: Color(0xFF1C1B42),
-    washLow: Color(0xFF14141C),
-    washShortTop: Color(0xFF10223F),
-    barIdle: Color(0xFF1E3157),
-    tintAccent: Color(0xFF15233A),
-    tintAccentSoft: Color(0xFF172A45),
-    glow: Color(0xFF2563EB),
+  SunriseAccent.sunrise: _AccentSeed(
+    Color(0xFFBB4312),
+    Color(0xFFFFAD77),
+    Color(0xFFFFDB9F),
+    Color(0xFFFB8D46),
+    Color(0xFFBB3552),
   ),
-  SunriseAccent.emerald: AccentSwatch(
-    gradient: _emeraldGradient,
-    header: _emeraldHeader,
-    orbHighlight: Color(0xFFD1FAE5),
-    accent: Color(0xFF34D399),
-    accentText: Color(0xFF6EE7B7),
-    washTop: Color(0xFF0E3326),
-    washMid: Color(0xFF12302A),
-    washLow: Color(0xFF121915),
-    washShortTop: Color(0xFF0F2C20),
-    barIdle: Color(0xFF154232),
-    tintAccent: Color(0xFF12301F),
-    tintAccentSoft: Color(0xFF143826),
-    glow: Color(0xFF059669),
+  SunriseAccent.sapphire: _AccentSeed(
+    Color(0xFF2056BE),
+    Color(0xFF92C4FF),
+    Color(0xFFA5DCFF),
+    Color(0xFF448FED),
+    Color(0xFF274497),
   ),
-  SunriseAccent.ruby: AccentSwatch(
-    gradient: _rubyGradient,
-    header: _rubyHeader,
-    orbHighlight: Color(0xFFFFE4E6),
-    accent: Color(0xFFFB7185),
-    accentText: Color(0xFFFDA4AF),
-    washTop: Color(0xFF4A1020),
-    washMid: Color(0xFF3E1426),
-    washLow: Color(0xFF1E1214),
-    washShortTop: Color(0xFF3A1018),
-    barIdle: Color(0xFF4A1A26),
-    tintAccent: Color(0xFF3D1A20),
-    tintAccentSoft: Color(0xFF42182A),
-    glow: Color(0xFFE11D48),
+  SunriseAccent.emerald: _AccentSeed(
+    Color(0xFF047655),
+    Color(0xFF66E4BE),
+    Color(0xFFA8F0D6),
+    Color(0xFF25BA91),
+    Color(0xFF12614E),
   ),
-  SunriseAccent.amethyst: AccentSwatch(
-    gradient: _amethystGradient,
-    header: _amethystHeader,
-    orbHighlight: Color(0xFFEDE9FE),
-    accent: Color(0xFFA78BFA),
-    accentText: Color(0xFFC4B5FD),
-    washTop: Color(0xFF2C1A4A),
-    washMid: Color(0xFF301A3E),
-    washLow: Color(0xFF18131E),
-    washShortTop: Color(0xFF26183F),
-    barIdle: Color(0xFF33245A),
-    tintAccent: Color(0xFF2A1F45),
-    tintAccentSoft: Color(0xFF2E2350),
-    glow: Color(0xFF7C3AED),
+  SunriseAccent.ruby: _AccentSeed(
+    Color(0xFFBC224D),
+    Color(0xFFFF99B0),
+    Color(0xFFFFC2CD),
+    Color(0xFFF45B82),
+    Color(0xFF9E2148),
   ),
-  SunriseAccent.graphite: AccentSwatch(
-    gradient: _graphiteGradient,
-    header: _graphiteHeader,
-    orbHighlight: Color(0xFFF3F4F6),
-    accent: Color(0xFF9CA3AF),
-    accentText: Color(0xFFD1D5DB),
-    washTop: Color(0xFF2A2D33),
-    washMid: Color(0xFF26262B),
-    washLow: Color(0xFF17161A),
-    washShortTop: Color(0xFF24262B),
-    barIdle: Color(0xFF374151),
-    tintAccent: Color(0xFF24272D),
-    tintAccentSoft: Color(0xFF2A2D33),
-    glow: Color(0xFF374151),
+  SunriseAccent.amethyst: _AccentSeed(
+    Color(0xFF8334BD),
+    Color(0xFFDB9EFF),
+    Color(0xFFE4C0FF),
+    Color(0xFFB167E5),
+    Color(0xFF6B249C),
+  ),
+  SunriseAccent.graphite: _AccentSeed(
+    Color(0xFF42546C),
+    Color(0xFFC2CFDF),
+    Color(0xFFD3DCE5),
+    Color(0xFF78899D),
+    Color(0xFF26344A),
   ),
 };

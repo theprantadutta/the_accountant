@@ -2668,5 +2668,13 @@
   "subUnitMonth": "{count, plural, =1{ወር} other{ወራት}}",
   "subUnitYear": "{count, plural, =1{ዓመት} other{ዓመታት}}",
   "subEndsOn": "ያበቃል፦ {date}",
-  "subNoEndDate": "የማብቂያ ቀን የለም"
+  "subNoEndDate": "የማብቂያ ቀን የለም",
+  "themeAccentAlpine": "አልፓይን",
+  "themeDisplayMode": "የማሳያ ሁነታ",
+  "themeColorTheme": "የቀለም ገጽታ",
+  "themeSystem": "ሲስተም",
+  "themeDefaultLabel": "ነባሪ",
+  "themeReset": "ዳግም አስጀምር",
+  "themeAllIncluded": "ሁሉም ገጽታዎች ከፕሪሚየም ጋር ተካትተዋል",
+  "themeNetWorthPreview": "የገጽታው ቅድመ እይታ በዛሬ ገጽ"
 }

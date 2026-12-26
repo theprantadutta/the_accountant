@@ -9751,4 +9751,28 @@ class L10nBn extends L10n {
 
   @override
   String get subNoEndDate => 'কোনো শেষ তারিখ নেই';
+
+  @override
+  String get themeAccentAlpine => 'আলপাইন';
+
+  @override
+  String get themeDisplayMode => 'ডিসপ্লে মোড';
+
+  @override
+  String get themeColorTheme => 'রঙের থিম';
+
+  @override
+  String get themeSystem => 'সিস্টেম';
+
+  @override
+  String get themeDefaultLabel => 'ডিফল্ট';
+
+  @override
+  String get themeReset => 'রিসেট';
+
+  @override
+  String get themeAllIncluded => 'প্রিমিয়ামে সব থিম অন্তর্ভুক্ত';
+
+  @override
+  String get themeNetWorthPreview => 'আজ স্ক্রিনে থিমের প্রিভিউ';
 }

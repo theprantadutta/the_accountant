@@ -2668,5 +2668,13 @@
   "subUnitMonth": "{count, plural, =1{Monat} other{Monate}}",
   "subUnitYear": "{count, plural, =1{Jahr} other{Jahre}}",
   "subEndsOn": "Endet: {date}",
-  "subNoEndDate": "Kein Enddatum"
+  "subNoEndDate": "Kein Enddatum",
+  "themeAccentAlpine": "Alpin",
+  "themeDisplayMode": "Darstellung",
+  "themeColorTheme": "Farbthema",
+  "themeSystem": "System",
+  "themeDefaultLabel": "Standard",
+  "themeReset": "Zurücksetzen",
+  "themeAllIncluded": "Alle Themen mit Premium inklusive",
+  "themeNetWorthPreview": "Vorschau des Themas auf Heute"
 }

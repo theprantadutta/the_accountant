@@ -51,6 +51,11 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
     required this.glow,
     required this.stripStart,
     required this.stripEnd,
+    required this.onFill,
+    required this.heroColors,
+    required this.heroBloom,
+    required this.onHero,
+    required this.scene,
   });
 
   final Brightness brightness;
@@ -110,11 +115,27 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
   final Color stripStart;
   final Color stripEnd;
 
+  /// Text and icons on a coloured fill (the accent and [gradient]). White by
+  /// day; at night the accent is a pale tint, so this is a deep ink.
+  final Color onFill;
+
+  /// The hero sky, start to end (two or three stops).
+  final List<Color> heroColors;
+
+  /// A soft glow low on the right of the hero sky; transparent when unused.
+  final Color heroBloom;
+
+  /// Text and icons on the hero sky.
+  final Color onHero;
+
+  /// The mountain range drawn into hero cards.
+  final SceneColors scene;
+
   bool get isDark => brightness == Brightness.dark;
 
-  /// Text and icons on a coloured fill (gradient, accent, negative): white in
-  /// both themes, because the fill does not change brightness with the page.
-  Color get onFill => const Color(0xFFFFFFFF);
+  /// Text on a negative (danger) fill, which keeps its contrast in both themes.
+  Color get onNegative =>
+      isDark ? const Color(0xFF2A0A12) : const Color(0xFFFFFFFF);
 
   // ------------------------------------------------------------ resolve
 
@@ -128,46 +149,48 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
       ), () => _build(brightness, accent.swatch(brightness)));
 
   static SunriseColors get light =>
-      resolve(Brightness.light, SunriseAccent.sunrise);
+      resolve(Brightness.light, SunriseAccent.fallback);
   static SunriseColors get dark =>
-      resolve(Brightness.dark, SunriseAccent.sunrise);
+      resolve(Brightness.dark, SunriseAccent.fallback);
 
   static SunriseColors _build(Brightness b, AccentSwatch s) {
     final isDark = b == Brightness.dark;
+    // Cool, faintly violet neutrals shared by every accent: the page, its ink
+    // and its cards never change with the theme, only the sky and the accent.
     return SunriseColors(
       brightness: b,
-      base: isDark ? const Color(0xFF140D0A) : const Color(0xFFFFFAF6),
+      base: isDark ? const Color(0xFF0B1020) : const Color(0xFFF6F5FC),
       washTop: s.washTop,
       washMid: s.washMid,
       washLow: s.washLow,
       washShortTop: s.washShortTop,
-      ink: isDark ? const Color(0xFFFFF4EC) : const Color(0xFF2B1B12),
-      body: isDark ? const Color(0xFFE6D3C8) : const Color(0xFF5A3E32),
-      muted: isDark ? const Color(0xFFCDB3A6) : const Color(0xFF7A5444),
-      subtle: isDark ? const Color(0xFFA88E81) : const Color(0xFF9A7869),
-      faint: isDark ? const Color(0xFF8A7064) : const Color(0xFFA8897B),
-      chevron: isDark ? const Color(0xFF6E5A50) : const Color(0xFFC9AFA2),
-      surface: isDark ? const Color(0xFF221813) : const Color(0xFFFFFFFF),
+      ink: isDark ? const Color(0xFFF2F5FF) : const Color(0xFF211D3C),
+      body: isDark ? const Color(0xFFD2DBEE) : const Color(0xFF3E3A57),
+      muted: isDark ? const Color(0xFFB4C1DB) : const Color(0xFF6C6A7E),
+      subtle: isDark ? const Color(0xFF94A1BD) : const Color(0xFF888699),
+      faint: isDark ? const Color(0xFF77839E) : const Color(0xFFA19FB1),
+      chevron: isDark ? const Color(0xFF59647E) : const Color(0xFFC3C1D1),
+      surface: isDark ? const Color(0xFF192136) : const Color(0xFFFFFFFF),
       glass: isDark ? const Color(0x0FFFFFFF) : const Color(0xBFFFFFFF),
-      tabBar: isDark ? const Color(0xE61C130F) : const Color(0xE0FFFAF6),
-      tabBarBorder: isDark ? const Color(0x14FFFFFF) : const Color(0xFFF3E4DA),
-      divider: isDark ? const Color(0x12FFFFFF) : const Color(0xFFF7EDE6),
-      toggleOff: isDark ? const Color(0xFF3A2E28) : const Color(0xFFEDE3DC),
+      tabBar: isDark ? const Color(0xF2121A2C) : const Color(0xF5FFFFFF),
+      tabBarBorder: isDark ? const Color(0x21B4C7FF) : const Color(0xFFE9E8F0),
+      divider: isDark ? const Color(0x1CB4C7FF) : const Color(0xFFEEEDF3),
+      toggleOff: isDark ? const Color(0xFF49546F) : const Color(0xFFE2E0EA),
       barIdle: s.barIdle,
-      dashed: isDark ? const Color(0xFF5A3A28) : const Color(0xFFF2C9B0),
+      dashed: isDark ? const Color(0xFF3A4466) : const Color(0xFFD3CDEE),
       accent: s.accent,
       accentText: s.accentText,
-      positive: isDark ? const Color(0xFF4ADE80) : const Color(0xFF16A34A),
-      negative: isDark ? const Color(0xFFFB7185) : const Color(0xFFE11D48),
-      chipActiveBg: isDark ? const Color(0xFFFFF4EC) : const Color(0xFF2B1B12),
-      chipActiveFg: isDark ? const Color(0xFF140D0A) : const Color(0xFFFFFFFF),
+      positive: isDark ? const Color(0xFF72E3BB) : const Color(0xFF138766),
+      negative: isDark ? const Color(0xFFFF819A) : const Color(0xFFCA3D55),
+      chipActiveBg: s.accent,
+      chipActiveFg: s.onAccent,
       tintOrange: s.tintAccent,
       tintPeach: s.tintAccentSoft,
-      tintAmber: isDark ? const Color(0xFF3A2E12) : const Color(0xFFFEF3C7),
-      tintRose: isDark ? const Color(0xFF3D1A20) : const Color(0xFFFFE4E6),
-      tintGreen: isDark ? const Color(0xFF123222) : const Color(0xFFDCFCE7),
-      tintSky: isDark ? const Color(0xFF122A3A) : const Color(0xFFE0F2FE),
-      tintViolet: isDark ? const Color(0xFF2A1F45) : const Color(0xFFEDE9FE),
+      tintAmber: isDark ? const Color(0xFF3A3219) : const Color(0xFFFDF1DC),
+      tintRose: isDark ? const Color(0xFF3D1D2C) : const Color(0xFFFCE7EB),
+      tintGreen: isDark ? const Color(0xFF14332B) : const Color(0xFFDDF4EC),
+      tintSky: isDark ? const Color(0xFF16294A) : const Color(0xFFE2ECFC),
+      tintViolet: isDark ? const Color(0xFF2B2753) : const Color(0xFFECE8FD),
       gradientStart: s.gradient[0],
       gradientMid: s.gradient[1],
       gradientEnd: s.gradient[2],
@@ -176,8 +199,13 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
       headerEnd: s.header[2],
       orbHighlight: s.orbHighlight,
       glow: s.glow,
-      stripStart: s.tintAccentSoft,
-      stripEnd: isDark ? const Color(0xFF3D1A20) : const Color(0xFFFFE4E6),
+      stripStart: s.tintAccent,
+      stripEnd: s.tintAccentSoft,
+      onFill: s.onAccent,
+      heroColors: s.hero,
+      heroBloom: s.heroBloom,
+      onHero: s.onHero,
+      scene: s.scene,
     );
   }
 
@@ -189,6 +217,13 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
     end: Alignment.bottomRight,
     colors: [gradientStart, gradientMid, gradientEnd],
     stops: const [0, .5, 1],
+  );
+
+  /// The sky behind the mountains in hero cards.
+  LinearGradient get heroGradient => LinearGradient(
+    begin: const Alignment(-.8, -1),
+    end: const Alignment(.8, 1),
+    colors: heroColors,
   );
 
   /// Two-stop version, for small fills like the toggle track.
@@ -252,7 +287,7 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
       offset: const Offset(0, 20),
       blurRadius: 40,
       spreadRadius: -24,
-      color: isDark ? const Color(0x66000000) : const Color(0x80C85A28),
+      color: isDark ? const Color(0x66020414) : const Color(0x262A1F6B),
     ),
   ];
 
@@ -292,7 +327,7 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
       offset: const Offset(0, 10),
       blurRadius: 30,
       spreadRadius: -18,
-      color: isDark ? const Color(0x40000000) : const Color(0x33C85A28),
+      color: isDark ? const Color(0x40020414) : const Color(0x1F2A1F6B),
     ),
   ];
 
@@ -343,6 +378,11 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
     glow: glow,
     stripStart: stripStart,
     stripEnd: stripEnd,
+    onFill: onFill,
+    heroColors: heroColors,
+    heroBloom: heroBloom,
+    onHero: onHero,
+    scene: scene,
   );
 
   @override
@@ -393,6 +433,16 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
       glow: l(glow, other.glow),
       stripStart: l(stripStart, other.stripStart),
       stripEnd: l(stripEnd, other.stripEnd),
+      onFill: l(onFill, other.onFill),
+      heroColors: heroColors.length == other.heroColors.length
+          ? [
+              for (var i = 0; i < heroColors.length; i++)
+                l(heroColors[i], other.heroColors[i]),
+            ]
+          : (t < .5 ? heroColors : other.heroColors),
+      heroBloom: l(heroBloom, other.heroBloom),
+      onHero: l(onHero, other.onHero),
+      scene: SceneColors.lerp(scene, other.scene, t),
     );
   }
 }
@@ -400,7 +450,7 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
 extension SunriseContext on BuildContext {
   /// The Sunrise tokens in force here.
   ///
-  /// Falls back to Sunrise Light outside a themed tree (tests, overlays built
+  /// Falls back to Alpine Light outside a themed tree (tests, overlays built
   /// before the app), so a missing extension is never a crash.
   SunriseColors get sunrise =>
       Theme.of(this).extension<SunriseColors>() ?? SunriseColors.light;

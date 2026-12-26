@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -74,20 +76,28 @@ class SunriseChip extends StatelessWidget {
 
 /// One option of a [SunriseSegmented].
 class SegmentOption<T> {
-  const SegmentOption(this.value, this.label, {this.locked = false});
+  const SegmentOption(this.value, this.label, {this.locked = false, this.icon});
 
   final T value;
   final String label;
 
   /// Shows a lock after the label (premium-only periods).
   final bool locked;
+
+  /// An optional icon before the label.
+  final IconData? icon;
 }
 
-/// The segmented control: a surface track with a sliding ink thumb.
+/// The segmented control: a soft track with a sliding accent pill.
 ///
-/// [onGradient] is the variant on the Add header: a translucent white track,
-/// a white thumb and accent text.
-class SunriseSegmented<T> extends StatelessWidget {
+/// [onGradient] is the variant on a coloured header: a translucent white
+/// track, a white pill and accent text.
+///
+/// Motion (tab pill glide): the pill's leading edge leaves first and the
+/// trailing edge follows, driven by the tap, so the pill stretches toward the
+/// new option and then contracts onto it with a slight settle. With reduced
+/// motion the pill moves without stretching.
+class SunriseSegmented<T> extends StatefulWidget {
   const SunriseSegmented({
     super.key,
     required this.options,
@@ -104,21 +114,65 @@ class SunriseSegmented<T> extends StatelessWidget {
   final double height;
 
   @override
+  State<SunriseSegmented<T>> createState() => _SunriseSegmentedState<T>();
+}
+
+class _SunriseSegmentedState<T> extends State<SunriseSegmented<T>>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _glide = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 340),
+    value: 1,
+  );
+  late int _from = _index;
+  late int _to = _index;
+
+  int get _index =>
+      widget.options.indexWhere((o) => o.value == widget.value).clamp(0, 99);
+
+  @override
+  void didUpdateWidget(SunriseSegmented<T> old) {
+    super.didUpdateWidget(old);
+    final next = _index;
+    if (next != _to) {
+      _from = _to;
+      _to = next;
+      _glide.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _glide.dispose();
+    super.dispose();
+  }
+
+  static const _lead = Interval(0, .7, curve: Curves.easeOutCubic);
+  static const _trail = Interval(.28, 1, curve: Curves.easeOutBack);
+
+  @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
-    final index = options.indexWhere((o) => o.value == value).clamp(0, 99);
-    final track = onGradient ? Colors.white.withValues(alpha: .22) : c.surface;
+    final index = _index;
+    final onGradient = widget.onGradient;
+    final options = widget.options;
+    final track = onGradient
+        ? Colors.white.withValues(alpha: .22)
+        : (c.isDark ? const Color(0x99090F21) : c.ink.withValues(alpha: .07));
     final thumb = onGradient ? Colors.white : c.chipActiveBg;
     final activeFg = onGradient ? c.accent : c.chipActiveFg;
     final idleFg = onGradient ? Colors.white : c.muted;
+    final still = MediaQuery.disableAnimationsOf(context);
 
     return Container(
-      height: height,
+      height: widget.height,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: track,
         borderRadius: BorderRadius.circular(SunriseRadius.segmented),
-        boxShadow: onGradient ? null : c.cardShadow,
+        border: c.isDark && !onGradient
+            ? Border.all(color: const Color(0x25B4C7FF))
+            : null,
       ),
       child: LayoutBuilder(
         builder: (context, box) {
@@ -126,22 +180,47 @@ class SunriseSegmented<T> extends StatelessWidget {
           final rtl = Directionality.of(context) == TextDirection.rtl;
           return Stack(
             children: [
-              AnimatedPositioned(
-                duration: SunriseMotion.tab,
-                curve: SunriseMotion.emphasized,
-                left: rtl ? null : w * index,
-                right: rtl ? w * index : null,
-                top: 0,
-                bottom: 0,
-                width: w,
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: thumb,
-                    borderRadius: BorderRadius.circular(
-                      SunriseRadius.segmentedItem,
+              AnimatedBuilder(
+                animation: _glide,
+                builder: (context, _) {
+                  final t = _glide.value;
+                  final forward = _to >= _from;
+                  final a = still ? t : _lead.transform(t);
+                  final b = still ? t : _trail.transform(t);
+                  // In layout order: the edge nearer the destination leads.
+                  final start = (_from + (_to - _from) * (forward ? b : a)) * w;
+                  final end =
+                      (_from + 1 + (_to - _from) * (forward ? a : b)) * w;
+                  final left = math.min(start, end - 8);
+                  return Positioned(
+                    left: rtl ? null : left,
+                    right: rtl ? left : null,
+                    top: 0,
+                    bottom: 0,
+                    width: math.max(8, end - left),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: thumb,
+                        gradient: onGradient || !c.isDark
+                            ? null
+                            : c.gradientShort,
+                        borderRadius: BorderRadius.circular(
+                          SunriseRadius.segmentedItem,
+                        ),
+                        boxShadow: onGradient
+                            ? null
+                            : [
+                                BoxShadow(
+                                  offset: const Offset(0, 3),
+                                  blurRadius: 10,
+                                  spreadRadius: -4,
+                                  color: c.glow.withValues(alpha: .45),
+                                ),
+                              ],
+                      ),
                     ),
-                  ),
-                ),
+                  );
+                },
               ),
               Row(
                 children: [
@@ -153,23 +232,37 @@ class SunriseSegmented<T> extends StatelessWidget {
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
-                            if (options[i].value == value) return;
+                            if (options[i].value == widget.value) return;
                             HapticFeedback.selectionClick();
-                            onChanged(options[i].value);
+                            widget.onChanged(options[i].value);
                           },
                           child: Center(
                             child: AnimatedDefaultTextStyle(
                               duration: SunriseMotion.tab,
                               style: SunriseType.label.copyWith(
-                                fontSize: 15,
+                                fontSize: 14,
                                 fontWeight: i == index
-                                    ? FontWeight.w600
-                                    : FontWeight.w500,
+                                    ? FontWeight.w700
+                                    : FontWeight.w600,
                                 color: i == index ? activeFg : idleFg,
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
+                                  if (options[i].icon != null) ...[
+                                    TweenAnimationBuilder<Color?>(
+                                      tween: ColorTween(
+                                        end: i == index ? activeFg : idleFg,
+                                      ),
+                                      duration: SunriseMotion.tab,
+                                      builder: (context, color, _) => Icon(
+                                        options[i].icon,
+                                        size: 17,
+                                        color: color,
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                  ],
                                   Flexible(
                                     child: Text(
                                       options[i].label,
@@ -215,10 +308,16 @@ class SunriseToggle extends StatelessWidget {
   final ValueChanged<bool>? onChanged;
   final String? semanticLabel;
 
+  // Toggle squash: the knob leads, stretching sideways as it travels (driven
+  // by the tap), and lands round again at the far end. Reduced motion keeps
+  // the slide and drops the stretch.
+  static const double _w = 46, _h = 28, _pad = 3, _knob = 22;
+
   @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
     final enabled = onChanged != null;
+    final still = MediaQuery.disableAnimationsOf(context);
     return Semantics(
       toggled: value,
       enabled: enabled,
@@ -232,39 +331,49 @@ class SunriseToggle extends StatelessWidget {
             : null,
         child: Opacity(
           opacity: enabled ? 1 : .5,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 180),
-            curve: Curves.easeOut,
-            width: 46,
-            height: 28,
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              color: value ? null : c.toggleOff,
-              gradient: value ? c.gradientShort : null,
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: AnimatedAlign(
-              duration: const Duration(milliseconds: 180),
-              curve: Curves.easeOut,
-              alignment: value
-                  ? AlignmentDirectional.centerEnd
-                  : AlignmentDirectional.centerStart,
-              child: Container(
-                width: 22,
-                height: 22,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Color(0x332B1B12),
-                      blurRadius: 4,
-                      offset: Offset(0, 1),
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(end: value ? 1 : 0),
+            duration: const Duration(milliseconds: 260),
+            curve: Curves.easeOutCubic,
+            builder: (context, t, _) {
+              final stretch = still ? 0.0 : math.sin(math.pi * t) * 9;
+              final knobW = _knob + stretch;
+              final travel = _w - _pad * 2 - knobW;
+              final rtl = Directionality.of(context) == TextDirection.rtl;
+              final x = (rtl ? 1 - t : t) * travel;
+              return Container(
+                width: _w,
+                height: _h,
+                padding: const EdgeInsets.all(_pad),
+                decoration: BoxDecoration(
+                  color: Color.lerp(c.toggleOff, c.accent, t),
+                  borderRadius: BorderRadius.circular(_h / 2),
+                ),
+                child: Stack(
+                  children: [
+                    Positioned(
+                      left: x,
+                      top: 0,
+                      width: knobW,
+                      height: _knob,
+                      child: const DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.all(Radius.circular(11)),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Color(0x33140F2E),
+                              blurRadius: 4,
+                              offset: Offset(0, 1),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ],
                 ),
-              ),
-            ),
+              );
+            },
           ),
         ),
       ),
@@ -466,7 +575,7 @@ class SunriseButton extends StatelessWidget {
     this.icon,
     this.loading = false,
     this.expand = true,
-    this.height = 58,
+    this.height = 54,
   });
 
   const SunriseButton.secondary({
@@ -508,7 +617,7 @@ class SunriseButton extends StatelessWidget {
       List<BoxShadow>? shadow,
     ) = switch (style) {
       SunriseButtonStyle.primary when onPressed == null => (
-        c.isDark ? const Color(0xFF2B1F19) : c.toggleOff,
+        c.toggleOff,
         null,
         c.faint,
         null,
@@ -516,11 +625,11 @@ class SunriseButton extends StatelessWidget {
       SunriseButtonStyle.primary => (
         null,
         c.gradient,
-        Colors.white,
+        c.onFill,
         enabled ? c.buttonShadow : null,
       ),
       SunriseButtonStyle.secondary => (c.surface, null, c.ink, c.cardShadow),
-      SunriseButtonStyle.destructive => (c.negative, null, Colors.white, null),
+      SunriseButtonStyle.destructive => (c.negative, null, c.onNegative, null),
       SunriseButtonStyle.ghost => (
         Colors.transparent,
         null,
