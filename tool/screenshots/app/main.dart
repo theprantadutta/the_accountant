@@ -8,6 +8,8 @@
 ///   POST /seed   a file from locales/, as JSON; fills the app with it
 ///   GET  /show?scene=home&dark=0   answers once the scene has settled, with
 ///        where its main cards are, for render.py to lift out of the picture
+///   GET  /ready?clip=add  sets a clip of the promo video up, standing still
+///   GET  /play?clip=add   performs it, for tool/promo/record.py to film
 library;
 
 import 'dart:async';
@@ -95,6 +97,12 @@ Future<void> _serve() async {
           final q = request.uri.queryParameters;
           await _stage.currentState!.show(q['scene']!, dark: q['dark'] == '1');
           request.response.write(jsonEncode(_stage.currentState!.cards()));
+        case '/ready':
+          await _stage.currentState!.ready(
+            request.uri.queryParameters['clip']!,
+          );
+        case '/play':
+          await _stage.currentState!.play(request.uri.queryParameters['clip']!);
       }
     } catch (e, stack) {
       request.response
@@ -275,6 +283,164 @@ class _StageState extends State<_Stage> {
     await _settle(1800);
   }
 
+  /// Where a finger is, while a clip plays.
+  final _finger = ValueNotifier<Offset?>(null);
+
+  void _push(Widget screen) => _navigator.currentState!.push(
+    MaterialPageRoute<void>(builder: (_) => screen),
+  );
+
+  /// Sets a clip up: what is on screen before anything moves.
+  Future<void> ready(String clip) async {
+    final container = _container!;
+    container.read(themeProvider.notifier).setMode(ThemeMode.light);
+    _navigator.currentState!.popUntil((r) => r.isFirst);
+    await _settle(500);
+    if (clip == 'coach') {
+      (container.read(aiChatProvider.notifier) as _StagedChat).clear();
+      _push(const AIAssistantScreen());
+    } else {
+      await _tap(appL10n.navToday, _tabBars);
+    }
+    await _settle(1500);
+  }
+
+  /// Performs a clip of the promo video, at the pace of someone who knows
+  /// their way around.
+  Future<void> play(String clip) async {
+    final l10n = appL10n;
+    switch (clip) {
+      case 'home':
+        await _scroll(560, 1500);
+        await _settle(900);
+        await _scroll(-560, 1100);
+      case 'add':
+        final add = _content['add'] as Map<String, dynamic>;
+        _push(const AddTransactionScreen());
+        await _settle(900);
+        await _touch(l10n.txnTapToEnterAmount);
+        await _settle(650);
+        final amount = scaled(_content, add['amount'] as num) / 100;
+        for (final key in '$amount'.split('')) {
+          await _touch(key);
+          await _settle(170);
+        }
+        await _settle(250);
+        await _touch(l10n.importDone);
+        await _settle(650);
+        // No finger: the chosen one moves to the front from under it.
+        await _tap(
+          await categoryName(_container!.read(databaseProvider), 'food_dining'),
+          null,
+        );
+        await _settle(150);
+        await _type(add['title'] as String);
+        await _settle(700);
+        await _touch(l10n.actionSave);
+        await _settle(1600);
+      case 'stats':
+        await _touch(l10n.navStats, _tabBars);
+        await _settle(1300);
+        await _touch(l10n.statsCategories, const {'SunriseChip'});
+        await _settle(1900);
+        await _scroll(420, 1300);
+        await _settle(700);
+      case 'budgets':
+        _push(const BudgetListScreen());
+        await _settle(2600);
+        await _scroll(260, 1100);
+        await _settle(500);
+      case 'coach':
+        await (_container!.read(aiChatProvider.notifier) as _StagedChat)
+            .perform();
+        await _settle(1500);
+      case 'wallets':
+        await _touch(l10n.walletsTitle, _tabBars);
+        await _settle(1700);
+        await _scroll(420, 1400);
+        await _settle(700);
+      case 'encryption':
+        _push(const PassphraseScreen());
+        await _settle(1300);
+        await _scroll(520, 1700);
+        await _settle(900);
+      case 'dark':
+        await _settle(700);
+        _container!.read(themeProvider.notifier).setMode(ThemeMode.dark);
+        await _settle(1600);
+        await _scroll(520, 1400);
+        await _settle(800);
+      default:
+        throw ArgumentError('no clip "$clip"');
+    }
+  }
+
+  /// Moves the list on top by [by], as a slow flick would.
+  Future<void> _scroll(double by, int ms) async {
+    ScrollPosition? list;
+    // What a finger mid-screen would land on: the shell keeps its other tabs
+    // alive, lists and all.
+    final view = View.of(context);
+    final hit = HitTestResult();
+    WidgetsBinding.instance.hitTestInView(
+      hit,
+      (view.physicalSize / view.devicePixelRatio).center(Offset.zero),
+      view.viewId,
+    );
+    final under = {for (final entry in hit.path) entry.target};
+    void visit(Element e) {
+      if (e.widget case Offstage(offstage: true)) return;
+      if (e case StatefulElement(:final ScrollableState state)
+          when state.widget.axis == Axis.vertical &&
+              state.position.hasContentDimensions &&
+              state.position.maxScrollExtent > 0) {
+        final box = e.renderObject;
+        if (under.contains(box)) {
+          list = state.position;
+        }
+      }
+      e.visitChildren(visit);
+    }
+
+    WidgetsBinding.instance.rootElement!.visitChildren(visit);
+    final position = list;
+    if (position == null) throw StateError('nothing to scroll');
+    await position.animateTo(
+      (position.pixels + by).clamp(0, position.maxScrollExtent),
+      duration: Duration(milliseconds: ms),
+      curve: Curves.easeInOutCubic,
+    );
+  }
+
+  /// Types into the first text field of the page on top, without the keyboard.
+  Future<void> _type(String text) async {
+    EditableTextState? field;
+    void visit(Element e) {
+      if (e.widget case Offstage(offstage: true)) return;
+      if (e case StatefulElement(
+        :final EditableTextState state,
+      ) when ModalRoute.of(e)?.isCurrent ?? false) {
+        field ??= state;
+      }
+      e.visitChildren(visit);
+    }
+
+    WidgetsBinding.instance.rootElement!.visitChildren(visit);
+    for (var n = 1; n <= text.length; n++) {
+      field!.userUpdateTextEditingValue(
+        TextEditingValue(
+          text: text.substring(0, n),
+          selection: TextSelection.collapsed(offset: n),
+        ),
+        SelectionChangedCause.keyboard,
+      );
+      await _settle(42);
+    }
+  }
+
+  Future<void> _touch(String label, [Set<String>? within]) =>
+      _tap(label, within, slowly: true);
+
   /// Where the cards worth lifting out of a picture are, in pixels.
   Map<String, List<double>> cards() {
     const wanted = {
@@ -335,14 +501,22 @@ class _StageState extends State<_Stage> {
 
   /// Taps [label] inside one of [within], the way a finger would: the shell
   /// keeps its place to itself.
-  Future<void> _tap(String label, Set<String> within) async {
+  ///
+  /// [slowly] shows the finger, and holds it long enough to be seen.
+  Future<void> _tap(
+    String label,
+    Set<String>? within, {
+    bool slowly = false,
+  }) async {
     Offset? at;
     void visit(Element e) {
       final widget = e.widget;
+      if (widget case Offstage(offstage: true)) return;
       if (widget is Text && widget.data == label) {
         final box = e.renderObject;
-        var inside = false;
+        var inside = within == null;
         e.visitAncestorElements((a) {
+          if (within == null) return false;
           inside = within.contains('${a.widget.runtimeType}');
           return !inside;
         });
@@ -357,7 +531,17 @@ class _StageState extends State<_Stage> {
     if (at == null) throw StateError('no "$label" to tap');
     final tap = at!;
     const id = 91;
-    GestureBinding.instance
+    final hand = GestureBinding.instance;
+    if (slowly) {
+      _finger.value = tap;
+      await _settle(120);
+      hand.handlePointerEvent(PointerDownEvent(pointer: id, position: tap));
+      await _settle(70);
+      hand.handlePointerEvent(PointerUpEvent(pointer: id, position: tap));
+      _finger.value = null;
+      return;
+    }
+    hand
       ..handlePointerEvent(PointerDownEvent(pointer: id, position: tap))
       ..handlePointerEvent(PointerUpEvent(pointer: id, position: tap));
     await _settle(400);
@@ -432,6 +616,7 @@ class _StageState extends State<_Stage> {
                   dark: Theme.of(context).brightness == Brightness.dark,
                 ),
               ),
+              Positioned.fill(child: _Finger(at: _finger)),
             ],
           ),
         );
@@ -459,8 +644,41 @@ class _SignedIn extends StateNotifier<AuthState> implements AuthNotifier {
 class _StagedChat extends AiChatNotifier {
   _StagedChat(super.ref);
 
+  List<String> _said = const [];
+
+  void clear() => state = const AiChatState(historyLoaded: true);
+
+  /// The last question and its answer, arriving the way a real one does.
+  Future<void> perform() async {
+    final question = ChatMessage.user(text: _said[2], id: 'q');
+    ChatMessage reply(String text, {bool done = false}) =>
+        ChatMessage.ai(text: text, id: 'a').copyWith(isStreaming: !done);
+    state = AiChatState(historyLoaded: true, messages: [question]);
+    await Future<void>.delayed(const Duration(milliseconds: 450));
+    state = AiChatState(
+      historyLoaded: true,
+      isLoading: true,
+      messages: [question, reply('')],
+    );
+    await Future<void>.delayed(const Duration(milliseconds: 1100));
+    final words = _said[3].split(' ');
+    for (var n = 1; n <= words.length; n++) {
+      state = AiChatState(
+        historyLoaded: true,
+        isLoading: true,
+        messages: [question, reply(words.take(n).join(' '))],
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 48));
+    }
+    state = AiChatState(
+      historyLoaded: true,
+      messages: [question, reply(_said[3], done: true)],
+    );
+  }
+
   /// [said] alternates: the user, the coach, the user, the coach.
   void stage(List<String> said) {
+    _said = said;
     final at = DateTime.now().subtract(const Duration(minutes: 1));
     state = AiChatState(
       historyLoaded: true,
@@ -483,4 +701,66 @@ class _NoPassphrase extends AccountDataKey {
   @override
   Future<KeyStatus> status() async =>
       const KeyStatus(protected: false, unlockedHere: false);
+}
+
+/// A soft dot where a clip touches the screen.
+class _Finger extends StatelessWidget {
+  const _Finger({required this.at});
+
+  final ValueNotifier<Offset?> at;
+
+  @override
+  Widget build(BuildContext context) {
+    return IgnorePointer(
+      child: ValueListenableBuilder(
+        valueListenable: at,
+        builder: (context, spot, _) => _Dot(spot: spot),
+      ),
+    );
+  }
+}
+
+class _Dot extends StatefulWidget {
+  const _Dot({required this.spot});
+
+  final Offset? spot;
+
+  @override
+  State<_Dot> createState() => _DotState();
+}
+
+class _DotState extends State<_Dot> {
+  Offset _last = Offset.zero;
+
+  @override
+  Widget build(BuildContext context) {
+    final down = widget.spot != null;
+    _last = widget.spot ?? _last;
+    return Stack(
+      children: [
+        Positioned(
+          left: _last.dx - 24,
+          top: _last.dy - 24,
+          child: AnimatedOpacity(
+            opacity: down ? 1 : 0,
+            duration: Duration(milliseconds: down ? 90 : 260),
+            child: AnimatedScale(
+              scale: down ? 1 : 1.5,
+              duration: Duration(milliseconds: down ? 110 : 280),
+              curve: Curves.easeOutCubic,
+              child: Container(
+                width: 48,
+                height: 48,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0x406236E0),
+                  border: Border.all(color: const Color(0x99FFFFFF), width: 2),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -138,6 +138,8 @@ All store images (Play, App Store, every language) are generated. Read
 `docs/SCREENSHOTS.md` before touching them. The iPhone and iPad sets need a Mac
 and are still the old orange ones until its Mac section has been run.
 
+The promo video is generated too: see `docs/store_listing/video/README.md`.
+
 ## Development Guidelines
 
 ### Code Generation

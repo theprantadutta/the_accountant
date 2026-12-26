@@ -1,0 +1,210 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- The promo video, one frame at a time: render.mjs calls seek(seconds) and
+     photographs the page. Everything is a function of the time, so any frame
+     can be drawn on its own. -->
+<style>
+  @font-face { font-family: DMS; src: url(../../assets/fonts/DMSans-Bold.ttf); font-weight: 700 900 }
+  @font-face { font-family: DMS; src: url(../../assets/fonts/DMSans-Medium.ttf); font-weight: 400 600 }
+  * { box-sizing: border-box; margin: 0 }
+  html, body { width: 1920px; height: 1080px; overflow: hidden }
+  body { font-family: DMS, sans-serif; background: #E8E0FF; position: relative; color: #211D3C }
+  #sky, #sun, .layer, #birds { position: absolute; left: 0; top: 0 }
+  #sky { width: 1920px; height: 1080px; background: linear-gradient(#CFC6FF 0%, #E9DEFF 42%, #FFE3D6 74%, #FFD3C4 100%) }
+  #sun { width: 760px; height: 760px; margin: -380px; background: radial-gradient(circle, #FFF6D2 0 20%, rgba(255,240,196,.62) 20.4%, rgba(255,240,205,.0) 68%) }
+  .layer { height: 1080px }
+  #stage { position: absolute; inset: 0; perspective: 2600px }
+  .phone { position: absolute; left: 0; top: 0; width: 520px; padding: 11px; border-radius: 66px; background: #17122E; transform-origin: 50% 50%;
+    box-shadow: 0 0 0 2px #51487C, 0 70px 110px -24px rgba(40, 22, 110, .50), 0 18px 40px rgba(40, 22, 110, .24) }
+  .screen { position: relative; overflow: hidden; border-radius: 55px; width: 498px; height: 1079px; background: #EDE7FF }
+  .screen img { position: absolute; inset: 0; width: 100%; height: 100% }
+  .words { position: absolute; width: 980px; top: 0; height: 1080px; display: flex; flex-direction: column; justify-content: center; padding-bottom: 130px }
+  .words h1 { font-size: 112px; line-height: 1.04; letter-spacing: -.04em; font-weight: 800 }
+  .words h1 div { overflow: hidden; padding: 6px 14px 18px 0; margin-bottom: -14px; white-space: nowrap }
+  .words h1 span { display: inline-block; white-space: pre }
+  .words .accent { color: #5E33DB }
+  .words p { font-size: 42px; line-height: 1.36; font-weight: 500; color: #4C4573; margin-top: 30px; max-width: 720px; text-wrap: balance }
+  #title { position: absolute; inset: 0; text-align: center }
+  #title img { position: absolute; left: 50%; top: 210px; width: 236px; margin-left: -118px; border-radius: 54px; box-shadow: 0 40px 70px -14px rgba(66, 34, 170, .55) }
+  #title h1 { position: absolute; left: 0; right: 0; top: 486px; font-size: 148px; letter-spacing: -.045em; font-weight: 800; line-height: 1.1 }
+  #title p { position: absolute; left: 0; right: 0; top: 660px; font-size: 60px; font-weight: 700; color: #5E33DB; letter-spacing: -.02em }
+  #end { position: absolute; left: 140px; top: 0; height: 1080px; width: 900px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-bottom: 90px }
+  #end img { width: 150px; border-radius: 35px; box-shadow: 0 26px 50px -10px rgba(66, 34, 170, .5) }
+  #end h1 { font-size: 142px; line-height: 1.02; letter-spacing: -.045em; font-weight: 800; margin-top: 40px }
+  #end p { font-size: 44px; font-weight: 500; color: #4C4573; margin-top: 26px }
+  #end b { display: inline-block; margin-top: 46px; padding: 26px 46px; border-radius: 60px; font-size: 42px; font-weight: 700; color: #fff; background: linear-gradient(120deg, #7A55EE, #5528CF); box-shadow: 0 26px 46px -14px rgba(80, 40, 200, .6) }
+</style>
+<div id="sky"></div><div id="sun"></div><svg id="birds" width="1920" height="1080"></svg>
+<div id="land"></div>
+<div id="stage"></div>
+<div id="text"></div>
+<div id="title"><img src="../../assets/launcher/app-icon-1024.png"><h1>The Accountant</h1><p>Money, brighter.</p></div>
+<div id="end"><img src="../../assets/launcher/app-icon-1024.png"><h1>Money,<br><span style="color:#5E33DB">brighter.</span></h1><p>The Accountant</p><b>Get it on Google Play</b></div>
+<script src="story.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const part = (t, a, b) => clamp((t - a) / (b - a));
+const mix = (a, b, k) => a + (b - a) * k;
+const inOut = k => k < .5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2;
+const out = k => 1 - (1 - k) ** 4;
+const spring = k => k >= 1 ? 1 : 1 - Math.exp(-6.5 * k) * Math.cos(9 * k) * (1 - k);
+const noise = seed => x => { const s = Math.sin(x * 127.1 + seed * 311.7) * 43758.5453; return s - Math.floor(s) };
+
+// ---- When things happen.
+const { BAR, INTRO, OUTRO, SWAP, SCENES, FPS, OUTRO_SHOTS } = STORY;
+let clock = INTRO;
+for (const s of SCENES) { s.start = clock; s.length = s.bars * BAR; s.speed = (s.to - s.from) / s.length; clock += s.length; s.end = clock }
+const LENGTH = clock + OUTRO;
+
+// ---- The range. Nearer layers pass faster.
+const LAND = [
+  { colour: '#CDBBF8', shade: '#A797E6', seed: 3, step: 430, low: 250, high: 610, pan: 420, snow: true },
+  { colour: '#A897EA', shade: '#8274D6', seed: 11, step: 360, low: 190, high: 430, pan: 760 },
+  { colour: '#7D6FD6', shade: '#5D4FB4', seed: 5, step: 520, low: 120, high: 285, pan: 1250 },
+  { colour: '#5546AC', shade: '#43358F', seed: 17, step: 400, low: 70, high: 165, pan: 1900 },
+];
+for (const l of LAND) {
+  const n = noise(l.seed), wide = 1920 + l.pan + 40, pts = [];
+  for (let i = -1; (i - 1) * l.step < wide; i++) {
+    const peak = (i & 1) === 0;
+    pts.push([(i + (n(i + .5) - .5) * .5) * l.step, peak ? l.low + (l.high - l.low) * (.45 + .55 * n(i)) : l.low * (.55 + .5 * n(i)), peak]);
+  }
+  const at = (x, h) => `${x.toFixed(1)},${(1080 - h).toFixed(1)}`;
+  let art = `<polygon points="-600,1080 ${pts.map(([x, h]) => at(x, h)).join(' ')} ${wide + 600},1080" fill="${l.colour}"/>`;
+  pts.forEach(([x, h, peak], i) => {
+    if (!peak || !i || i === pts.length - 1) return;
+    const [ax, ah] = pts[i - 1], [bx, bh] = pts[i + 1];
+    art += `<polygon points="${at(x, h)} ${at(bx, bh)} ${at(x + (bx - x) * .35, 0)} ${at(x - (x - ax) * .12, h * .55)}" fill="${l.shade}" opacity=".3"/>`;
+    if (l.snow && h > 430) {
+      const s = (f, dx, dh) => at(x + dx * f, h + dh * f), la = ax - x, lh = ah - h, ra = bx - x, rh = bh - h;
+      art += `<polygon points="${at(x, h)} ${s(.38, la, lh)} ${at(x + la * .19, h + lh * .26)} ${at(x + la * .07, h + lh * .42)} ${at(x + ra * .08, h + rh * .24)} ${at(x + ra * .22, h + rh * .4)} ${s(.31, ra, rh)}" fill="#FFFAF5"/>`;
+    }
+  });
+  if (l === LAND[3]) {
+    const f = noise(23);
+    let d = '';
+    for (let i = -2; i * 52 < wide; i++) {
+      const x = (i + f(i) * .8) * 52, h = 46 + 92 * f(i + .4) + 26 * Math.sin(i / 5), w = h * .23, y = 1082;
+      d += `M${x} ${y - h}l${w * .5} ${h * .36}h${-w * .2}l${w * .45} ${h * .3}h${-w * .2}l${w * .5} ${h * .34}h${-w * 2.1}l${w * .5} ${-h * .34}h${-w * .2}l${w * .45} ${-h * .3}h${-w * .2}z`;
+    }
+    art += `<path d="${d}" fill="#2F2768"/>`;
+  }
+  $('land').insertAdjacentHTML('beforeend', `<svg class="layer" width="${wide}" height="1080" viewBox="0 0 ${wide} 1080">${art}</svg>`);
+  l.el = $('land').lastChild;
+}
+
+// ---- The words of each scene, a span a word.
+for (const s of SCENES) {
+  const line = (t, c) => `<div class="${c}">${t.split(' ').map(w => `<span>${w} </span>`).join('')}</div>`;
+  $('text').insertAdjacentHTML('beforeend', `<div class="words" style="left:${s.side === 'left' ? 900 : 150}px"><h1>${line(s.top, '')}${line(s.accent, 'accent')}</h1><p>${s.sub}</p></div>`);
+  s.el = $('text').lastChild;
+}
+const phone = () => { $('stage').insertAdjacentHTML('beforeend', '<div class="phone"><div class="screen"><img><img></div></div>'); return $('stage').lastChild };
+const last = OUTRO_SHOTS.map(src => { const p = phone(); p.querySelector('img').src = src; return p });
+const hero = phone(), [under, over] = hero.querySelectorAll('img');
+
+const show = async (img, src) => { if (img.dataset.src !== src) { img.dataset.src = src; img.src = src; await img.decode() } };
+const frame = (s, t) => {
+  const at = clamp(s.from + (t - s.start) * (s.speed || 1), 0, s.to);
+  return `../../build/promo/${s.clip}/${String(Math.floor(at * FPS + .001) + 1).padStart(5, '0')}.jpg`;
+};
+/** Where the phone is for scene s at t: middle x, scale, and the height on its
+ *  screen (0 top, 1 bottom) that sits mid-picture. */
+const place = (s, t) => {
+  const x = s.side === 'left' ? 470 : 1430, keys = s.focus, at = t - s.start;
+  let a = keys[0], b = a;
+  for (const k of keys) { if (k[0] <= at) a = b = k; else { b = k; break } }
+  // A key says when to have arrived; the move takes at most .9 s.
+  const k = a === b ? 1 : inOut(part(at, Math.max(a[0], b[0] - .9), b[0]));
+  return { x, scale: mix(a[1], b[1], k), look: mix(a[2], b[2], k) };
+};
+
+window.seek = async t => {
+  const whole = t / LENGTH;
+  // Scenery. In the opening it rises into place.
+  const up = 1 - out(part(t, 0, 1.9));
+  const pan = mix(whole, inOut(whole), .25);
+  LAND.forEach((l, i) => l.el.style.transform = `translate(${-l.pan * pan}px, ${up * (90 + i * 130)}px)`);
+  // The sun starts beside the title, then keeps above the words.
+  const climb = inOut(part(t, INTRO - 1, INTRO + 2.4));
+  $('sun').style.transform = `translate(${mix(1440, mix(1010, 900, whole), climb)}px, ${mix(290, 132, climb) + up * 460}px)`;
+  let birds = '';
+  for (let i = 0; i < 5; i++) {
+    const x = ((t * 34 + i * 47 + (i > 2 ? 900 : 0)) % 2300) - 150, y = 150 + i % 3 * 34 + (i > 2 ? 60 : 0) + Math.sin(t * .8 + i) * 9, f = 5 + Math.sin(t * 7 + i * 1.7) * 6, w = 15 - i;
+    birds += `<path d="M${x - w} ${y - f}Q${x - w * .4} ${y - f * .9} ${x} ${y}Q${x + w * .4} ${y - f * .9} ${x + w} ${y - f}" fill="none" stroke="#5546AC" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+  }
+  $('birds').innerHTML = birds;
+
+  // Opening title.
+  const T = $('title'), gone = inOut(part(t, INTRO - .8, INTRO - .2));
+  T.style.display = t < INTRO - .2 ? '' : 'none';
+  T.style.opacity = 1 - gone; T.style.transform = `translateY(${-140 * gone}px)`;
+  const pop = spring(part(t, .3, 1.35));
+  T.children[0].style.transform = `scale(${pop}) rotate(${(1 - pop) * -14}deg)`;
+  T.children[0].style.opacity = part(t, .3, .45);
+  [[1, .65], [2, .95]].forEach(([i, a]) => { const k = out(part(t, a, a + .75)); T.children[i].style.opacity = k; T.children[i].style.transform = `translateY(${(1 - k) * 60}px)` });
+
+  // The phone, going from one scene's place to the next's.
+  const n = SCENES.findIndex(s => t < s.end), s = SCENES[n < 0 ? SCENES.length - 1 : n], next = n < 0 ? null : SCENES[n + 1];
+  const here = n >= 0 ? s : SCENES.at(-1);
+  hero.style.display = t > INTRO - .55 && t < LENGTH - OUTRO + .8 ? '' : 'none';
+  if (hero.style.display === '') {
+    let p = place(here, Math.min(t, here.end)), turn = 0, dip = 0, blend = 0;
+    const idle = Math.sin(t * .9) * 1.6;
+    // Half of a swap belongs to either scene.
+    const before = SCENES[(n < 0 ? SCENES.length : n) - 1];
+    let from, to, k;
+    if (next && t > here.end - SWAP / 2) { from = here; to = next; k = (t - (here.end - SWAP / 2)) / SWAP }
+    else if (n > 0 && t < here.start + SWAP / 2) { from = before; to = here; k = .5 + (t - here.start) / SWAP }
+    let base = here.side === 'left' ? 9 : -9;
+    if (from) {
+      const e = inOut(clamp(k)), a = place(from, Math.min(t, from.end)), b = place(to, to.start);
+      p = { x: mix(a.x, b.x, e), scale: mix(a.scale, b.scale, e) - Math.sin(e * Math.PI) * .07, look: mix(a.look, b.look, e) };
+      const dir = Math.sign(b.x - a.x);
+      base = mix(from.side === 'left' ? 9 : -9, to.side === 'left' ? 9 : -9, e);
+      turn = Math.sin(e * Math.PI) * 26 * dir;
+      blend = inOut(part(k, .32, .68));
+      await show(under, frame(from, Math.min(t, from.end - .001)));
+      await show(over, frame(to, Math.max(t, to.start)));
+    } else {
+      await show(over, frame(here, Math.min(t, here.end - .001)));
+      blend = 1;
+    }
+    over.style.opacity = blend;
+    const enter = 1 - out(part(t, INTRO - .55, INTRO + .6)), leave = inOut(part(t, LENGTH - OUTRO, LENGTH - OUTRO + .8));
+    dip = enter * 1250 + leave * 1300;
+    const high = 1101, y = 540 + (.5 - p.look) * high * p.scale + dip;
+    hero.style.transform = `translate(${p.x - 260}px, ${y - high / 2}px) rotateY(${base + turn + idle}deg) rotateX(${2 + enter * 16}deg) rotateZ(${enter * 5}deg) scale(${p.scale})`;
+  }
+
+  // Words: up through a slot, then away.
+  for (const c of SCENES) {
+    const on = t > c.start - .2 && t < c.end + .2;
+    c.el.style.display = on ? '' : 'none';
+    if (!on) continue;
+    const first = c === SCENES[0], a = c.start + (first ? .1 : -.06), z = c.end - SWAP * .5, off = inOut(part(t, z, z + .36));
+    [...c.el.querySelectorAll('span')].forEach((w, i) => { const k = out(part(t, a + i * .075, a + i * .075 + .7)); w.style.transform = `translateY(${(1 - k) * 125}%)` });
+    const k = out(part(t, a + .42, a + 1.15));
+    c.el.querySelector('p').style.cssText = `opacity:${k};transform:translateY(${(1 - k) * 34}px)`;
+    c.el.style.opacity = 1 - off;
+    c.el.style.transform = `translateX(${(c.side === 'left' ? 1 : -1) * 70 * off}px)`;
+  }
+
+  // Closing.
+  const e0 = LENGTH - OUTRO + .1, E = $('end');
+  E.style.display = t > e0 ? '' : 'none';
+  if (t > e0) [...E.children].forEach((c, i) => {
+    const k = i === 0 || i === 3 ? spring(part(t, e0 + .1 + i * .16, e0 + 1.1 + i * .16)) : out(part(t, e0 + .1 + i * .16, e0 + .9 + i * .16));
+    c.style.opacity = part(t, e0 + .1 + i * .16, e0 + .35 + i * .16);
+    c.style.transform = i === 0 || i === 3 ? `scale(${mix(.5, 1, k)})` : `translateY(${(1 - k) * 60}px)`;
+  });
+  const fan = [[1115, 610, -11, .70], [1645, 610, 11, .70], [1380, 560, 0, .84]];
+  last.forEach((p, i) => {
+    p.style.display = t > e0 ? '' : 'none';
+    const [x, y, r, z] = fan[i], k = out(part(t, e0 + (i === 2 ? 0 : .22), e0 + 1.15 + (i === 2 ? 0 : .22)));
+    p.style.transform = `translate(${mix(1380, x, i === 2 ? 1 : k) - 260}px, ${y - 550 + (1 - k) * 1150 + Math.sin(t * 1.1 + i) * 5}px) rotateZ(${r * k}deg) scale(${z})`;
+  });
+};
+Promise.all([document.fonts.load('800 40px DMS'), document.fonts.load('500 40px DMS'), ...[...document.images].filter(i => i.src).map(i => i.decode())]).then(() => { window.READY = LENGTH });
+</script>
