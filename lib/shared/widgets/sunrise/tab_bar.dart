@@ -25,7 +25,7 @@ class SunriseTabItem {
   final bool badge;
 }
 
-/// The frosted five-slot tab bar: two tabs, the gradient Add pill, two tabs.
+/// The frosted five-slot tab bar: two tabs, the Add button, two tabs.
 class SunriseTabBar extends StatelessWidget {
   const SunriseTabBar({
     super.key,
@@ -75,7 +75,7 @@ class SunriseTabBar extends StatelessWidget {
     final c = context.sunrise;
     final item = items[i];
     final active = i == currentIndex;
-    final color = active ? c.accent : c.faint;
+    final color = active ? c.accentText : c.muted;
     return Expanded(
       child: Semantics(
         selected: active,
@@ -98,7 +98,7 @@ class SunriseTabBar extends StatelessWidget {
                     tween: Tween(end: active ? 1 : 0),
                     duration: SunriseMotion.tab,
                     builder: (_, fill, _) =>
-                        Icon(item.icon, size: 26, color: color, fill: fill),
+                        Icon(item.icon, size: 24, color: color, fill: fill),
                   ),
                   if (item.badge)
                     PositionedDirectional(
@@ -123,7 +123,7 @@ class SunriseTabBar extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: SunriseType.tabLabel.copyWith(
                   color: color,
-                  fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
                 ),
               ),
             ],
@@ -152,33 +152,23 @@ class _AddButton extends StatelessWidget {
           onTap();
         },
         scale: .92,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 44,
-              height: 30,
-              decoration: BoxDecoration(
-                gradient: c.gradient,
-                borderRadius: BorderRadius.circular(10),
-                boxShadow: c.selectedShadow,
-              ),
-              alignment: Alignment.center,
-              child: const Icon(
-                Symbols.add_rounded,
-                color: Colors.white,
-                size: 22,
-                weight: 600,
-              ),
+        child: Center(
+          child: Container(
+            width: 49,
+            height: 49,
+            decoration: BoxDecoration(
+              gradient: c.gradient,
+              borderRadius: BorderRadius.circular(SunriseRadius.category),
+              boxShadow: c.selectedShadow,
             ),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: SunriseType.tabLabel.copyWith(color: c.faint),
+            alignment: Alignment.center,
+            child: Icon(
+              Symbols.add_rounded,
+              color: c.onFill,
+              size: 25,
+              weight: 600,
             ),
-          ],
+          ),
         ),
       ),
     );

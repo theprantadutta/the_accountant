@@ -52,7 +52,7 @@ class SubscriptionDashboardScreen extends ConsumerWidget {
             }
           },
           backgroundColor: AppColors.primaryAccent,
-          child: const Icon(Icons.add, color: Colors.white),
+          child: Icon(Icons.add, color: AppColors.onAccent),
         ),
         body: CappedBody(
           child: state.isLoading
@@ -468,7 +468,7 @@ class _SubscriptionCard extends ConsumerWidget {
               item.specialType == TransactionSpecialType.repetitive
                   ? L10n.of(context).subCancelBillTitle
                   : L10n.of(context).subCancelSubTitle,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: AppColors.onStatus),
             ),
           ),
         ],

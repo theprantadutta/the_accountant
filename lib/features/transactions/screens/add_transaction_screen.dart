@@ -1160,14 +1160,10 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     final c = context.sunrise;
     final l10n = L10n.of(context);
 
-    final sheet = Container(
-      decoration: BoxDecoration(
-        color: c.base,
-        borderRadius: SunriseRadius.sheetTop,
-      ),
+    final sheet = Padding(
       padding: const EdgeInsets.fromLTRB(
         SunriseSpace.screenX,
-        26,
+        14,
         SunriseSpace.screenX,
         24,
       ),
@@ -1256,39 +1252,38 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     );
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(
-        statusBarColor: Colors.transparent,
-        systemNavigationBarColor: c.base,
-        systemNavigationBarIconBrightness: c.isDark
-            ? Brightness.light
-            : Brightness.dark,
-      ),
+      value: (c.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+          .copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: c.base,
+            systemNavigationBarIconBrightness: c.isDark
+                ? Brightness.light
+                : Brightness.dark,
+          ),
       child: Scaffold(
         backgroundColor: c.base,
-        body: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                keyboardDismissBehavior:
-                    ScrollViewKeyboardDismissBehavior.onDrag,
-                child: SunriseContentWidth(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _buildHeader(canTransfer, currencySymbol),
-                      // The sheet rides up over the header by a few dozen dp.
-                      Transform.translate(
-                        offset: const Offset(0, -40),
-                        child: sheet,
-                      ),
-                    ],
+        body: SunriseBackground(
+          child: Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
+                  child: SunriseContentWidth(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildHeader(canTransfer, currencySymbol),
+                        sheet,
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            // Save button (sticky at bottom)
-            _buildSaveButton(),
-          ],
+              // Save button (sticky at bottom)
+              _buildSaveButton(),
+            ],
+          ),
         ),
       ),
     );
@@ -1303,8 +1298,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     };
   }
 
-  /// The full-bleed sunrise header: close, title, scan (or delete), the type
-  /// control and the big amount.
+  /// The top of the form: close, title, scan (or delete), the type control
+  /// and the big amount, on the page's own sky.
   Widget _buildHeader(bool canTransfer, String currencySymbol) {
     final c = context.sunrise;
     final l10n = L10n.of(context);
@@ -1315,15 +1310,13 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
             TransactionTypeSelection.income => l10n.addNewIncome,
             TransactionTypeSelection.transfer => l10n.addNewTransfer,
           };
-    final onGlass = c.onFill.withValues(alpha: .18);
 
-    return Container(
-      decoration: BoxDecoration(gradient: c.headerGradient),
+    return Padding(
       padding: EdgeInsets.fromLTRB(
         SunriseSpace.screenX,
-        MediaQuery.paddingOf(context).top + 8,
+        MediaQuery.paddingOf(context).top + 10,
         SunriseSpace.screenX,
-        76,
+        8,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1333,8 +1326,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
               SunriseIconButton(
                 icon: Symbols.close_rounded,
                 tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                background: onGlass,
-                foreground: c.onFill,
                 onTap: () => Navigator.of(context).pop(),
               ),
               Expanded(
@@ -1343,46 +1334,40 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   textAlign: TextAlign.center,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: SunriseType.pushTitle.copyWith(color: c.onFill),
+                  style: SunriseType.section.copyWith(color: c.ink),
                 ),
               ),
               if (_isEditing)
                 SunriseIconButton(
                   icon: Symbols.delete_rounded,
                   tooltip: l10n.addDelete,
-                  background: onGlass,
-                  foreground: c.onFill,
                   onTap: _deleteTransaction,
                 )
               else ...[
                 SunriseIconButton(
                   icon: Symbols.auto_awesome_rounded,
                   tooltip: l10n.quickAddTitle,
-                  background: onGlass,
-                  foreground: c.onFill,
                   onTap: _quickAdd,
                 ),
                 const SizedBox(width: 8),
                 SunriseIconButton(
                   icon: Symbols.document_scanner_rounded,
                   tooltip: l10n.addScanReceipt,
-                  background: onGlass,
-                  foreground: c.onFill,
                   onTap: _scanReceipt,
                 ),
               ],
             ],
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 16),
           _buildTypeSelector(canTransfer),
-          const SizedBox(height: 26),
+          const SizedBox(height: 18),
           _buildAmountDisplay(currencySymbol),
         ],
       ),
     );
   }
 
-  /// Expense / Income / Transfer on the header gradient.
+  /// Expense / Income / Transfer.
   ///
   /// What a transaction *is* cannot be edited (an expense cannot become a
   /// transfer, because a transfer is a pair of rows), so while editing only
@@ -1405,8 +1390,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       // the save button, which is labelled "Transfer" in transfer mode too.
       key: const ValueKey('transaction-type-selector'),
       child: SunriseSegmented<TransactionTypeSelection>(
-        onGradient: true,
-        height: 46,
         value: _transactionType,
         options: [for (final t in types) SegmentOption(t, _typeLabel(t))],
         onChanged: _isEditing ? (_) {} : _onTypeChanged,
@@ -1414,15 +1397,16 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     );
   }
 
-  /// The amount at 64/600 in white, decimals at half strength. Tapping opens
-  /// the calculator keypad.
+  /// The amount, large in the accent, decimals at half strength. Tapping
+  /// opens the calculator keypad.
   Widget _buildAmountDisplay(String currencySymbol) {
     final c = context.sunrise;
     final l10n = L10n.of(context);
     final hasAmount = _amount > 0;
     final whole = _formatAmount(_amount.truncateToDouble());
     final cents = ((_amount * 100).round() % 100).toString().padLeft(2, '0');
-    final big = SunriseType.amountHero.copyWith(color: c.onFill);
+    final ink = c.isDark ? const Color(0xFFEDEAFF) : c.accent;
+    final big = SunriseType.amountHero.copyWith(color: ink, fontSize: 48);
 
     return Semantics(
       button: true,
@@ -1438,10 +1422,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
           children: [
             Text(
               l10n.addAmount,
-              style: SunriseType.label.copyWith(
-                color: c.onFill.withValues(alpha: .85),
-                fontSize: 15,
-              ),
+              style: SunriseType.label.copyWith(color: c.muted, fontSize: 13.5),
             ),
             const SizedBox(height: 4),
             FittedBox(
@@ -1451,18 +1432,12 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
                 children: [
-                  Text(
-                    currencySymbol,
-                    style: big.copyWith(
-                      fontSize: 54,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
+                  Text(currencySymbol, style: big),
+                  const SizedBox(width: 2),
                   Text(whole, style: big),
                   Text(
                     '.$cents',
-                    style: big.copyWith(color: c.onFill.withValues(alpha: .5)),
+                    style: big.copyWith(color: ink.withValues(alpha: .5)),
                   ),
                 ],
               ),
@@ -1472,9 +1447,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
               hasAmount
                   ? L10n.of(context).txnTapToEditAmount
                   : L10n.of(context).txnTapToEnterAmount,
-              style: SunriseType.caption.copyWith(
-                color: c.onFill.withValues(alpha: .8),
-              ),
+              style: SunriseType.caption.copyWith(color: c.subtle),
             ),
           ],
         ),

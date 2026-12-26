@@ -47,9 +47,9 @@ class SunriseChip extends StatelessWidget {
               ? Colors.transparent
               : c.surface,
           borderRadius: BorderRadius.circular(SunriseRadius.chip),
-          border: outlined && !selected
-              ? Border.all(color: c.tabBarBorder, width: 1.2)
-              : null,
+          border: Border.all(
+            color: selected ? Colors.transparent : c.tabBarBorder,
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -442,7 +442,7 @@ class SunriseSearchField extends StatelessWidget {
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: SunriseRadius.inputAll,
-          borderSide: BorderSide.none,
+          borderSide: BorderSide(color: c.tabBarBorder),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: SunriseRadius.inputAll,
@@ -450,13 +450,7 @@ class SunriseSearchField extends StatelessWidget {
         ),
       ),
     );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: SunriseRadius.inputAll,
-        boxShadow: c.cardShadow,
-      ),
-      child: SizedBox(height: 46, child: field),
-    );
+    return SizedBox(height: 47, child: field);
   }
 }
 

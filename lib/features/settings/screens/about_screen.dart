@@ -152,10 +152,10 @@ class AboutScreen extends StatelessWidget {
               ),
             ],
           ),
-          child: const Icon(
+          child: Icon(
             Icons.account_balance_wallet,
             size: 50,
-            color: Colors.white,
+            color: AppColors.onAccent,
           ),
         ),
         SizedBox(height: AppSpacing.lg),
@@ -274,10 +274,10 @@ class AboutScreen extends StatelessWidget {
           gradient: AppColors.primaryGradient,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: const Icon(
+        child: Icon(
           Icons.account_balance_wallet,
           size: 32,
-          color: Colors.white,
+          color: AppColors.onAccent,
         ),
       ),
     );
@@ -333,10 +333,10 @@ class AboutScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.account_balance_wallet,
                   size: 36,
-                  color: Colors.white,
+                  color: AppColors.onAccent,
                 ),
               ),
               SizedBox(height: AppSpacing.sm),
@@ -389,12 +389,12 @@ class AboutScreen extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.link, color: Colors.white, size: 18),
+                      Icon(Icons.link, color: AppColors.onAccent, size: 18),
                       SizedBox(width: AppSpacing.xs),
                       Text(
                         L10n.of(context).settingsPrantaDutta,
                         style: TextStyle(
-                          color: Colors.white,
+                          color: AppColors.onAccent,
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
                         ),

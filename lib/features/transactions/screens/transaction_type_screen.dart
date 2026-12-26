@@ -415,7 +415,7 @@ class _TransactionTypeScreenState extends ConsumerState<TransactionTypeScreen> {
                       onPressed: () => Navigator.of(context).pop(),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: _accentColor,
-                        foregroundColor: Colors.white,
+                        foregroundColor: AppColors.onStatus,
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),

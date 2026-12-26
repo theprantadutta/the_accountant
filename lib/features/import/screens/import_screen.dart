@@ -659,17 +659,17 @@ class _ImportScreenState extends ConsumerState<ImportScreen> {
       onPressed: _busy || !ready ? null : _runImport,
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primaryAccent,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.onAccent,
         padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
         shape: RoundedRectangleBorder(borderRadius: AppSpacing.borderRadiusMd),
       ),
       child: _busy
-          ? const SizedBox(
+          ? SizedBox(
               width: 24,
               height: 24,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: Colors.white,
+                color: AppColors.onAccent,
               ),
             )
           : Text(

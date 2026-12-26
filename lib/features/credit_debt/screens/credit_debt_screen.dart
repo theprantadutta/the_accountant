@@ -422,7 +422,7 @@ class _CreditDebtScreenState extends ConsumerState<CreditDebtScreen> {
                 ),
                 child: Text(
                   L10n.of(context).creditRecord,
-                  style: TextStyle(color: Colors.white),
+                  style: TextStyle(color: AppColors.onStatus),
                 ),
               ),
             ],
@@ -478,7 +478,7 @@ class _CreditDebtScreenState extends ConsumerState<CreditDebtScreen> {
           backgroundColor: AppColors.success,
           action: SnackBarAction(
             label: L10n.of(context).txUndo,
-            textColor: Colors.white,
+            textColor: AppColors.onStatus,
             onPressed: () {
               ref
                   .read(creditDebtProvider.notifier)

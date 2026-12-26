@@ -84,13 +84,13 @@ class NeoButton extends StatelessWidget {
       NeoButtonStyle.primary => (
         null,
         gradient ?? c.gradient,
-        Colors.white,
+        c.onFill,
         enabled ? c.buttonShadow : null,
       ),
       NeoButtonStyle.secondary => (c.surface, null, c.ink, c.cardShadow),
       NeoButtonStyle.ghost => (Colors.transparent, null, c.accentText, null),
-      NeoButtonStyle.danger => (c.negative, null, Colors.white, null),
-      NeoButtonStyle.success => (c.positive, null, Colors.white, null),
+      NeoButtonStyle.danger => (c.negative, null, c.onNegative, null),
+      NeoButtonStyle.success => (c.positive, null, c.onNegative, null),
     };
 
     final content = isLoading
@@ -262,7 +262,7 @@ class NeoFAB extends StatelessWidget {
           boxShadow: c.buttonShadow,
         ),
         alignment: Alignment.center,
-        child: Icon(icon, color: Colors.white, size: size * .46),
+        child: Icon(icon, color: c.onFill, size: size * .46),
       ),
     );
     return heroTag == null ? fab : Hero(tag: heroTag!, child: fab);

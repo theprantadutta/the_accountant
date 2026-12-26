@@ -13,7 +13,7 @@ abstract final class SunriseRadius {
   static const double iconTileSm = 11;
   static const double iconTile = 14;
   static const double iconTileLg = 17;
-  static const double input = 14;
+  static const double input = 17;
   static const double segmented = 15;
   static const double segmentedItem = 11;
   static const double category = 17;
@@ -79,33 +79,33 @@ abstract final class SunriseType {
     fontFamily: kSunriseFont,
     fontFamilyFallback: kSunriseFontFallback,
     fontSize: 64,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -2.56,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -2,
     height: 1.05,
     fontFeatures: _tabular,
   );
   static const TextStyle largeTitle = TextStyle(
     fontFamily: kSunriseFont,
     fontFamilyFallback: kSunriseFontFallback,
-    fontSize: 34,
-    fontWeight: FontWeight.w600,
+    fontSize: 27,
+    fontWeight: FontWeight.w700,
     letterSpacing: -1,
     height: 1.15,
   );
   static const TextStyle greeting = TextStyle(
     fontFamily: kSunriseFont,
     fontFamilyFallback: kSunriseFontFallback,
-    fontSize: 30,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -.9,
+    fontSize: 23,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -1,
     height: 1.15,
   );
   static const TextStyle balance = TextStyle(
     fontFamily: kSunriseFont,
     fontFamilyFallback: kSunriseFontFallback,
-    fontSize: 40,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -1.2,
+    fontSize: 37,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -1.7,
     height: 1.1,
     fontFeatures: _tabular,
   );
@@ -113,51 +113,56 @@ abstract final class SunriseType {
     fontFamily: kSunriseFont,
     fontFamilyFallback: kSunriseFontFallback,
     fontSize: 28,
-    fontWeight: FontWeight.w600,
-    letterSpacing: -.56,
+    fontWeight: FontWeight.w700,
+    letterSpacing: -1,
     height: 1.2,
   );
   static const TextStyle statValue = TextStyle(
     fontFamily: kSunriseFont,
+    letterSpacing: -.7,
     fontFamilyFallback: kSunriseFontFallback,
-    fontSize: 22,
-    fontWeight: FontWeight.w600,
+    fontSize: 21,
+    fontWeight: FontWeight.w700,
     height: 1.2,
     fontFeatures: _tabular,
   );
   static const TextStyle pushTitle = TextStyle(
     fontFamily: kSunriseFont,
+    letterSpacing: -.8,
     fontFamilyFallback: kSunriseFontFallback,
-    fontSize: 20,
-    fontWeight: FontWeight.w600,
+    fontSize: 22,
+    fontWeight: FontWeight.w700,
     height: 1.25,
   );
   static const TextStyle section = TextStyle(
     fontFamily: kSunriseFont,
+    letterSpacing: -.55,
     fontFamilyFallback: kSunriseFontFallback,
     fontSize: 18,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     height: 1.3,
   );
   static const TextStyle button = TextStyle(
     fontFamily: kSunriseFont,
     fontFamilyFallback: kSunriseFontFallback,
     fontSize: 16,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     height: 1.25,
   );
   static const TextStyle rowTitle = TextStyle(
     fontFamily: kSunriseFont,
+    letterSpacing: -.2,
     fontFamilyFallback: kSunriseFontFallback,
-    fontSize: 15,
-    fontWeight: FontWeight.w500,
+    fontSize: 14.5,
+    fontWeight: FontWeight.w600,
     height: 1.3,
   );
   static const TextStyle amount = TextStyle(
     fontFamily: kSunriseFont,
+    letterSpacing: -.25,
     fontFamilyFallback: kSunriseFontFallback,
-    fontSize: 15,
-    fontWeight: FontWeight.w600,
+    fontSize: 14.5,
+    fontWeight: FontWeight.w700,
     height: 1.3,
     fontFeatures: _tabular,
   );
@@ -193,8 +198,8 @@ abstract final class SunriseType {
   static const TextStyle tabLabel = TextStyle(
     fontFamily: kSunriseFont,
     fontFamilyFallback: kSunriseFontFallback,
-    fontSize: 10,
-    fontWeight: FontWeight.w500,
+    fontSize: 11,
+    fontWeight: FontWeight.w600,
     height: 1.2,
   );
 }

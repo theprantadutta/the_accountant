@@ -64,7 +64,7 @@ class TransactionTile extends StatelessWidget {
       child: Row(
         children: [
           leading ?? IconTile(icon: icon, emoji: emoji, color: iconColor),
-          const SizedBox(width: 12),
+          const SizedBox(width: 11),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +83,7 @@ class TransactionTile extends StatelessWidget {
                   subtitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: SunriseType.caption.copyWith(color: c.subtle),
+                  style: SunriseType.caption.copyWith(color: c.muted),
                 ),
               ],
             ),
@@ -109,7 +109,7 @@ class TransactionTile extends StatelessWidget {
                 if (trailingBelow != null) ...[
                   const SizedBox(height: 2),
                   DefaultTextStyle.merge(
-                    style: SunriseType.caption.copyWith(color: c.subtle),
+                    style: SunriseType.caption.copyWith(color: c.muted),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     child: trailingBelow!,

@@ -168,10 +168,10 @@ class _ContactSupportScreenState extends ConsumerState<ContactSupportScreen> {
               gradient: AppColors.primaryGradient,
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.support_agent,
               size: 26,
-              color: Colors.white,
+              color: AppColors.onAccent,
             ),
           ),
           SizedBox(height: AppSpacing.sm),

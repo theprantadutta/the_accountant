@@ -7,7 +7,7 @@ import 'package:the_accountant/shared/widgets/sunrise/controls.dart';
 import 'package:the_accountant/shared/widgets/sunrise/headers.dart';
 import 'package:the_accountant/shared/widgets/sunrise/pressable.dart';
 
-/// A labelled card of [SettingsRow]s ("PREFERENCES", "ACCOUNT", ...).
+/// A labelled card of [SettingsRow]s ("Preferences", "Account", ...).
 class SettingsGroup extends StatelessWidget {
   const SettingsGroup({
     super.key,
@@ -70,7 +70,7 @@ class SettingsGroup extends StatelessWidget {
 /// What sits at the end of a [SettingsRow].
 enum SettingsTrailing { chevron, external, none }
 
-/// One settings row: tinted 36dp tile, title (and subtitle), trailing.
+/// One settings row: tinted 39dp tile, title (and subtitle), trailing.
 ///
 /// Variants: chevron (default), a [value] before the chevron, a [toggle], an
 /// external-link glyph, or [destructive] (negative title, no chevron).
@@ -154,11 +154,10 @@ class SettingsRow extends StatelessWidget {
             emoji: emoji,
             color: tint,
             background: destructive ? c.tintRose : iconBackground,
-            size: 36,
-            radius: SunriseRadius.iconTileSm,
+            size: 39,
             iconSize: 20,
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 11),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -185,7 +184,7 @@ class SettingsRow extends StatelessWidget {
                       subtitle!,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: SunriseType.caption.copyWith(color: c.subtle),
+                      style: SunriseType.caption.copyWith(color: c.muted),
                     ),
                   ),
                 ],
@@ -205,7 +204,7 @@ class SettingsRow extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 textAlign: TextAlign.end,
-                style: SunriseType.label.copyWith(color: c.subtle),
+                style: SunriseType.label.copyWith(color: c.muted),
               ),
             ),
           ],
@@ -219,13 +218,13 @@ class SettingsRow extends StatelessWidget {
                 Icon(
                   Symbols.chevron_right_rounded,
                   size: 20,
-                  color: c.chevron,
+                  color: c.muted,
                   textDirection: Directionality.of(context),
                 ),
               ],
               SettingsTrailing.external => [
                 const SizedBox(width: 4),
-                Icon(Symbols.open_in_new_rounded, size: 20, color: c.chevron),
+                Icon(Symbols.open_in_new_rounded, size: 19, color: c.muted),
               ],
               SettingsTrailing.none => const <Widget>[],
             },

@@ -519,11 +519,11 @@ class _UpcomingTransactionsScreenState
                       HapticFeedback.mediumImpact();
                       _markAsPaid(transaction);
                     },
-                    icon: const Icon(Icons.check_circle, size: 18),
+                    icon: Icon(Icons.check_circle, size: 18),
                     label: Text(L10n.of(context).txMarkAsPaid2),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.success,
-                      foregroundColor: Colors.white,
+                      foregroundColor: AppColors.onStatus,
                       padding: const EdgeInsets.symmetric(vertical: 8),
                     ),
                   ),
@@ -570,7 +570,7 @@ class _UpcomingTransactionsScreenState
           backgroundColor: AppColors.success,
           action: SnackBarAction(
             label: L10n.of(context).txUndo,
-            textColor: Colors.white,
+            textColor: AppColors.onStatus,
             onPressed: () {
               ref
                   .read(upcomingProvider.notifier)

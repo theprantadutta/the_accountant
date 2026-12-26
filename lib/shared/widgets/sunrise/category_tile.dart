@@ -77,7 +77,7 @@ class CategoryTile extends StatelessWidget {
                   : Icon(
                       icon,
                       size: size * .46,
-                      color: selected ? Colors.white : glyph,
+                      color: selected ? c.onFill : glyph,
                       fill: selected ? 1 : 0,
                     ),
             ),

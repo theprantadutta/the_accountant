@@ -627,7 +627,7 @@ class _Section extends StatelessWidget {
                     child: Text(
                       '$selected',
                       style: SunriseType.label.copyWith(
-                        color: Colors.white,
+                        color: c.onFill,
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
                       ),

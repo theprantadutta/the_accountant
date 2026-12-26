@@ -174,7 +174,13 @@ const _nightCard = Color(0xFF192136);
 /// The five colours each theme is drawn from: its accent by day and by night,
 /// and the sky, ridges and forest of its landscape.
 class _AccentSeed {
-  const _AccentSeed(this.dayAccent, this.nightAccent, this.sky, this.ridge, this.forest);
+  const _AccentSeed(
+    this.dayAccent,
+    this.nightAccent,
+    this.sky,
+    this.ridge,
+    this.forest,
+  );
 
   final Color dayAccent;
   final Color nightAccent;
@@ -222,7 +228,11 @@ class _AccentSeed {
     final ink = alpine ? const Color(0xFF191437) : _mix(forest, _black, .62);
     return AccentSwatch(
       gradient: [_mix(a, _white, .28), a, _mix(a, _black, .06)],
-      header: [_mix(ridge, _nightCard, .2), _mix(forest, _nightCard, .3), _nightCard],
+      header: [
+        _mix(ridge, _nightCard, .2),
+        _mix(forest, _nightCard, .3),
+        _nightCard,
+      ],
       orbHighlight: _mix(a, _white, .5),
       accent: a,
       accentText: _mix(a, _white, .22),
@@ -264,7 +274,9 @@ class _AccentSeed {
                 _mix(ridge, forest, .5),
                 _mix(const Color(0xFF070C1A), forest, .65),
               ],
-        trees: alpine ? const Color(0xFF121637) : _mix(const Color(0xFF070C1A), forest, .4),
+        trees: alpine
+            ? const Color(0xFF121637)
+            : _mix(const Color(0xFF070C1A), forest, .4),
         snow: alpine ? const Color(0xFFC1B5FA) : sky,
         birds: _white,
         night: true,

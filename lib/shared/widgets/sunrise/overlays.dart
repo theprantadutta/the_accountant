@@ -148,7 +148,7 @@ Future<T?> showSunriseSheet<T>({
     enableDrag: enableDrag,
     backgroundColor: Colors.transparent,
     elevation: 0,
-    barrierColor: const Color(0x8C140D0A),
+    barrierColor: const Color(0x85100E27),
     builder: builder,
   );
 }
@@ -309,7 +309,7 @@ Future<T?> showSunriseDialog<T>({
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierColor: const Color(0x8C140D0A),
+    barrierColor: const Color(0x85100E27),
     builder: builder,
   );
 }
@@ -402,7 +402,7 @@ void showSunriseSnack(
     ),
     SnackTone.info => (
       Symbols.info_rounded,
-      c.isDark ? c.gradientMid : c.gradientStart,
+      c.isDark ? const Color(0xFF6744DF) : const Color(0xFFB9ABFF),
     ),
   };
   if (tone == SnackTone.error) HapticFeedback.mediumImpact();
@@ -415,7 +415,14 @@ void showSunriseSnack(
         duration: duration,
         content: Row(
           children: [
-            Icon(icon, color: color, fill: 1, size: 20),
+            // The icon leads, popping in just after the bar lands.
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: .4, end: 1),
+              duration: const Duration(milliseconds: 420),
+              curve: Curves.easeOutBack,
+              builder: (_, s, child) => Transform.scale(scale: s, child: child),
+              child: Icon(icon, color: color, fill: 1, size: 20),
+            ),
             const SizedBox(width: 10),
             Expanded(child: Text(message)),
           ],

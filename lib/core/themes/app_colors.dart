@@ -123,6 +123,15 @@ class AppColors {
   /// colours. They are drawn behind white text, so they read either way.
   static SunriseColors get _sunrise => _palette.sunrise ?? SunriseColors.dark;
 
+  /// Text and icons on [primaryAccent] or [primaryGradient].
+  static Color get onAccent => _sunrise.onFill;
+
+  /// Text on a wallet's own colour, which is a mid tone in either theme.
+  static const Color onWallet = Color(0xFFFFFFFF);
+
+  /// Text and icons on a filled [success], [error] or [warning].
+  static Color get onStatus => _sunrise.onNegative;
+
   static LinearGradient get primaryGradient => _sunrise.gradient;
 
   static LinearGradient get secondaryGradient => _sunrise.gradientShort;

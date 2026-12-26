@@ -4,7 +4,8 @@ import 'package:the_accountant/core/themes/sunrise/sunrise_colors.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_tokens.dart';
 import 'package:the_accountant/shared/widgets/sunrise/pressable.dart';
 
-/// A 40dp circular button on the surface colour (back, close, bell, filter).
+/// A 40dp circular button on the surface colour, with a hairline ring
+/// (back, close, bell, filter).
 class SunriseIconButton extends StatelessWidget {
   const SunriseIconButton({
     super.key,
@@ -42,7 +43,7 @@ class SunriseIconButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: background ?? c.surface,
           shape: BoxShape.circle,
-          boxShadow: background == null ? c.cardShadow : null,
+          border: background == null ? Border.all(color: c.tabBarBorder) : null,
         ),
         alignment: Alignment.center,
         child: Icon(icon, size: iconSize, color: foreground ?? c.ink),
@@ -192,14 +193,17 @@ class PushHeader extends StatelessWidget {
   }
 }
 
-/// An uppercase section label above a group ("PREFERENCES", "PLANNING").
+/// The heading above a group ("Preferences", "Planning").
+///
+/// Some labels are stored in capitals from when they were drawn that way;
+/// [sentenceCase] brings those back to a normal heading.
 class SectionLabel extends StatelessWidget {
   const SectionLabel(
     this.text, {
     super.key,
     this.color,
     this.trailing,
-    this.padding = const EdgeInsetsDirectional.fromSTEB(4, 0, 4, 10),
+    this.padding = const EdgeInsetsDirectional.fromSTEB(1, 0, 1, 10),
   });
 
   final String text;
@@ -218,10 +222,13 @@ class SectionLabel extends StatelessWidget {
             child: Semantics(
               header: true,
               child: Text(
-                text.toUpperCase(),
+                sentenceCase(text),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: SunriseType.overline.copyWith(color: color ?? c.subtle),
+                style: SunriseType.section.copyWith(
+                  color: color ?? c.ink,
+                  fontSize: 17,
+                ),
               ),
             ),
           ),
@@ -287,8 +294,8 @@ class SectionTitle extends StatelessWidget {
                             overflow: TextOverflow.ellipsis,
                             style: SunriseType.label.copyWith(
                               color: c.accentText,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13.5,
                             ),
                           ),
                         ),
@@ -309,4 +316,14 @@ class SectionTitle extends StatelessWidget {
       ),
     );
   }
+}
+
+/// "HELP & SUPPORT" → "Help & support". Anything not wholly in capitals, and
+/// short acronyms, are left alone, as are scripts without letter case.
+String sentenceCase(String text) {
+  if (text.length <= 3 || text != text.toUpperCase()) return text;
+  final lower = text.toLowerCase();
+  if (lower == text) return text;
+  return lower.characters.first.toUpperCase() +
+      lower.characters.skip(1).toString();
 }

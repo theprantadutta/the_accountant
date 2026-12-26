@@ -860,18 +860,18 @@ class _MicButton extends StatelessWidget {
                   ScaleTransition(scale: a, child: child),
               child: listening
                   ? Container(
-                      key: const ValueKey('stop'),
+                      key: ValueKey('stop'),
                       width: 24,
                       height: 24,
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: c.onFill,
                         borderRadius: BorderRadius.circular(6),
                       ),
                     )
-                  : const Icon(
+                  : Icon(
                       Symbols.mic_rounded,
                       key: ValueKey('mic'),
-                      color: Colors.white,
+                      color: c.onFill,
                       size: 34,
                       fill: 1,
                     ),
@@ -1565,24 +1565,14 @@ class VoiceLogButton extends StatefulWidget {
   State<VoiceLogButton> createState() => _VoiceLogButtonState();
 }
 
-class _VoiceLogButtonState extends State<VoiceLogButton>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 2400),
-  )..repeat();
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
+class _VoiceLogButtonState extends State<VoiceLogButton> {
+  // A flat accent circle the size of the eye and bell beside it. No gloss and
+  // no idle pulse: it sits on the most visited screen, where anything that
+  // moves on its own all day turns into noise.
   @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
     final l10n = L10n.of(context);
-    final reduceMotion = MediaQuery.of(context).disableAnimations;
     return Semantics(
       button: true,
       label: l10n.voiceButton,
@@ -1593,52 +1583,25 @@ class _VoiceLogButtonState extends State<VoiceLogButton>
             HapticFeedback.mediumImpact();
             widget.onTap();
           },
-          child: SizedBox.square(
-            dimension: 48,
-            child: AnimatedBuilder(
-              animation: _pulse,
-              builder: (context, child) {
-                final p = reduceMotion ? 0.0 : _pulse.value;
-                return Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // A ring that breathes out, inviting a tap.
-                    Container(
-                      width: 44 + 10 * p,
-                      height: 44 + 10 * p,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: c.gradientMid.withValues(alpha: .5 * (1 - p)),
-                          width: 2,
-                        ),
-                      ),
-                    ),
-                    child!,
-                  ],
-                );
-              },
-              child: Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  gradient: c.orbGradient,
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: c.glow.withValues(alpha: .55),
-                      blurRadius: 16,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
+          child: Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              gradient: c.gradient,
+              shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: c.glow.withValues(alpha: .28),
+                  blurRadius: 10,
+                  offset: const Offset(0, 3),
                 ),
-                child: const Icon(
-                  Symbols.mic_rounded,
-                  color: Colors.white,
-                  size: 22,
-                  fill: 1,
-                ),
-              ),
+              ],
+            ),
+            child: Icon(
+              Symbols.mic_rounded,
+              color: c.onFill,
+              size: 21,
+              fill: 1,
             ),
           ),
         ),

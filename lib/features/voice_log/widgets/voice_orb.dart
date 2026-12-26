@@ -81,7 +81,7 @@ class _VoiceOrbState extends State<VoiceOrb> with TickerProviderStateMixin {
                       widget.icon,
                       key: ValueKey(widget.icon),
                       size: widget.size * .2,
-                      color: Colors.white,
+                      color: c.onFill,
                       fill: 1,
                     ),
             ),
@@ -156,59 +156,39 @@ class _OrbPainter extends CustomPainter {
       }
     }
 
-    // The core: a lit sphere in the theme gradient.
+    // The core: a flat disc in the theme's fill, deepening toward the edge.
+    // No white gloss: the design's buttons are matte.
     final coreRect = Rect.fromCircle(center: center, radius: core);
     canvas.drawCircle(
       center,
       core,
       Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(-.35, -.45),
-          radius: 1,
-          colors: [highlight, mid, end],
-          stops: const [0, .55, 1],
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [start, mid, end],
         ).createShader(coreRect),
     );
 
-    // A sheen turning across it, faster while thinking.
-    canvas.save();
-    canvas.clipPath(Path()..addOval(coreRect));
-    final spin = t * tau * (thinking ? 8 : 1.5);
-    canvas.drawCircle(
-      center,
-      core,
-      Paint()
-        ..blendMode = BlendMode.softLight
-        ..shader = SweepGradient(
-          transform: GradientRotation(spin),
-          colors: [
-            Colors.white.withValues(alpha: .0),
-            Colors.white.withValues(alpha: .55),
-            start.withValues(alpha: .0),
-            end.withValues(alpha: .35),
-            Colors.white.withValues(alpha: .0),
-          ],
-        ).createShader(coreRect),
-    );
-    // A soft highlight, top left.
-    canvas.drawCircle(
-      center + Offset(-core * .35, -core * .42),
-      core * .38,
-      Paint()
-        ..shader =
-            RadialGradient(
-              colors: [
-                Colors.white.withValues(alpha: .45),
-                Colors.white.withValues(alpha: 0),
-              ],
-            ).createShader(
-              Rect.fromCircle(
-                center: center + Offset(-core * .35, -core * .42),
-                radius: core * .38,
-              ),
-            ),
-    );
-    canvas.restore();
+    // While thinking, a slow band of the deeper tone turns across it.
+    if (thinking) {
+      canvas.save();
+      canvas.clipPath(Path()..addOval(coreRect));
+      canvas.drawCircle(
+        center,
+        core,
+        Paint()
+          ..shader = SweepGradient(
+            transform: GradientRotation(t * tau * 8),
+            colors: [
+              end.withValues(alpha: 0),
+              end.withValues(alpha: .45),
+              end.withValues(alpha: 0),
+            ],
+          ).createShader(coreRect),
+      );
+      canvas.restore();
+    }
 
     // Thinking: sparks circling the core.
     if (thinking) {

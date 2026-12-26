@@ -247,13 +247,13 @@ class _HelpScreenState extends State<HelpScreen> {
         children: [
           Row(
             children: [
-              Icon(Symbols.tips_and_updates_rounded, color: c.onFill, size: 28),
+              Icon(Symbols.tips_and_updates_rounded, color: c.onHero, size: 28),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   l10n.settingsGettingStarted,
                   style: SunriseType.section.copyWith(
-                    color: c.onFill,
+                    color: c.onHero,
                     fontSize: 20,
                   ),
                 ),
@@ -274,20 +274,20 @@ class _HelpScreenState extends State<HelpScreen> {
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: c.onFill.withValues(alpha: .18),
+                      color: c.onHero.withValues(alpha: .18),
                       borderRadius: BorderRadius.circular(18),
                     ),
                     child: Column(
                       children: [
                         Text(
                           '${i + 1}',
-                          style: SunriseType.section.copyWith(color: c.onFill),
+                          style: SunriseType.section.copyWith(color: c.onHero),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           steps[i],
                           textAlign: TextAlign.center,
-                          style: SunriseType.label.copyWith(color: c.onFill),
+                          style: SunriseType.label.copyWith(color: c.onHero),
                         ),
                       ],
                     ),

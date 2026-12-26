@@ -187,8 +187,8 @@ class _ForeignAmountSheetState extends State<_ForeignAmountSheet> {
                 icon: Symbols.currency_exchange_rounded,
                 iconColor: c.accent,
                 title: l10n.addForeignCurrency,
-                value:
-                    '$_currency  ${CurrencyInfo.getSymbol(_currency)}'.trim(),
+                value: '$_currency  ${CurrencyInfo.getSymbol(_currency)}'
+                    .trim(),
                 onTap: _pickCurrency,
               ),
             ],

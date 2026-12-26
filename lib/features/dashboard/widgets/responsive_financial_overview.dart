@@ -1,6 +1,4 @@
 import 'package:fl_chart/fl_chart.dart';
-import 'package:the_accountant/core/services/financial_calculation_service.dart';
-import 'package:the_accountant/features/dashboard/providers/net_worth_preferences_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -32,7 +30,6 @@ import 'package:the_accountant/features/subscriptions/screens/subscription_dashb
 import 'package:the_accountant/features/transactions/screens/transaction_list_screen.dart';
 import 'package:the_accountant/features/transactions/screens/transaction_type_screen.dart';
 import 'package:the_accountant/features/transactions/widgets/sunrise_transaction_row.dart';
-import 'package:the_accountant/features/wallets/providers/wallet_provider.dart';
 import 'package:the_accountant/features/networth/providers/net_worth_provider.dart';
 import 'package:the_accountant/features/networth/screens/net_worth_screen.dart';
 import 'package:the_accountant/features/voice_log/widgets/voice_log_sheet.dart';
@@ -458,7 +455,7 @@ class _Header extends ConsumerWidget {
                         child: Text(
                           unread > 99 ? '99+' : '$unread',
                           style: SunriseType.tabLabel.copyWith(
-                            color: Colors.white,
+                            color: c.onNegative,
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -484,7 +481,8 @@ class _Header extends ConsumerWidget {
   }
 }
 
-/// The frosted net-worth card with the wallet split bar.
+/// The net-worth hero: the figure over the theme's mountains, and how this
+/// month has moved it.
 class _NetWorthCard extends ConsumerWidget {
   const _NetWorthCard({super.key, required this.monthDelta, this.onTap});
 
@@ -504,26 +502,6 @@ class _NetWorthCard extends ConsumerWidget {
     // account balances alone, which made lending money read as losing it and
     // borrowing as gaining it; see NetWorthService for the definition.
     final total = ref.watch(netWorthProvider).asData?.value.total ?? 0;
-    final walletState = ref.watch(walletProvider);
-
-    // The accounts beside the total are the ones in it.
-    final includeCards = ref.watch(creditCardsInNetWorthProvider);
-    final wallets = walletState.wallets
-        .where(
-          (w) => FinancialCalculationService.countsInNetWorth(
-            w,
-            includeCreditCards: includeCards,
-          ),
-        )
-        .toList();
-    final balances = walletState.walletBalances;
-    int balanceOf(Wallet w) => balances[w.id] ?? w.balance;
-
-    // Split by size; only positive balances take room on the bar.
-    final positive = wallets.where((w) => balanceOf(w) > 0).toList()
-      ..sort((a, b) => balanceOf(b).compareTo(balanceOf(a)));
-    final sum = positive.fold<int>(0, (s, w) => s + balanceOf(w));
-    final ramp = _ramp(c, positive.length);
 
     final deltaCents = (monthDelta * 100).round();
     final deltaText = deltaCents.formatCurrencyWithSign(
@@ -533,46 +511,32 @@ class _NetWorthCard extends ConsumerWidget {
       numberFormat: nf,
     );
 
-    return SunriseCard(
-      glass: true,
-      radius: SunriseRadius.heroBig,
-      padding: const EdgeInsets.all(SunriseSpace.hero),
+    return GradientCard(
       onTap: onTap,
+      height: 172,
+      padding: const EdgeInsets.fromLTRB(19, 17, 19, 17),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              // The label takes what it needs and the pill the rest. Both used
-              // to flex, so they split the row in half and the pill's
-              // "this month" was cut off however much room the label left.
               Text(
                 l10n.todayNetWorth,
-                style: SunriseType.label.copyWith(color: c.muted, fontSize: 15),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Sensitive(
-                    child: SunrisePill(
-                      label: l10n.todayThisMonthDelta(
-                        deltaText.replaceFirst('-', '−'),
-                      ),
-                      color: deltaCents >= 0 ? c.accentText : c.negative,
-                      background: deltaCents >= 0 ? c.tintPeach : c.tintRose,
-                      fontSize: 13,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                    ),
-                  ),
+                style: SunriseType.label.copyWith(
+                  color: c.onHero,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
                 ),
+              ),
+              const SizedBox(width: 6),
+              Icon(
+                Symbols.chevron_right_rounded,
+                size: 18,
+                color: c.onHero.withValues(alpha: .7),
               ),
             ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 6),
           Sensitive(
             child: FittedBox(
               fit: BoxFit.scaleDown,
@@ -580,134 +544,21 @@ class _NetWorthCard extends ConsumerWidget {
               child: Text(
                 '${total < 0 ? '−' : ''}${total.abs().formatCurrency(currency, useDecimals: decimals && total.abs() < 10000000, numberFormat: nf)}',
                 maxLines: 1,
-                style: SunriseType.balance.copyWith(color: c.ink),
+                style: SunriseType.balance.copyWith(color: c.onHero),
               ),
             ),
           ),
-          if (positive.isNotEmpty) ...[
-            const SizedBox(height: 18),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(5),
-              child: SizedBox(
-                height: 10,
-                child: Row(
-                  children: [
-                    for (var i = 0; i < positive.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 3),
-                      Expanded(
-                        // At least 4% wide, so a small wallet still shows.
-                        flex: (balanceOf(positive[i]) * 1000 ~/ sum).clamp(
-                          40,
-                          1000,
-                        ),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(5),
-                            gradient: LinearGradient(colors: ramp[i]),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+          const SizedBox(height: 9),
+          Sensitive(
+            child: HeroTag(
+              icon: deltaCents >= 0
+                  ? Symbols.trending_up_rounded
+                  : Symbols.trending_down_rounded,
+              label: l10n.todayThisMonthDelta(deltaText.replaceFirst('-', '−')),
             ),
-            const SizedBox(height: 14),
-            Wrap(
-              spacing: 16,
-              runSpacing: 8,
-              alignment: WrapAlignment.spaceBetween,
-              children: [
-                for (var i = 0; i < positive.length && i < 3; i++)
-                  _Legend(
-                    color: ramp[i].last,
-                    label: positive[i].name,
-                    value: balanceOf(positive[i]).formatCurrency(
-                      positive[i].currency,
-                      useDecimals: false,
-                      numberFormat: nf,
-                    ),
-                  ),
-                if (positive.length > 3)
-                  Text(
-                    l10n.todayMoreWallets(positive.length - 3),
-                    style: SunriseType.label.copyWith(color: c.subtle),
-                  ),
-              ],
-            ),
-          ],
+          ),
         ],
       ),
-    );
-  }
-
-  /// Two-stop gradients walking along the brand gradient, one per wallet.
-  static List<List<Color>> _ramp(SunriseColors c, int n) {
-    if (n <= 0) return const [];
-    final stops = [c.gradientStart, c.gradientMid, c.gradientEnd];
-    Color at(double t) {
-      final scaled = t * 2;
-      final i = scaled.floor().clamp(0, 1);
-      return Color.lerp(stops[i], stops[i + 1], scaled - i)!;
-    }
-
-    if (n == 1) return [stops.sublist(0, 2)];
-    return [
-      for (var i = 0; i < n; i++) [at(i / n), at(((i + 1) / n).clamp(0, 1))],
-    ];
-  }
-}
-
-class _Legend extends StatelessWidget {
-  const _Legend({
-    required this.color,
-    required this.label,
-    required this.value,
-  });
-
-  final Color color;
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.sunrise;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 8,
-          height: 8,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 8),
-        // As wide as the card allows, rather than a fixed 200: long account
-        // names ("Standard Chartered Bank") were cut off with room to spare.
-        ConstrainedBox(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width - 96,
-          ),
-          child: Wrap(
-            spacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text(
-                label,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: SunriseType.label.copyWith(color: c.ink, fontSize: 14),
-              ),
-              Sensitive(
-                child: Text(
-                  value,
-                  maxLines: 1,
-                  style: SunriseType.label.copyWith(color: c.ink, fontSize: 14),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }
@@ -724,25 +575,30 @@ class _CoachCard extends StatelessWidget {
     final c = context.sunrise;
     return SunriseCard(
       onTap: onTap,
-      padding: const EdgeInsets.all(14),
+      color: c.tintOrange,
+      border: Border.all(
+        color: c.isDark ? const Color(0x45A599FF) : c.tintPeach,
+      ),
+      shadow: false,
+      padding: const EdgeInsets.all(12),
       child: Row(
         children: [
           Container(
-            width: 44,
-            height: 44,
+            width: 40,
+            height: 40,
             decoration: BoxDecoration(
-              gradient: c.orbGradient,
-              shape: BoxShape.circle,
+              gradient: c.gradient,
+              borderRadius: BorderRadius.circular(SunriseRadius.iconTile),
               boxShadow: c.selectedShadow,
             ),
-            child: const Icon(
+            child: Icon(
               Symbols.auto_awesome_rounded,
-              color: Colors.white,
+              color: c.onFill,
               fill: 1,
-              size: 22,
+              size: 21,
             ),
           ),
-          const SizedBox(width: 14),
+          const SizedBox(width: 11),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -751,18 +607,21 @@ class _CoachCard extends StatelessWidget {
                   l10n.todayCoachTitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: SunriseType.rowTitle.copyWith(color: c.ink),
+                  style: SunriseType.rowTitle.copyWith(
+                    color: c.ink,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 Text(
                   l10n.todayCoachBody,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: SunriseType.caption.copyWith(color: c.subtle),
+                  style: SunriseType.caption.copyWith(color: c.muted),
                 ),
               ],
             ),
           ),
-          Icon(Symbols.chevron_right_rounded, color: c.chevron, size: 20),
+          Icon(Symbols.chevron_right_rounded, color: c.ink, size: 21),
         ],
       ),
     );

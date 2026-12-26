@@ -9,7 +9,7 @@ import 'package:the_accountant/features/voice_log/widgets/voice_orb.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 
-/// The floating mic: a small glowing orb over Today that opens a voice entry.
+/// The floating mic: a small accent bubble over Today that opens a voice entry.
 ///
 /// It can be dragged anywhere and settles against the nearer edge, where it
 /// stays next time. A long press offers to hide it. Lays itself out over the
@@ -111,11 +111,7 @@ class _VoiceFabState extends ConsumerState<VoiceFab> {
                           HapticFeedback.mediumImpact();
                           startVoiceLog(context, ref);
                         },
-                        child: const VoiceOrb(
-                          mode: VoiceOrbMode.idle,
-                          size: size,
-                          icon: Symbols.mic_rounded,
-                        ),
+                        child: const _MicBubble(box: size),
                       ),
                     ),
                   ),
@@ -278,6 +274,40 @@ class _TodayPreview extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The floating mic itself: a flat accent circle with a soft shadow, centred
+/// in a [box] that leaves room for the shadow past the screen edge.
+class _MicBubble extends StatelessWidget {
+  const _MicBubble({required this.box});
+
+  final double box;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sunrise;
+    return SizedBox.square(
+      dimension: box,
+      child: Center(
+        child: Container(
+          width: 56,
+          height: 56,
+          decoration: BoxDecoration(
+            gradient: c.gradient,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: c.glow.withValues(alpha: .35),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          child: Icon(Symbols.mic_rounded, color: c.onFill, size: 26, fill: 1),
         ),
       ),
     );

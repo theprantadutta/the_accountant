@@ -228,7 +228,7 @@ class _TransactionDetailScreenState
     final amount = isTransfer
         ? money(row.amount)
         : '${row.isIncome ? '+' : '−'}${money(row.amount)}';
-    final onGlass = Colors.white.withValues(alpha: .22);
+    final onGlass = c.onHero.withValues(alpha: .22);
     final categoryEmoji = isTransfer
         ? null
         : IconRegistry.emojiOf(category?.iconName);
@@ -260,15 +260,15 @@ class _TransactionDetailScreenState
                   IconTile(
                     icon: categoryIcon,
                     emoji: categoryEmoji,
-                    color: Colors.white,
+                    color: c.onHero,
                     background: onGlass,
                     size: 48,
                     fill: 1,
                   ),
-                  const Spacer(),
+                  Spacer(),
                   SunrisePill(
                     label: settled ? kind : state,
-                    color: Colors.white,
+                    color: c.onHero,
                     background: onGlass,
                     icon: !settled
                         ? Symbols.schedule_rounded
@@ -286,7 +286,7 @@ class _TransactionDetailScreenState
                 alignment: Alignment.centerLeft,
                 child: Text(
                   amount,
-                  style: SunriseType.amountHero.copyWith(color: c.onFill),
+                  style: SunriseType.amountHero.copyWith(color: c.onHero),
                 ),
               ),
               const SizedBox(height: 6),
@@ -295,7 +295,7 @@ class _TransactionDetailScreenState
                     ? row.title.trim()
                     : (category?.name ?? l10n.txUncategorized),
                 style: SunriseType.heroTitle.copyWith(
-                  color: c.onFill,
+                  color: c.onHero,
                   fontSize: 20,
                 ),
               ),
@@ -304,7 +304,7 @@ class _TransactionDetailScreenState
                 '${AppDateFormatter.formatDate(row.date, dateFormat)}'
                 ' · ${AppTimeFormatter.of(context, row.date)}',
                 style: SunriseType.body.copyWith(
-                  color: c.onFill.withValues(alpha: .85),
+                  color: c.onHero.withValues(alpha: .85),
                 ),
               ),
               if (specialType != TransactionSpecialType.none) ...[
@@ -312,7 +312,7 @@ class _TransactionDetailScreenState
                 SunrisePill(
                   label: specialType.label,
                   icon: specialType.icon,
-                  color: Colors.white,
+                  color: c.onHero,
                   background: onGlass,
                 ),
               ],

@@ -229,7 +229,7 @@ class _PostSignupOnboardingScreenState
                 gradient: AppColors.primaryGradient,
                 borderRadius: BorderRadius.circular(30),
               ),
-              child: const Icon(Icons.language, size: 50, color: Colors.white),
+              child: Icon(Icons.language, size: 50, color: AppColors.onAccent),
             ),
           ),
           AppSpacing.gapXl,

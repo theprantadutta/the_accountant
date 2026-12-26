@@ -174,7 +174,7 @@ class _Totals extends StatelessWidget {
           Text(
             l10n.summarySpent.toUpperCase(),
             style: SunriseType.overline.copyWith(
-              color: c.onFill.withValues(alpha: .8),
+              color: c.onHero.withValues(alpha: .8),
             ),
           ),
           const SizedBox(height: 4),
@@ -184,7 +184,7 @@ class _Totals extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 _money(spent, currency),
-                style: SunriseType.amountHero.copyWith(color: c.onFill),
+                style: SunriseType.amountHero.copyWith(color: c.onHero),
               ),
             ),
           ),
@@ -197,8 +197,8 @@ class _Totals extends StatelessWidget {
                 child: SunrisePill(
                   icon: Symbols.south_west_rounded,
                   label: l10n.summaryEarned(_money(income, currency)),
-                  color: c.onFill,
-                  background: c.onFill.withValues(alpha: .22),
+                  color: c.onHero,
+                  background: c.onHero.withValues(alpha: .22),
                 ),
               ),
               if (change != null)
@@ -209,8 +209,8 @@ class _Totals extends StatelessWidget {
                   label: change <= 0
                       ? l10n.summaryLessThanLast(change.abs().round())
                       : l10n.summaryMoreThanLast(change.round()),
-                  color: c.onFill,
-                  background: c.onFill.withValues(alpha: .22),
+                  color: c.onHero,
+                  background: c.onHero.withValues(alpha: .22),
                 ),
             ],
           ),
@@ -250,7 +250,7 @@ class _ReviewCard extends ConsumerWidget {
             children: [
               IconTile(
                 icon: Symbols.auto_awesome_rounded,
-                color: c.onFill,
+                color: c.onHero,
                 gradient: c.gradient,
                 size: 36,
                 fill: 1,

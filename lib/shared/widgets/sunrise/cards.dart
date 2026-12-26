@@ -6,6 +6,13 @@ import 'package:the_accountant/shared/widgets/sunrise/pressable.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise_background.dart';
 
 /// A white (or dark-surface) card, radius 22. The basic Sunrise container.
+const _nightCard = LinearGradient(
+  begin: Alignment(-1, -.6),
+  end: Alignment(1, .6),
+  colors: [Color(0xFF1D2740), Color(0xFF181F33)],
+  stops: [0, .88],
+);
+
 class SunriseCard extends StatelessWidget {
   const SunriseCard({
     super.key,
@@ -51,11 +58,14 @@ class SunriseCard extends StatelessWidget {
         ),
       );
     } else {
+      // A hairline ring on every plain card; at night a faint lift from the
+      // top-left, as if the moon caught the edge.
       body = DecoratedBox(
         decoration: BoxDecoration(
           color: color ?? c.surface,
+          gradient: color == null && c.isDark ? _nightCard : null,
           borderRadius: r,
-          border: border,
+          border: border ?? Border.all(color: c.tabBarBorder),
           boxShadow: shadow ? c.cardShadow : null,
         ),
         child: body,
@@ -317,30 +327,40 @@ class SunriseStatCard extends StatelessWidget {
     final c = context.sunrise;
     return SunriseCard(
       onTap: onTap,
-      padding: const EdgeInsets.fromLTRB(
-        SunriseSpace.card,
-        16,
-        SunriseSpace.card,
-        18,
-      ),
+      padding: const EdgeInsets.fromLTRB(13, 13, 13, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, color: iconColor, size: 26),
-              const Spacer(),
+              Container(
+                width: 27,
+                height: 27,
+                decoration: BoxDecoration(
+                  color: Color.alphaBlend(
+                    iconColor.withValues(alpha: c.isDark ? .18 : .12),
+                    c.surface,
+                  ),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(icon, color: iconColor, size: 16, weight: 600),
+              ),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: SunriseType.label.copyWith(
+                    color: c.body,
+                    fontSize: 13.5,
+                  ),
+                ),
+              ),
               ?trailing,
             ],
           ),
-          const SizedBox(height: 14),
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: SunriseType.label.copyWith(color: c.muted, fontSize: 14),
-          ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 9),
           (wrapValue ?? _same)(
             FittedBox(
               fit: BoxFit.scaleDown,
@@ -352,7 +372,7 @@ class SunriseStatCard extends StatelessWidget {
               ),
             ),
           ),
-          if (footer != null) ...[const SizedBox(height: 8), footer!],
+          if (footer != null) ...[const SizedBox(height: 4), footer!],
         ],
       ),
     );
@@ -385,7 +405,7 @@ class SunrisePill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
-    final fg = color ?? (gradient != null ? Colors.white : c.accentText);
+    final fg = color ?? (gradient != null ? c.onFill : c.accentText);
     return Container(
       padding: padding,
       decoration: BoxDecoration(

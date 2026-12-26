@@ -509,7 +509,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       onPressed: _isExporting ? null : _exportData,
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primaryAccent,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.onAccent,
         padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
         shape: RoundedRectangleBorder(borderRadius: AppSpacing.borderRadiusMd),
       ),
@@ -519,7 +519,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
               height: 24,
               child: CircularProgressIndicator(
                 strokeWidth: 2,
-                color: Colors.white,
+                color: AppColors.onAccent,
               ),
             )
           : Row(

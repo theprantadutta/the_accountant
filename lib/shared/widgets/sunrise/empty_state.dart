@@ -64,7 +64,7 @@ class EmptyState extends StatelessWidget {
             child: ShaderMask(
               blendMode: BlendMode.srcIn,
               shaderCallback: (r) => c.gradient.createShader(r),
-              child: Icon(icon, size: tile * .48, color: Colors.white),
+              child: Icon(icon, size: tile * .48, color: c.onFill),
             ),
           ),
           SizedBox(height: compact ? 12 : 18),

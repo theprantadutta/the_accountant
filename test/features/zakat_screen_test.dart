@@ -54,6 +54,8 @@ void main() {
 
     final line = find.byKey(Key('zakat_line_w:$cash'));
     await tester.scrollUntilVisible(line, 200);
+    await tester.ensureVisible(line);
+    await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(of: line, matching: find.byType(SunriseToggle)),
     );

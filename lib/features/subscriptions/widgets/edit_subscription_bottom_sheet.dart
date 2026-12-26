@@ -535,7 +535,7 @@ class _EditSubscriptionBottomSheetState
                   onPressed: !_isSaving ? _save : null,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: accentColor,
-                    foregroundColor: Colors.white,
+                    foregroundColor: AppColors.onAccent,
                     disabledBackgroundColor: AppColors.divider,
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     shape: RoundedRectangleBorder(
@@ -543,13 +543,13 @@ class _EditSubscriptionBottomSheetState
                     ),
                   ),
                   child: _isSaving
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 20,
                           height: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
                             valueColor: AlwaysStoppedAnimation<Color>(
-                              Colors.white,
+                              AppColors.onAccent,
                             ),
                           ),
                         )

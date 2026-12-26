@@ -210,8 +210,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
         row: SettingsRow(
           icon: Symbols.palette_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.settingsAppearance,
           value: ThemeSelectionScreen.currentLabel(
             theme,
@@ -226,8 +224,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['currency', 'date', 'format', 'language', 'region'],
         row: SettingsRow(
           icon: Symbols.language_rounded,
-          iconColor: const Color(0xFF0284C7),
-          iconBackground: c.tintSky,
           title: l10n.settingsRegionalTitle,
           value: settings.currency,
           onTap: () => _push(const RegionalSettingsScreen()),
@@ -244,8 +240,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
         row: SettingsRow(
           icon: Symbols.notifications_rounded,
-          iconColor: const Color(0xFFD97706),
-          iconBackground: c.tintAmber,
           title: l10n.settingsNotificationSettings,
           onTap: () => _push(const NotificationsScreen()),
         ),
@@ -255,8 +249,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['category', 'categories', 'icon', 'colour', 'color'],
         row: SettingsRow(
           icon: Symbols.category_rounded,
-          iconColor: const Color(0xFF7C3AED),
-          iconBackground: c.tintViolet,
           title: l10n.settingsCategories,
           onTap: () => _push(const CategoryManagementScreen()),
         ),
@@ -273,8 +265,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
         row: SettingsRow(
           icon: Symbols.dashboard_customize_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintPeach,
           title: l10n.layoutTitle,
           subtitle: l10n.layoutSubtitle,
           onTap: () => _push(const HomeLayoutScreen()),
@@ -294,8 +284,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow.toggle(
           key: const Key('more_privacy_hide'),
           icon: Symbols.visibility_off_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.privacyHideTitle,
           subtitle: l10n.privacyHideSub,
           value: ref.watch(amountsHiddenProvider),
@@ -316,8 +304,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow.toggle(
           key: const Key('voice_fab_toggle'),
           icon: Symbols.mic_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.voiceFabSetting,
           subtitle: l10n.voiceFabSettingSub,
           value: ref.watch(voiceFabProvider.select((f) => f.enabled)),
@@ -338,8 +324,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
         row: SettingsRow.toggle(
           icon: Symbols.credit_card_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.settingsCardsInNetWorth,
           subtitle: l10n.settingsCardsInNetWorthSub,
           value: ref.watch(creditCardsInNetWorthProvider),
@@ -352,8 +336,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['ai', 'assistant', 'chat', 'coach', 'ask', 'money'],
         row: SettingsRow(
           icon: Symbols.auto_awesome_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.moreAiAssistant,
           subtitle: l10n.moreAiAssistantSub,
           badge: premiumState.isPremium ? null : const PremiumBadge(),
@@ -365,8 +347,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['goal', 'objective', 'saving', 'target'],
         row: SettingsRow(
           icon: Symbols.flag_rounded,
-          iconColor: c.positive,
-          iconBackground: c.tintGreen,
           title: l10n.settingsGoals,
           subtitle: l10n.settingsSaveTowardSomethingAndTrack,
           onTap: () => _push(const ObjectivesListScreen()),
@@ -377,8 +357,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['budget', 'limit', 'spending'],
         row: SettingsRow(
           icon: Symbols.donut_large_rounded,
-          iconColor: const Color(0xFF0284C7),
-          iconBackground: c.tintSky,
           title: l10n.settingsBudgets,
           subtitle: l10n.settingsSetLimitsAndSeeHow,
           onTap: () => _push(const BudgetListScreen()),
@@ -389,8 +367,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['upcoming', 'overdue', 'scheduled', 'due'],
         row: SettingsRow(
           icon: Symbols.event_upcoming_rounded,
-          iconColor: const Color(0xFFD97706),
-          iconBackground: c.tintAmber,
           title: l10n.settingsUpcomingAndOverdue,
           subtitle: l10n.settingsWhatIsDueAndWhat,
           onTap: () => _push(const UpcomingTransactionsScreen()),
@@ -409,8 +385,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow(
           key: const Key('more_forecast'),
           icon: Symbols.query_stats_rounded,
-          iconColor: const Color(0xFF059669),
-          iconBackground: c.tintGreen,
           title: l10n.forecastTitle,
           subtitle: l10n.forecastSubtitle,
           onTap: () => _push(const CashFlowForecastScreen()),
@@ -431,8 +405,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow(
           key: const Key('more_plans'),
           icon: Symbols.event_repeat_rounded,
-          iconColor: const Color(0xFF0EA5E9),
-          iconBackground: c.tintSky,
           title: l10n.plansTitle,
           subtitle: l10n.plansSubtitle,
           onTap: () => _push(const PlansScreen()),
@@ -454,8 +426,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow(
           key: const Key('more_investments'),
           icon: Symbols.trending_up_rounded,
-          iconColor: const Color(0xFF7C3AED),
-          iconBackground: c.tintPeach,
           title: l10n.investmentsTitle,
           subtitle: l10n.investmentsSubtitle,
           onTap: () => _push(const InvestmentsScreen()),
@@ -478,8 +448,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow(
           key: const Key('more_net_worth'),
           icon: Symbols.account_balance_rounded,
-          iconColor: const Color(0xFF65A30D),
-          iconBackground: c.tintGreen,
           title: l10n.todayNetWorth,
           subtitle: l10n.netWorthSubtitle,
           onTap: () => _push(const NetWorthScreen()),
@@ -491,8 +459,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow(
           key: const Key('more_zakat'),
           icon: Symbols.volunteer_activism_rounded,
-          iconColor: const Color(0xFF2E7D32),
-          iconBackground: c.tintGreen,
           title: l10n.zakatTitle,
           // Still here for somebody who does not pay it, saying so.
           subtitle: ref.watch(zakatSettingsProvider).value?.optedOut ?? false
@@ -514,8 +480,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow(
           key: const Key('more_card_bills'),
           icon: Symbols.credit_card_rounded,
-          iconColor: const Color(0xFF7C3AED),
-          iconBackground: c.tintViolet,
           title: l10n.cardBillsTitle,
           subtitle: l10n.cardBillsSubtitle,
           onTap: () => _push(const CardBillsScreen()),
@@ -535,8 +499,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         row: SettingsRow(
           key: const Key('more_split'),
           icon: Symbols.call_split_rounded,
-          iconColor: c.positive,
-          iconBackground: c.tintGreen,
           title: l10n.splitTitle,
           subtitle: l10n.splitSubtitle,
           onTap: () => _push(const SplitBillScreen()),
@@ -547,8 +509,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['wallet', 'account', 'balance'],
         row: SettingsRow(
           icon: Symbols.account_balance_wallet_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintPeach,
           title: l10n.settingsAccounts,
           subtitle: l10n.settingsAddReorderAndEditYour,
           onTap: () => _push(const WalletManagementScreen()),
@@ -559,8 +519,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['payment', 'card', 'method'],
         row: SettingsRow(
           icon: Symbols.credit_card_rounded,
-          iconColor: const Color(0xFF0284C7),
-          iconBackground: c.tintSky,
           title: l10n.payTitle,
           subtitle: l10n.settingsTheCardsAndAccountsYou,
           onTap: () => _push(const PaymentMethodsScreen()),
@@ -578,8 +536,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
         row: SettingsRow(
           icon: Symbols.rule_rounded,
-          iconColor: const Color(0xFF7C3AED),
-          iconBackground: c.tintViolet,
           title: l10n.rulesTitle,
           subtitle: l10n.settingsWhereSomethingGoesBasedOn,
           onTap: () => _push(const TitleRulesScreen()),
@@ -593,8 +549,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['sync', 'cloud', 'backup'],
         row: SettingsRow(
           icon: Symbols.cloud_sync_rounded,
-          iconColor: const Color(0xFF0284C7),
-          iconBackground: c.tintSky,
           title: l10n.settingsCloudSync,
           subtitle: l10n.settingsSyncYourDataAcrossDevices,
           badge: premiumState.isPremium ? null : const PremiumBadge(),
@@ -606,8 +560,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['backup', 'restore', 'google', 'drive', 'copy'],
         row: SettingsRow(
           icon: Symbols.backup_rounded,
-          iconColor: c.positive,
-          iconBackground: c.tintGreen,
           title: l10n.settingsBackupRestore,
           subtitle: l10n.settingsBackupRestoreSubtitle,
           onTap: () => _push(const BackupScreen()),
@@ -618,8 +570,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['csv', 'pdf', 'download', 'data', 'export'],
         row: SettingsRow(
           icon: Symbols.download_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.settingsExportData,
           subtitle: l10n.settingsCsvIsFreePdfReport,
           onTap: () => _push(const ExportScreen()),
@@ -630,8 +580,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['import', 'csv', 'statement', 'bank', 'upload'],
         row: SettingsRow(
           icon: Symbols.upload_file_rounded,
-          iconColor: const Color(0xFF7C3AED),
-          iconBackground: c.tintViolet,
           title: l10n.settingsImportStatement,
           subtitle: l10n.settingsImportStatementSubtitle,
           onTap: () => _push(const ImportScreen()),
@@ -642,8 +590,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['deleted', 'restore', 'undo', 'trash'],
         row: SettingsRow(
           icon: Symbols.restore_from_trash_rounded,
-          iconColor: c.negative,
-          iconBackground: c.tintRose,
           title: l10n.settingsRecentlyDeleted,
           subtitle: l10n.settingsRecentlyDeletedSubtitle,
           onTap: () => _push(const RecentlyDeletedScreen()),
@@ -657,8 +603,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['contact', 'support', 'email', 'feedback'],
         row: SettingsRow(
           icon: Symbols.mail_rounded,
-          iconColor: const Color(0xFF0284C7),
-          iconBackground: c.tintSky,
           title: l10n.settingsContactSupport,
           subtitle: l10n.settingsQuestionsComplaintsOrFeedback,
           onTap: () => _push(const ContactSupportScreen()),
@@ -669,8 +613,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['rate', 'review', 'star'],
         row: SettingsRow(
           icon: Symbols.star_rounded,
-          iconColor: const Color(0xFFD97706),
-          iconBackground: c.tintAmber,
           title: l10n.settingsRateTheApp,
           trailing: SettingsTrailing.external,
           onTap: _rateApp,
@@ -681,8 +623,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['share', 'friends', 'invite'],
         row: SettingsRow(
           icon: Symbols.share_rounded,
-          iconColor: c.positive,
-          iconBackground: c.tintGreen,
           title: l10n.settingsShareWithFriends,
           trailing: SettingsTrailing.none,
           onTap: _shareApp,
@@ -693,8 +633,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['walkthrough', 'tour', 'tutorial', 'guide', 'replay'],
         row: SettingsRow(
           icon: Symbols.play_circle_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.settingsReplayAppTour,
           subtitle: l10n.settingsSeeTheFeatureWalkthroughAgain,
           trailing: SettingsTrailing.none,
@@ -708,8 +646,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['about', 'version', 'license', 'info'],
         row: SettingsRow(
           icon: Symbols.info_rounded,
-          iconColor: c.muted,
-          iconBackground: c.tintPeach,
           title: l10n.settingsAboutTheAccountant,
           subtitle: l10n.settingsVersionLicensesAndMore,
           onTap: () => _push(const AboutScreen()),
@@ -723,8 +659,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['premium', 'upgrade', 'plan', 'subscription'],
         row: SettingsRow(
           icon: Symbols.workspace_premium_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.settingsSubscription,
           // The plan name is short enough to sit on the right; the free
           // users' call to action is not, and squeezed the title onto a
@@ -751,8 +685,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ],
         row: SettingsRow(
           icon: Symbols.shield_lock_rounded,
-          iconColor: c.positive,
-          iconBackground: c.tintGreen,
           title: l10n.settingsPrivacySecurity,
           onTap: () => _push(const PrivacySecurityScreen()),
         ),
@@ -762,8 +694,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         keywords: const ['help', 'faq', 'question', 'guide'],
         row: SettingsRow(
           icon: Symbols.help_rounded,
-          iconColor: const Color(0xFF0284C7),
-          iconBackground: c.tintSky,
           title: l10n.settingsHelpFaq,
           onTap: () => _push(const HelpScreen()),
         ),
@@ -1022,7 +952,7 @@ class _GoPremiumBanner extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .22),
+              color: c.onHero.withValues(alpha: .22),
               borderRadius: BorderRadius.circular(SunriseRadius.iconTileLg),
             ),
             child: const Icon(Symbols.workspace_premium_rounded, fill: 1),
@@ -1034,14 +964,14 @@ class _GoPremiumBanner extends StatelessWidget {
               children: [
                 Text(
                   l10n.moreGoPremium,
-                  style: SunriseType.section.copyWith(color: c.onFill),
+                  style: SunriseType.section.copyWith(color: c.onHero),
                 ),
                 Text(
                   l10n.moreGoPremiumBody,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: SunriseType.label.copyWith(
-                    color: c.onFill.withValues(alpha: .9),
+                    color: c.onHero.withValues(alpha: .9),
                     fontWeight: FontWeight.w400,
                   ),
                 ),
@@ -1058,7 +988,7 @@ class _GoPremiumBanner extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
               decoration: BoxDecoration(
-                color: c.onFill,
+                color: c.onHero,
                 borderRadius: BorderRadius.circular(SunriseRadius.chip),
               ),
               child: FittedBox(

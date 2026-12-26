@@ -83,10 +83,7 @@ class _HeroScenePainter extends CustomPainter {
             largeArc: true,
             clockwise: false,
           )
-          ..arcToPoint(
-            const Offset(265, 28),
-            radius: const Radius.circular(19),
-          )
+          ..arcToPoint(const Offset(265, 28), radius: const Radius.circular(19))
           ..close(),
         fill,
       );
@@ -115,19 +112,42 @@ class _HeroScenePainter extends CustomPainter {
       fill.color = c.snow.withValues(alpha: .32);
       canvas.drawPath(
         stretched(
-          (p) => _rel(p, 178, 90, const [
-            23, -12, 19, 7, 13, -7, 13, 2, 41, -13, 12, 4, 25, -12, //
-          ])..lineTo(_w, _h)..lineTo(160, _h)..close(),
+          (p) =>
+              _rel(p, 178, 90, const [
+                  23, -12, 19, 7, 13, -7, 13, 2, 41, -13, 12, 4, 25, -12, //
+                ])
+                ..lineTo(_w, _h)
+                ..lineTo(160, _h)
+                ..close(),
         ),
         fill,
       );
       fill.color = c.ranges[0];
       canvas.drawPath(
         stretched(
-          (p) => _rel(p, 0, 117, const [
-            46, -8, 59, 19, 48, -14, 35, -22, 9, 2, 21, -18, 6, 3, 9, -7, //
-            29, 19, 25, -15, 8, 2, 29, -16,
-          ])..lineTo(_w, _h)..lineTo(0, _h)..close(),
+          (p) =>
+              _rel(p, 0, 117, const [
+                  46,
+                  -8,
+                  59,
+                  19,
+                  48,
+                  -14,
+                  35,
+                  -22,
+                  9,
+                  2,
+                  21,
+                  -18,
+                  6,
+                  3,
+                  9,
+                  -7, //
+                  29, 19, 25, -15, 8, 2, 29, -16,
+                ])
+                ..lineTo(_w, _h)
+                ..lineTo(0, _h)
+                ..close(),
         ),
         fill,
       );

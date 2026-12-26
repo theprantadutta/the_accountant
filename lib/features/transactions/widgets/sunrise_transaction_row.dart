@@ -111,11 +111,7 @@ class SunriseTransactionRow extends ConsumerWidget {
                 gradient: c.gradient,
                 borderRadius: BorderRadius.circular(SunriseRadius.iconTile),
               ),
-              child: const Icon(
-                Symbols.check_rounded,
-                color: Colors.white,
-                weight: 700,
-              ),
+              child: Icon(Symbols.check_rounded, color: c.onFill, weight: 700),
             )
           : null,
       onLongPress: onLongPress,
