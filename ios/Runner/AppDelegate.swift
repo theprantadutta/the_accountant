@@ -21,5 +21,6 @@ import workmanager_apple
   // didFinishLaunchingWithOptions is no longer correct once scenes are adopted.
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    AlpineSplash.register(with: engineBridge.applicationRegistrar.messenger())
   }
 }

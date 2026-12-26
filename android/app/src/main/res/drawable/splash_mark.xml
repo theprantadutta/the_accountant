@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app mark at its splash size. SplashScene.kt draws the same shapes. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="92dp"
+    android:height="92dp"
+    android:viewportWidth="92"
+    android:viewportHeight="92">
+    <group>
+        <path
+            android:pathData="M28,1h36a27,27 0 0 1 27,27v36a27,27 0 0 1 -27,27h-36a27,27 0 0 1 -27,-27v-36a27,27 0 0 1 27,-27z"
+            android:strokeWidth="1"
+            android:strokeColor="#66FFFFFF">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="45"
+                    android:endY="90"
+                    android:startX="0"
+                    android:startY="0"
+                    android:type="linear"
+                    android:startColor="#A88CFF"
+                    android:endColor="#5131C3" />
+            </aapt:attr>
+        </path>
+        <path
+            android:pathData="M20,43L42,21Q45,18 48,22L62,39"
+            android:strokeWidth="6"
+            android:strokeColor="#DED2FF"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M68,45v-2q0,-5 -6,-5H27q-7,0 -7,7v18q0,7 7,7h35q6,0 6,-6v-4"
+            android:strokeWidth="6"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round" />
+        <group
+            android:pivotX="62"
+            android:pivotY="54">
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M58,46h8a8,8 0 0 1 0,16h-8a8,8 0 0 1 0,-16z" />
+            <path
+                android:fillColor="#714DDA"
+                android:pathData="M58,51a3,3 0 1 1 0,6a3,3 0 1 1 0,-6z" />
+        </group>
+    </group>
+</vector>

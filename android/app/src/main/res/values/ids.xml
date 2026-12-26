@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Where MainActivity puts the Flutter view. Fixed, so a restored activity
+         finds its fragment again. -->
+    <item name="flutter_container" type="id" />
+</resources>

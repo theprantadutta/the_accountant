@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:the_accountant/core/services/native_splash.dart';
 import 'package:flutter/services.dart';
 import 'package:the_accountant/core/services/analytics_service.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
@@ -41,9 +41,6 @@ import 'package:the_accountant/core/providers/account_store_provider.dart';
 import 'package:the_accountant/core/providers/startup_flow_provider.dart';
 import 'package:the_accountant/features/dashboard/providers/financial_data_provider.dart';
 import 'package:the_accountant/features/startup/screens/startup_recovery_screen.dart';
-
-/// White on the intro's light sunrise ground.
-const _onBrand = Color(0xFFFFFFFF);
 
 class AuthWrapper extends ConsumerStatefulWidget {
   const AuthWrapper({super.key});
@@ -88,22 +85,8 @@ class _AuthWrapperState extends ConsumerState<AuthWrapper>
     WidgetsBinding.instance.addObserver(this);
     // Sync premium status when auth state has premium info
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _releaseNativeSplash();
       _syncPremiumStatus();
     });
-  }
-
-  /// Lets the native splash go once the intro can match it pixel for pixel.
-  ///
-  /// The first frame is built before the glyph has been decoded. Released then,
-  /// the splash fades out over bare orange and the glyph blinks.
-  Future<void> _releaseNativeSplash() async {
-    await precacheImage(
-      AssetImage(_IntroLook.light.glyph),
-      context,
-      onError: (_, _) {},
-    );
-    FlutterNativeSplash.remove();
   }
 
   /// Sync premium status from auth state to premium provider
@@ -362,6 +345,16 @@ class _AuthWrapperState extends ConsumerState<AuthWrapper>
 
     final gate = _gate(authState, onboardingState);
 
+    NativeSplash.remember(
+      night: Theme.of(context).brightness == Brightness.dark,
+      language: Localizations.localeOf(context).languageCode,
+    );
+    // Sign-in, the terms, the lock: ready as soon as they have been laid out.
+    // The app itself waits for its numbers; see [_LaunchStage].
+    if (gate is! AuthLoadingScreen && gate is! MainNavigationContainer) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => NativeSplash.leave());
+    }
+
     // Loading and the app share one stage, so the dashboard can be built behind
     // the intro; see [_LaunchStage]. Everything else hands over with a short
     // crossfade and a slight settle. Keyed by screen type.
@@ -585,7 +578,14 @@ class _LaunchStageState extends ConsumerState<_LaunchStage>
     _lifting = true;
     _holdTimer?.cancel();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && _lifting) _curtain.reverse();
+      if (!mounted || !_lifting) return;
+      if (NativeSplash.isUp) {
+        // Still under the native splash, which does the uncovering.
+        _curtain.value = 0;
+        NativeSplash.leave();
+      } else {
+        _curtain.reverse();
+      }
     });
     WidgetsBinding.instance.ensureVisualUpdate();
   }
@@ -621,115 +621,22 @@ class _LaunchStageState extends ConsumerState<_LaunchStage>
   }
 }
 
-/// The intro's colours, light or dark.
+/// On the night sky, and on the dark firs at the foot of either picture.
+const _onForest = Color(0xFFFFFFFF);
+
+/// The app mark, a 256dp square with the 92dp mark in the middle.
+const _splashGlyph = 'assets/launcher/splash-glyph.png';
+
+/// The wait while sign-in and the account store settle.
 ///
-/// Light is the sunrise ground with white on it; dark is the dark wash with
-/// the glyph in the sunrise gradient and orange light instead of white.
-class _IntroLook {
-  const _IntroLook._({
-    required this.ground,
-    required this.background,
-    required this.glyph,
-    required this.ink,
-    required this.inkSoft,
-    required this.glow,
-    required this.glowAlpha,
-    required this.chip,
-    required this.chipBorder,
-    required this.chipIcon,
-    required this.coinRim,
-    required this.track,
-    required this.fill,
-    required this.card,
-    required this.cardBorder,
-    required this.cardTile,
-    required this.cardIcon,
-    required this.cardLabel,
-  });
-
-  final Color ground;
-  final String background;
-  final String glyph;
-  final Color ink;
-  final Color inkSoft;
-
-  /// Rays and the glow behind the glyph, and how strong the glow is (the
-  /// rays are at 60% of it). White on orange needs much less than orange on
-  /// the dark wash before it glares.
-  final Color glow;
-  final double glowAlpha;
-  final Color chip;
-  final Color chipBorder;
-  final Color chipIcon;
-  final Color coinRim;
-  final Color track;
-  final Gradient fill;
-  final Color card;
-  final Color cardBorder;
-  final Color cardTile;
-  final Color cardIcon;
-  final Color cardLabel;
-
-  static const _orange = Color(0xFFF97316);
-  static const _sunrise = LinearGradient(
-    colors: [Color(0xFFF59E0B), Color(0xFFF97316), Color(0xFFF43F5E)],
-  );
-
-  static final light = _IntroLook._(
-    ground: _orange,
-    background: 'assets/launcher/splash-background.png',
-    glyph: 'assets/launcher/splash-glyph.png',
-    ink: _onBrand,
-    inkSoft: _onBrand.withValues(alpha: .88),
-    glow: _onBrand,
-    glowAlpha: .2,
-    chip: _onBrand.withValues(alpha: .22),
-    chipBorder: _onBrand.withValues(alpha: .45),
-    chipIcon: _onBrand,
-    coinRim: _onBrand.withValues(alpha: .7),
-    track: _onBrand.withValues(alpha: .25),
-    fill: const LinearGradient(colors: [_onBrand, _onBrand]),
-    card: _onBrand.withValues(alpha: .18),
-    cardBorder: _onBrand.withValues(alpha: .35),
-    cardTile: _onBrand.withValues(alpha: .25),
-    cardIcon: _onBrand,
-    cardLabel: _onBrand.withValues(alpha: .85),
-  );
-
-  static final dark = _IntroLook._(
-    ground: const Color(0xFF140D0A),
-    background: 'assets/launcher/splash-background-dark.png',
-    glyph: 'assets/launcher/splash-glyph-dark.png',
-    ink: const Color(0xFFFFF4EC),
-    inkSoft: const Color(0xFFFFF4EC).withValues(alpha: .7),
-    glow: _orange,
-    glowAlpha: .38,
-    chip: _orange.withValues(alpha: .14),
-    chipBorder: _orange.withValues(alpha: .4),
-    chipIcon: const Color(0xFFFB923C),
-    coinRim: const Color(0xFFFDBA74).withValues(alpha: .8),
-    track: const Color(0xFFFFF4EC).withValues(alpha: .12),
-    fill: _sunrise,
-    card: const Color(0xFF221813).withValues(alpha: .72),
-    cardBorder: const Color(0xFFFFF4EC).withValues(alpha: .08),
-    cardTile: _orange.withValues(alpha: .16),
-    cardIcon: const Color(0xFFFB923C),
-    cardLabel: const Color(0xFFFDBA74),
-  );
-}
-
-/// The Sunrise intro, shown while sign-in and the account store settle.
+/// At launch this sits under the native splash, already in its finished pose,
+/// and is never seen unless the wait runs long. Then the native picture fades
+/// into this identical one, and a status line and a money tip come up. After
+/// signing in there is no native splash, so it plays the same entrance itself:
+/// the mountains rise and the wordmark settles.
 ///
-/// The first frame is the native splash, pixel for pixel: the flat orange
-/// ground with the glyph at the centre (Android 12 cannot draw more than that),
-/// so the hand-off is invisible. It holds exactly that for [_calm]: an ordinary
-/// launch is done by then and never starts anything it would have to cut off.
-/// A longer wait, like a restore, then comes alive in the app's own theme,
-/// light or dark: the wash and a slow turning sunburst fade in behind the
-/// glyph, four little money icons orbit it, coins drift up the screen, the
-/// wordmark rises, a playful status line steps along a progress bar, and a
-/// money tip slides in. It never holds the app: the wrapper
-/// crossfades away the moment the real screen is ready.
+/// It never holds the app: the wrapper crossfades away the moment the real
+/// screen is ready.
 class AuthLoadingScreen extends StatefulWidget {
   const AuthLoadingScreen({super.key, this.steps});
 
@@ -742,58 +649,61 @@ class AuthLoadingScreen extends StatefulWidget {
 
 class _AuthLoadingScreenState extends State<AuthLoadingScreen>
     with TickerProviderStateMixin {
-  /// How long the intro stays still before it starts. The wash and the app's
-  /// own glyph decode during this too, behind their zero opacity, so they fade
-  /// in rather than popping up part-way through.
-  static const _calm = Duration(milliseconds: 700);
+  /// How long a wait may be before it needs explaining.
+  static const _calm = Duration(milliseconds: 900);
+
+  /// The same under the native splash, whose entrance takes 1.15s of it.
+  static const _calmAtLaunch = Duration(milliseconds: 2500);
   Timer? _calmTimer;
 
-  /// The one-off entrance (0.9s).
+  /// The scene's entrance.
   late final AnimationController _intro = AnimationController(
     duration: const Duration(milliseconds: 900),
+    value: NativeSplash.isUp ? 1 : 0,
     vsync: this,
   );
 
-  /// The ambient loop: rays, orbit, coins, status steps.
+  /// The status line and the tip arriving, on a long wait.
+  late final AnimationController _wait = AnimationController(
+    duration: const Duration(milliseconds: 320),
+    vsync: this,
+  );
+
+  /// Drives the status line and its progress bar.
   late final AnimationController _loop = AnimationController(
     duration: const Duration(seconds: 8),
     vsync: this,
   );
 
-  late final Animation<double> _bg = CurvedAnimation(
+  late final Animation<double> _sky = CurvedAnimation(
     parent: _intro,
     curve: const Interval(0, .45, curve: Curves.easeOutCubic),
   );
-  late final Animation<double> _orbitIn = CurvedAnimation(
+  late final Animation<double> _range = CurvedAnimation(
     parent: _intro,
-    curve: const Interval(.2, .7, curve: Curves.easeOutBack),
+    curve: const Interval(.05, .9, curve: Curves.easeOutCubic),
   );
   late final Animation<double> _word = CurvedAnimation(
     parent: _intro,
-    curve: const Interval(.3, .7, curve: Curves.easeOutCubic),
+    curve: const Interval(.3, .75, curve: Curves.easeOutCubic),
   );
   late final Animation<double> _tip = CurvedAnimation(
-    parent: _intro,
-    curve: const Interval(.55, 1, curve: Curves.easeOutCubic),
+    parent: _wait,
+    curve: Curves.easeOutCubic,
   );
 
   /// One tip per launch.
   late final int _tipIndex = DateTime.now().millisecondsSinceEpoch % 8;
 
-  /// Coins: horizontal position, size and phase, fixed per launch.
-  late final List<(double, double, double)> _coins = () {
-    final r = math.Random(DateTime.now().day);
-    return [
-      for (var i = 0; i < 9; i++)
-        (r.nextDouble(), 14 + r.nextDouble() * 14, r.nextDouble()),
-    ];
-  }();
-
   @override
   void initState() {
     super.initState();
-    _calmTimer = Timer(_calm, () {
-      _intro.forward();
+    final atLaunch = NativeSplash.isUp;
+    if (!atLaunch) _intro.forward();
+    _calmTimer = Timer(atLaunch ? _calmAtLaunch : _calm, () async {
+      await NativeSplash.leave();
+      if (!mounted) return;
+      _wait.forward();
       _loop.repeat();
     });
   }
@@ -802,6 +712,7 @@ class _AuthLoadingScreenState extends State<AuthLoadingScreen>
   void dispose() {
     _calmTimer?.cancel();
     _intro.dispose();
+    _wait.dispose();
     _loop.dispose();
     super.dispose();
   }
@@ -817,6 +728,8 @@ class _AuthLoadingScreenState extends State<AuthLoadingScreen>
     _ => l10n.introTip8,
   };
 
+  static const _mark = 92.0;
+
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
@@ -824,30 +737,36 @@ class _AuthLoadingScreenState extends State<AuthLoadingScreen>
         widget.steps ??
         [l10n.introStep1, l10n.introStep2, l10n.introStep3, l10n.introStep4];
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    // Landscape phones: no room under the glyph, so the wordmark sits beside
-    // it and the tip is left out.
-    final compact = MediaQuery.sizeOf(context).height < 640;
+    final size = MediaQuery.sizeOf(context);
+    // Landscape phones: less sky, and no room for the tip.
+    final compact = size.height < 640;
 
-    // The native splash is the orange one in both modes; start from it, then
-    // settle on the app's own look.
-    final splash = _IntroLook.light;
-    final look = Theme.of(context).brightness == Brightness.dark
-        ? _IntroLook.dark
-        : _IntroLook.light;
+    final night = Theme.of(context).brightness == Brightness.dark;
+    final ink = night ? _onForest : const Color(0xFF25213F);
+    final inkSoft = night ? const Color(0xFFDDDFFF) : const Color(0xFF5B5480);
+
+    final markTop = size.height * (compact ? .07 : .19);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(
-        statusBarColor: Colors.transparent,
-        systemNavigationBarColor: look.ground,
-      ),
+      value: (night ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
+          .copyWith(
+            statusBarColor: Colors.transparent,
+            systemNavigationBarColor: Colors.transparent,
+          ),
       child: Scaffold(
-        backgroundColor: splash.ground,
+        backgroundColor: night
+            ? const Color(0xFF303571)
+            : const Color(0xFFF6E4FA),
         body: AnimatedBuilder(
-          animation: Listenable.merge([_intro, _loop]),
+          animation: Listenable.merge([_intro, _wait, _loop]),
           builder: (context, _) {
-            final t = reduceMotion ? 0.0 : _loop.value;
+            // With motion off, everything is in place and only fades in.
+            final still = reduceMotion && _intro.value > 0;
+            final range = still ? 1.0 : _range.value;
+            final word = still ? 1.0 : _word.value;
+
             // Steps advance every 1.4s and stay on the last one.
-            final elapsed = (_loop.lastElapsedDuration?.inMilliseconds ?? 0);
+            final elapsed = _loop.lastElapsedDuration?.inMilliseconds ?? 0;
             final step = math.min(elapsed ~/ 1400, steps.length - 1);
             // Eases toward full without ever claiming to be done, since
             // nothing here knows how long the wait really is.
@@ -855,131 +774,91 @@ class _AuthLoadingScreenState extends State<AuthLoadingScreen>
 
             return SizedBox.expand(
               child: Stack(
-                alignment: Alignment.center,
                 children: [
-                  // Android 12+ can only draw a flat ground on its splash,
-                  // so the wash fades in rather than being there at once.
                   Positioned.fill(
                     child: Opacity(
-                      opacity: _bg.value,
-                      child: Image.asset(look.background, fit: BoxFit.cover),
+                      opacity: _sky.value,
+                      child: DecoratedBox(decoration: alpineSky(night)),
                     ),
                   ),
-
-                  // Coins drifting up the screen.
-                  for (final (x, size, phase) in _coins)
-                    Positioned.fill(
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: size.height * .55,
+                    child: Transform.translate(
+                      offset: Offset(0, 48 * (1 - range)),
                       child: Opacity(
-                        opacity: _bg.value * .55,
-                        child: _Coin(
-                          x: x,
-                          size: size,
-                          rim: look.coinRim,
-                          progress: (t * 1.6 + phase) % 1,
-                        ),
-                      ),
-                    ),
-
-                  // A slowly turning sunburst behind the glyph.
-                  Opacity(
-                    opacity: _bg.value,
-                    child: Transform.rotate(
-                      angle: t * 2 * math.pi / 3,
-                      child: CustomPaint(
-                        size: const Size(420, 420),
-                        painter: _RaysPainter(look.glow, look.glowAlpha * .6),
+                        opacity: _sky.value,
+                        child: AlpineRange(night: night, rise: range),
                       ),
                     ),
                   ),
-                  Transform.scale(
-                    scale: .6 + .4 * _bg.value,
-                    child: Container(
-                      width: 300,
-                      height: 300,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: RadialGradient(
-                          colors: [
-                            look.glow.withValues(
-                              alpha: look.glowAlpha * _bg.value,
+
+                  Positioned(
+                    left: 24,
+                    right: 24,
+                    top: markTop + _mark + 20,
+                    child: Transform.translate(
+                      offset: Offset(0, 10 * (1 - word)),
+                      child: Opacity(
+                        opacity: _word.value,
+                        child: Column(
+                          children: [
+                            Text(
+                              l10n.settingsTheAccountant,
+                              textAlign: TextAlign.center,
+                              style: SunriseType.heroTitle.copyWith(
+                                color: ink,
+                                fontSize: 32,
+                                letterSpacing: -1.2,
+                              ),
                             ),
-                            look.glow.withValues(alpha: 0),
+                            const SizedBox(height: 4),
+                            Text(
+                              l10n.splashTagline,
+                              textAlign: TextAlign.center,
+                              style: SunriseType.body.copyWith(
+                                color: inkSoft,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
                           ],
                         ),
                       ),
                     ),
                   ),
 
-                  // Four money icons orbiting the glyph.
-                  for (var i = 0; i < 4; i++)
-                    _orbiter(
-                      i,
-                      t,
-                      look,
-                      [
-                        Symbols.paid_rounded,
-                        Symbols.trending_up_rounded,
-                        Symbols.savings_rounded,
-                        Symbols.auto_awesome_rounded,
-                      ][i],
-                    ),
-
-                  // Same file, same box, same place as the native splash,
-                  // crossfading to the app's own glyph if the two differ.
-                  Image.asset(splash.glyph, width: 256, height: 256),
-                  if (look.glyph != splash.glyph)
-                    Opacity(
-                      opacity: _bg.value,
-                      child: Image.asset(look.glyph, width: 256, height: 256),
-                    ),
-
-                  Transform.translate(
-                    offset: compact
-                        ? Offset(300, 10 * (1 - _word.value))
-                        : Offset(0, 150 + 10 * (1 - _word.value)),
+                  Positioned(
+                    left: (size.width - 256) / 2,
+                    top: markTop - (256 - _mark) / 2 + 10 * (1 - word),
                     child: Opacity(
                       opacity: _word.value,
+                      child: Image.asset(_splashGlyph, width: 256, height: 256),
+                    ),
+                  ),
+
+                  // On the dark firs at the foot of the picture, so white in
+                  // both modes.
+                  Positioned(
+                    left: 24,
+                    right: 24,
+                    bottom: MediaQuery.paddingOf(context).bottom + 24,
+                    child: Opacity(
+                      opacity: _tip.value,
                       child: Column(
-                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            l10n.settingsTheAccountant,
-                            style: SunriseType.heroTitle.copyWith(
-                              color: look.ink,
-                              fontSize: 30,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            l10n.splashTagline,
-                            style: SunriseType.body.copyWith(
-                              color: look.inkSoft,
-                              fontSize: 16,
-                            ),
-                          ),
-                          const SizedBox(height: 22),
-                          SizedBox(
-                            height: 20,
-                            child: AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 300),
-                              reverseDuration: const Duration(milliseconds: 90),
-                              transitionBuilder: (child, a) => FadeTransition(
-                                opacity: a,
-                                child: SlideTransition(
-                                  position: Tween(
-                                    begin: const Offset(0, .4),
-                                    end: Offset.zero,
-                                  ).animate(a),
-                                  child: child,
-                                ),
-                              ),
-                              child: Text(
-                                steps[step],
-                                key: ValueKey(step),
-                                style: SunriseType.label.copyWith(
-                                  color: look.ink,
-                                  fontSize: 14,
-                                ),
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 300),
+                            reverseDuration: const Duration(milliseconds: 90),
+                            child: Text(
+                              steps[step],
+                              key: ValueKey(step),
+                              textAlign: TextAlign.center,
+                              style: SunriseType.label.copyWith(
+                                color: _onForest,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -989,45 +868,27 @@ class _AuthLoadingScreenState extends State<AuthLoadingScreen>
                             child: SizedBox(
                               width: 160,
                               height: 5,
-                              child: Stack(
-                                children: [
-                                  Container(color: look.track),
-                                  FractionallySizedBox(
-                                    widthFactor: progress,
-                                    child: DecoratedBox(
-                                      decoration: BoxDecoration(
-                                        gradient: look.fill,
-                                      ),
-                                      child: const SizedBox.expand(),
-                                    ),
-                                  ),
-                                ],
+                              child: ColoredBox(
+                                color: _onForest.withValues(alpha: .25),
+                                child: FractionallySizedBox(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  widthFactor: progress,
+                                  child: const ColoredBox(color: _onForest),
+                                ),
                               ),
                             ),
                           ),
+                          if (!compact) ...[
+                            const SizedBox(height: 18),
+                            _TipCard(
+                              label: l10n.introTipLabel,
+                              text: _tipText(l10n),
+                            ),
+                          ],
                         ],
                       ),
                     ),
                   ),
-
-                  // The money tip.
-                  if (!compact)
-                    Positioned(
-                      left: 24,
-                      right: 24,
-                      bottom: MediaQuery.paddingOf(context).bottom + 28,
-                      child: Opacity(
-                        opacity: _tip.value,
-                        child: Transform.translate(
-                          offset: Offset(0, 24 * (1 - _tip.value)),
-                          child: _TipCard(
-                            look: look,
-                            label: l10n.introTipLabel,
-                            text: _tipText(l10n),
-                          ),
-                        ),
-                      ),
-                    ),
                 ],
               ),
             );
@@ -1036,146 +897,24 @@ class _AuthLoadingScreenState extends State<AuthLoadingScreen>
       ),
     );
   }
-
-  Widget _orbiter(int i, double t, _IntroLook look, IconData icon) {
-    final angle = 2 * math.pi * (t + i / 4);
-    final radius = 112 + 6 * math.sin(2 * math.pi * (t * 2 + i / 4));
-    final dx = math.cos(angle) * radius;
-    final dy = math.sin(angle) * radius * .72;
-    final pop = _orbitIn.value;
-    return Transform.translate(
-      offset: Offset(dx * pop, dy * pop),
-      child: Opacity(
-        opacity: pop.clamp(0.0, 1.0),
-        child: Transform.scale(
-          scale: pop,
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: look.chip,
-              shape: BoxShape.circle,
-              border: Border.all(color: look.chipBorder),
-            ),
-            child: Icon(icon, color: look.chipIcon, size: 21, fill: 1),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// A coin rising from the bottom of the screen and fading out near the top.
-class _Coin extends StatelessWidget {
-  const _Coin({
-    required this.x,
-    required this.size,
-    required this.rim,
-    required this.progress,
-  });
-
-  final double x;
-  final double size;
-  final Color rim;
-  final double progress;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, box) {
-        final y = box.maxHeight * (1.05 - progress * 1.15);
-        final sway = math.sin(progress * math.pi * 4) * 10;
-        final fade = progress < .15
-            ? progress / .15
-            : progress > .8
-            ? (1 - progress) / .2
-            : 1.0;
-        return Stack(
-          children: [
-            Positioned(
-              left: x * (box.maxWidth - size) + sway,
-              top: y,
-              child: Opacity(
-                opacity: fade.clamp(0.0, 1.0),
-                child: Container(
-                  width: size,
-                  height: size,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: const Color(0xFFFDE68A),
-                    border: Border.all(color: rim, width: 2),
-                  ),
-                  alignment: Alignment.center,
-                  child: Container(
-                    width: size * .38,
-                    height: size * .38,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: const Color(0xFFF59E0B).withValues(alpha: .8),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-/// Soft sun rays.
-class _RaysPainter extends CustomPainter {
-  const _RaysPainter(this.color, this.alpha);
-
-  final Color color;
-  final double alpha;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.width / 2;
-    final paint = Paint()
-      ..shader = RadialGradient(
-        colors: [
-          color.withValues(alpha: alpha),
-          color.withValues(alpha: 0),
-        ],
-      ).createShader(Rect.fromCircle(center: c, radius: r));
-    const rays = 14;
-    for (var i = 0; i < rays; i++) {
-      final a = 2 * math.pi * i / rays;
-      final path = Path()
-        ..moveTo(c.dx, c.dy)
-        ..lineTo(c.dx + r * math.cos(a - .09), c.dy + r * math.sin(a - .09))
-        ..lineTo(c.dx + r * math.cos(a + .09), c.dy + r * math.sin(a + .09))
-        ..close();
-      canvas.drawPath(path, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_RaysPainter oldDelegate) =>
-      oldDelegate.color != color || oldDelegate.alpha != alpha;
 }
 
 /// A frosted card holding the launch's money tip.
 class _TipCard extends StatelessWidget {
-  const _TipCard({required this.look, required this.label, required this.text});
+  const _TipCard({required this.label, required this.text});
 
-  final _IntroLook look;
   final String label;
   final String text;
 
   @override
   Widget build(BuildContext context) {
     return SunriseGlass(
-      color: look.card,
+      color: _onForest.withValues(alpha: .14),
       radius: BorderRadius.circular(SunriseRadius.card),
       blur: 16,
-      border: Border.all(color: look.cardBorder),
+      border: Border.all(color: _onForest.withValues(alpha: .2)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+        padding: const EdgeInsets.all(14),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1183,12 +922,12 @@ class _TipCard extends StatelessWidget {
               width: 36,
               height: 36,
               decoration: BoxDecoration(
-                color: look.cardTile,
+                color: _onForest.withValues(alpha: .16),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(
+              child: const Icon(
                 Symbols.lightbulb_rounded,
-                color: look.cardIcon,
+                color: _onForest,
                 fill: 1,
                 size: 20,
               ),
@@ -1199,17 +938,16 @@ class _TipCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    label.toUpperCase(),
-                    style: SunriseType.overline.copyWith(
-                      color: look.cardLabel,
-                      fontSize: 11,
+                    label,
+                    style: SunriseType.caption.copyWith(
+                      color: _onForest.withValues(alpha: .8),
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  const SizedBox(height: 2),
                   Text(
                     text,
                     style: SunriseType.label.copyWith(
-                      color: look.ink,
+                      color: _onForest,
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       height: 1.35,

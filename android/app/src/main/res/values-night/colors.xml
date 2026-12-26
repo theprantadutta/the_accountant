@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The splash before it moves; also in SplashScene.kt. -->
+    <color name="splash_ground">#242A5A</color>
+</resources>

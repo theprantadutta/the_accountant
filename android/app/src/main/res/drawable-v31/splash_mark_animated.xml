@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The system splash icon on Android 12 and up: the mountain and the wallet
+     draw themselves, then the clasp pops on. A 288dp canvas, as the system
+     expects, with the mark at its 92dp in the middle. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector
+            android:width="288dp"
+            android:height="288dp"
+            android:viewportWidth="288"
+            android:viewportHeight="288">
+    <group
+        android:name="mark"
+        android:pivotX="46"
+        android:pivotY="46"
+        android:translateX="98"
+        android:translateY="98">
+        <path
+            android:pathData="M28,1h36a27,27 0 0 1 27,27v36a27,27 0 0 1 -27,27h-36a27,27 0 0 1 -27,-27v-36a27,27 0 0 1 27,-27z"
+            android:strokeWidth="1"
+            android:strokeColor="#66FFFFFF">
+            <aapt:attr name="android:fillColor">
+                <gradient
+                    android:endX="45"
+                    android:endY="90"
+                    android:startX="0"
+                    android:startY="0"
+                    android:type="linear"
+                    android:startColor="#A88CFF"
+                    android:endColor="#5131C3" />
+            </aapt:attr>
+        </path>
+        <path
+            android:name="roof"
+            android:pathData="M20,43L42,21Q45,18 48,22L62,39"
+            android:strokeWidth="6"
+            android:strokeColor="#DED2FF"
+            android:strokeLineJoin="round" android:trimPathEnd="0" />
+        <path
+            android:name="wallet"
+            android:pathData="M68,45v-2q0,-5 -6,-5H27q-7,0 -7,7v18q0,7 7,7h35q6,0 6,-6v-4"
+            android:strokeWidth="6"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round" android:trimPathEnd="0" />
+        <group
+            android:name="clasp"
+            android:pivotX="62"
+            android:pivotY="54" android:scaleX="0" android:scaleY="0">
+            <path
+                android:fillColor="#FFFFFF"
+                android:pathData="M58,46h8a8,8 0 0 1 0,16h-8a8,8 0 0 1 0,-16z" />
+            <path
+                android:fillColor="#714DDA"
+                android:pathData="M58,51a3,3 0 1 1 0,6a3,3 0 1 1 0,-6z" />
+        </group>
+    </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="mark">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:startOffset="0"
+                    android:valueFrom="0.82"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="380"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:startOffset="0"
+                    android:valueFrom="0.82"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="wallet">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="340"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="trimPathEnd"
+                    android:startOffset="60"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="roof">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="280"
+                    android:interpolator="@android:interpolator/fast_out_slow_in"
+                    android:propertyName="trimPathEnd"
+                    android:startOffset="200"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+    <target android:name="clasp">
+        <aapt:attr name="android:animation">
+            <set>
+                <objectAnimator
+                    android:duration="240"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleX"
+                    android:startOffset="360"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+                <objectAnimator
+                    android:duration="240"
+                    android:interpolator="@android:interpolator/overshoot"
+                    android:propertyName="scaleY"
+                    android:startOffset="360"
+                    android:valueFrom="0"
+                    android:valueTo="1"
+                    android:valueType="floatType" />
+            </set>
+        </aapt:attr>
+    </target>
+</animated-vector>

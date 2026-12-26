@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:the_accountant/core/services/native_splash.dart';
 import 'package:the_accountant/core/services/analytics_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -42,12 +42,12 @@ void callbackDispatcher() {
 
 void main() async {
   // Minimum required before runApp()
-  final binding = WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized();
   // Before any service makes its logger: errors they log reach Crashlytics.
   Diagnostics.installLogging();
-  // Keep the native splash up through start-up instead of flashing an empty
-  // frame; AuthWrapper lets go once its first screen has drawn.
-  FlutterNativeSplash.preserve(widgetsBinding: binding);
+  // The native splash plays over start-up; AuthWrapper asks it to leave once
+  // there is a finished screen to show.
+  NativeSplash.start();
   // None of these needs another, so none waits for another.
   final prefsLoading = SharedPreferences.getInstance();
   await Future.wait([

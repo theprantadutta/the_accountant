@@ -96,7 +96,6 @@ dependencies:
   material_ui: ^1.11.0
   quick_actions: ^1.1.0
   # Holds the native splash until the first Flutter frame (see main.dart).
-  flutter_native_splash: ^2.4.8
   material_symbols_icons: ^4.2960.0
   google_mobile_ads: ^9.1.0
   speech_to_text: ^7.5.0
@@ -126,9 +125,6 @@ flutter:
     - assets/legal/
     - assets/logo/
     - assets/launcher/splash-glyph.png
-    - assets/launcher/splash-background.png
-    - assets/launcher/splash-glyph-dark.png
-    - assets/launcher/splash-background-dark.png
 
   # Lexend, instanced from the variable font into static weights so that a
   # plain `FontWeight` picks the right face on every engine.
@@ -179,33 +175,9 @@ flutter_launcher_icons:
     background_color: "#FFFAF6"
     theme_color: "#F97316"
 
-# Native splash: `dart run flutter_native_splash:create`
-#
-# One orange ground with the white glyph in light and dark: the launch moment
-# is the brand, whatever the phone's mode. The Flutter intro starts from this
-# exact frame and then settles on the app's own theme, fading to the dark
-# intro when the app is dark.
-#
-# 4x assets: 1024px canvas -> 256dp, glyph at 45%. Android 12 crops rather than
-# scales: 1152px canvas, glyph kept inside the centred 768px circle.
-flutter_native_splash:
-  color: "#F97316"
-  background_image: assets/launcher/splash-background.png
-  image: assets/launcher/splash-glyph.png
-  color_dark: "#F97316"
-  background_image_dark: assets/launcher/splash-background.png
-  image_dark: assets/launcher/splash-glyph.png
-  android_12:
-    color: "#F97316"
-    image: assets/launcher/android12-splash-glyph.png
-    icon_background_color: "#F97316"
-    color_dark: "#F97316"
-    image_dark: assets/launcher/android12-splash-glyph.png
-    icon_background_color_dark: "#F97316"
-  ios: true
-  android: true
-  web: false
-  fullscreen: false
+# The splash is native code, not generated: AlpineSplash.kt and SplashScene.kt
+# on Android, AlpineSplash.swift on iOS. NativeSplash (lib/core/services) is
+# the Flutter side of it.
 
 # The local stores are encrypted at rest (lib/data/datasources/local/
 # store_encryption.dart), which needs the SQLite3MultipleCiphers build of SQLite.

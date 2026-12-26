@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:the_accountant/features/authentication/presentation/widgets/auth_wrapper.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 
-/// The intro holds still so an ordinary launch never starts an animation only
-/// to cut it off, but a long wait, like a restore, must still come alive.
+/// An ordinary wait shows only the scene; a long one, like a restore, must
+/// explain itself with a status line and a tip.
 void main() {
   Future<void> pumpIntro(WidgetTester tester) => tester.pumpWidget(
     const MaterialApp(
@@ -18,32 +18,31 @@ void main() {
     ),
   );
 
-  double wordmarkOpacity(WidgetTester tester) => tester
+  double statusOpacity(WidgetTester tester) => tester
       .widget<Opacity>(
         find
             .ancestor(
-              of: find.text('The Accountant'),
+              of: find.text('Counting your coins…'),
               matching: find.byType(Opacity),
             )
             .first,
       )
       .opacity;
 
-  testWidgets('it holds still through an ordinary launch', (tester) async {
+  testWidgets('it says nothing through an ordinary wait', (tester) async {
     await pumpIntro(tester);
-    await tester.pump(const Duration(milliseconds: 650));
+    await tester.pump(const Duration(milliseconds: 850));
 
-    expect(wordmarkOpacity(tester), 0);
-    expect(tester.hasRunningAnimations, isFalse);
+    expect(statusOpacity(tester), 0);
   });
 
-  testWidgets('it comes alive when the wait runs long', (tester) async {
+  testWidgets('it explains itself when the wait runs long', (tester) async {
     await pumpIntro(tester);
-    await tester.pump(const Duration(milliseconds: 700));
-    await tester.pump();
     await tester.pump(const Duration(milliseconds: 900));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
-    expect(wordmarkOpacity(tester), 1);
+    expect(statusOpacity(tester), 1);
     expect(tester.hasRunningAnimations, isTrue);
   });
 
