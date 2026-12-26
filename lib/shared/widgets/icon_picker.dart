@@ -4,6 +4,7 @@ import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/core/themes/app_colors.dart';
 import 'package:the_accountant/core/themes/app_spacing.dart';
 import 'package:the_accountant/core/themes/app_typography.dart';
+import 'package:the_accountant/core/utils/icon_registry.dart';
 
 /// A widget for selecting an icon from a grid of wallet-related icons
 class IconPicker extends StatelessWidget {
@@ -250,6 +251,10 @@ class WalletIcons {
   };
 
   static IconData getIcon(String name) {
-    return allIcons[name] ?? Icons.account_balance_wallet;
+    // Goals and categories save names from the larger registry.
+    return allIcons[name] ??
+        (IconRegistry.hasIcon(name)
+            ? IconRegistry.getIcon(name)
+            : Icons.account_balance_wallet);
   }
 }

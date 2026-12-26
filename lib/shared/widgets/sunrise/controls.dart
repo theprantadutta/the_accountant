@@ -669,6 +669,10 @@ class SunriseButton extends StatelessWidget {
           color: bg,
           gradient: grad,
           borderRadius: SunriseRadius.buttonAll,
+          // Or it would vanish on a card of its own colour.
+          border: style == SunriseButtonStyle.secondary
+              ? Border.all(color: c.tabBarBorder)
+              : null,
           boxShadow: shadow,
         ),
         alignment: Alignment.center,

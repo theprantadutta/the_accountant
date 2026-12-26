@@ -309,7 +309,7 @@ class _SplitBillScreenState extends ConsumerState<SplitBillScreen> {
               textCapitalization: TextCapitalization.sentences,
               maxLength: 200,
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: SunriseSpace.gap),
             SettingsGroup(
               children: [
                 SettingsRow(

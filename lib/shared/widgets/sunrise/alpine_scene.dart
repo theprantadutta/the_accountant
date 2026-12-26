@@ -308,6 +308,8 @@ class _HeroScenePainter extends CustomPainter {
       final y = i < 9 ? 146 + i * 1.2 : 166 - (x - 186) * .26;
       _tree(canvas, x * sx, y * sy, h / 30 * u, fill, wide: true);
     }
+    // On a short banner they would fly into its title.
+    if (size.height < 125) return;
     final birds = Paint()
       ..color = c.birds
       ..style = PaintingStyle.stroke

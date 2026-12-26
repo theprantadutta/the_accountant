@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:the_accountant/core/providers/currency_provider.dart';
@@ -175,20 +175,14 @@ class _AddBudgetScreenState extends ConsumerState<AddBudgetScreen> {
                     ? L10n.of(context).budgetTrackingEarnings
                     : L10n.of(context).budgetTrackingSpending,
               ),
-              SegmentedButton<bool>(
-                segments: [
-                  ButtonSegment(
-                    value: false,
-                    label: Text(L10n.of(context).budgetSpending),
-                  ),
-                  ButtonSegment(
-                    value: true,
-                    label: Text(L10n.of(context).budgetEarnings),
-                  ),
+              SunriseSegmented<bool>(
+                value: _isIncome,
+                options: [
+                  SegmentOption(false, L10n.of(context).budgetSpending),
+                  SegmentOption(true, L10n.of(context).budgetEarnings),
                 ],
-                selected: {_isIncome},
-                onSelectionChanged: (s) => setState(() {
-                  _isIncome = s.first;
+                onChanged: (isIncome) => setState(() {
+                  _isIncome = isIncome;
                   // The categories on the other side are not valid here.
                   _categoryIds = {};
                 }),
