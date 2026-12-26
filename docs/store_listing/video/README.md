@@ -38,3 +38,6 @@ The phone in the video is the real app, filmed on a real phone. It runs over the
 The words follow the same rules as the store text: see section 2 of `docs/STORE_LISTING_AND_PRIVACY.md`. The closing uses the English phone captures in `build/screenshots/phone/en/`, so run `capture.py shoot phone --languages en` first if they are missing.
 
 After a small fix, `node tool/promo/render.mjs --redo 19,24` draws only those seconds again and joins everything up.
+
+Live on YouTube since 2026-12-26: https://www.youtube.com/watch?v=RpjTeJmbK_I (used in the Play listing;
+the other languages follow the English Video field). It replaced 0ujjWaNjngw.
