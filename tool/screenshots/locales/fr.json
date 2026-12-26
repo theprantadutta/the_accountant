@@ -1,0 +1,119 @@
+{
+  "app": "fr",
+  "play": "fr-FR",
+  "currency": "EUR",
+  "scale": 0.95,
+  "round": 0,
+  "decimals": true,
+  "numberFormat": "space_comma",
+  "symbolAfter": true,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "Camille",
+  "wallets": {
+    "bank": "Compte courant",
+    "savings": "Épargne",
+    "cash": "Espèces",
+    "card": "Carte de crédit"
+  },
+  "titles": {
+    "rent": "Loyer",
+    "salary": "Salaire",
+    "freelance": "Mission freelance",
+    "market": "Marché",
+    "coffee": "Café",
+    "bus": "Tickets de bus",
+    "lunch": "Déjeuner avec Sarah",
+    "internet": "Internet maison",
+    "taxi": "Taxi du soir",
+    "cinema": "Soirée cinéma",
+    "dinner": "Dîner au restaurant",
+    "electricity": "Facture d’électricité",
+    "pharmacy": "Pharmacie",
+    "shoes": "Chaussures de sport",
+    "books": "Livres",
+    "gift": "Cadeau d’anniversaire",
+    "streaming": "Streaming vidéo",
+    "music": "Abonnement musique",
+    "lent": "Prêté à Alex",
+    "cardPayment": "Paiement de la carte"
+  },
+  "goals": {
+    "holiday": "Vacances d’été",
+    "laptop": "Nouvel ordinateur",
+    "emergency": "Fonds d’urgence"
+  },
+  "add": {
+    "amount": 15.263157894736842,
+    "title": "Déjeuner avec Sarah"
+  },
+  "coach": {
+    "question": "Est-ce que je respecte mes budgets ?",
+    "answer": "Oui, **les quatre sont en bonne voie**, et il reste {days} jours.\n\n- **Repas :** {food} sur {foodBudget}\n- **Courses :** {groceries} sur {groceriesBudget}\n- **Achats :** {shopping} sur {shoppingBudget}\n- **Transport :** {transport} sur {transportBudget}\n\nLes courses sont les plus proches de la limite. Il reste **{groceriesLeft}**, soit environ **{groceriesPerDay} par jour**.\n\nVoulez-vous un rappel avant de la dépasser ?",
+    "before": {
+      "question": "Combien ai-je dépensé en repas ?",
+      "answer": "Vous avez dépensé **{food}** en repas ce mois-ci. Il reste **{foodLeft}** dans ce budget."
+    }
+  },
+  "review": "Vous avez gagné **{earned}** et dépensé **{spent}** : il vous reste **{saved}** ce mois-ci.\n\n- **Les courses** ont coûté {groceries}, votre plus gros poste après le loyer.\n- **Les achats** restent dans le budget, avec {shoppingLeft} de marge.\n- Vous avez dépensé moins que le mois dernier.\n\nIdée : versez une partie de ce reste dans votre fonds d’urgence.",
+  "captions": {
+    "home": {
+      "top": "Votre argent",
+      "accent": "en un coup d’œil",
+      "sub": "Patrimoine, dépenses et comptes dans une vue apaisée."
+    },
+    "coach": {
+      "top": "Demandez tout",
+      "accent": "à votre argent",
+      "sub": "Un coach IA qui connaît vos budgets et répond simplement."
+    },
+    "add": {
+      "top": "C’est noté",
+      "accent": "en quelques secondes",
+      "sub": "Écrivez, dictez ou scannez un reçu."
+    },
+    "stats": {
+      "top": "Voyez où",
+      "accent": "part votre argent",
+      "sub": "Des graphiques clairs par semaine, mois et année."
+    },
+    "budgets": {
+      "top": "Des budgets",
+      "accent": "qui gardent le cap",
+      "sub": "Ce qu’il reste, et pour combien de jours."
+    },
+    "wallets": {
+      "top": "Tous vos comptes",
+      "accent": "au même endroit",
+      "sub": "Banque, espèces, cartes et épargne réunies."
+    },
+    "encryption": {
+      "top": "Vos données,",
+      "accent": "chiffrées",
+      "sub": "Avec une phrase secrète, même nous ne pouvons pas les ouvrir."
+    },
+    "dark": {
+      "top": "Superbe,",
+      "accent": "de jour comme de nuit",
+      "sub": "Clair et sombre, tout en douceur pour les yeux."
+    }
+  },
+  "feature": {
+    "top": "L’argent,",
+    "accent": "plus clair.",
+    "sub": "Dépenses, budgets et coach IA dans une appli apaisée."
+  },
+  "categories": {
+    "food_dining": "Repas",
+    "groceries": "Courses",
+    "shopping": "Achats",
+    "transportation": "Transport",
+    "rent": "Loyer",
+    "bills_utilities": "Factures",
+    "entertainment": "Loisirs",
+    "healthcare": "Santé",
+    "subscriptions": "Abonnements",
+    "salary": "Salaire",
+    "freelance": "Freelance",
+    "loan_expense": "Prêts"
+  }
+}

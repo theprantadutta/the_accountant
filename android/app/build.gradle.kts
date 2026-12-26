@@ -4,11 +4,19 @@ import java.io.FileInputStream
 plugins {
     id("com.android.application")
     // START: FlutterFire Configuration
-    id("com.google.gms.google-services")
-    id("com.google.firebase.crashlytics")
+    id("com.google.gms.google-services") apply false
+    id("com.google.firebase.crashlytics") apply false
     // END: FlutterFire Configuration
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+// Set by tool/screenshots/capture.py. That build has an app id of its own, so
+// it installs beside the real app, and has no Firebase to report to.
+val screenshots = System.getenv("SCREENSHOTS") == "1"
+if (!screenshots) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
 }
 
 val keystoreProperties = Properties()
@@ -34,7 +42,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.pranta.theaccountant"
+        applicationId = "com.pranta.theaccountant" + if (screenshots) ".screenshots" else ""
         // flutter local notifications
         multiDexEnabled = true
         // You can update the following values to match your application needs.

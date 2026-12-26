@@ -1,0 +1,165 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- One store image. render.py fills in window.SHOT and photographs the page. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&family=Mukta:wght@500;800&family=Vazirmatn:wght@500;800&family=Noto+Sans+Ethiopic:wght@500;800&display=block">
+<style>
+  @font-face { font-family: DMS; src: url(../../assets/fonts/DMSans-Bold.ttf); font-weight: 700 900 }
+  @font-face { font-family: DMS; src: url(../../assets/fonts/DMSans-Medium.ttf); font-weight: 400 600 }
+  * { box-sizing: border-box; margin: 0 }
+  html, body { overflow: hidden; background: #000 }
+  body { font-family: DMS, "Hind Siliguri", Mukta, Vazirmatn, "Noto Sans Ethiopic", sans-serif }
+  /* --u is a hundredth of the picture's width. */
+  #shot { position: relative; overflow: hidden }
+  #scene { position: absolute; inset: 0; width: 100%; height: 100% }
+  .words { position: absolute; left: 0; right: 0; text-align: center; padding: 0 calc(5 * var(--u)) }
+  h1 { font-weight: 800; letter-spacing: -.035em; line-height: 1.02; color: var(--ink) }
+  h1 span { display: block; white-space: nowrap }
+  h1 .accent { color: var(--accent) }
+  p { font-weight: 500; line-height: 1.34; color: var(--soft); text-wrap: balance; margin-top: calc(2.4 * var(--u)) }
+  .other h1 { letter-spacing: -.01em; line-height: 1.2 }
+  .other p { margin-top: calc(1.6 * var(--u)) }
+  .device { position: absolute; background: #0d0a1f; box-shadow:
+      0 0 0 calc(.18 * var(--u)) #4b4373,
+      0 calc(5 * var(--u)) calc(11 * var(--u)) calc(-1 * var(--u)) rgba(22, 12, 70, .55),
+      0 calc(1.4 * var(--u)) calc(3 * var(--u)) rgba(22, 12, 70, .28) }
+  .device img { display: block; width: 100%; height: auto }
+  .pop { position: absolute; overflow: hidden; background-repeat: no-repeat; box-shadow:
+      0 0 0 calc(.45 * var(--u)) rgba(255, 255, 255, .92),
+      0 calc(3.6 * var(--u)) calc(8 * var(--u)) rgba(20, 10, 66, .48),
+      0 calc(1 * var(--u)) calc(2 * var(--u)) rgba(20, 10, 66, .22) }
+  .night .pop { box-shadow: 0 0 0 calc(.35 * var(--u)) rgba(178, 160, 255, .75),
+      0 calc(3.6 * var(--u)) calc(9 * var(--u)) rgba(0, 0, 10, .7) }
+</style>
+<div id="shot"><svg id="scene" preserveAspectRatio="none"></svg></div>
+<script>
+const S = window.SHOT = /*SHOT*/null;
+const W = S.width, H = S.height, u = W / 100;
+const shot = document.getElementById('shot');
+shot.style.cssText = `width:${W}px;height:${H}px;--u:${u}px`;
+
+const LOOKS = {
+  violet: { sky: ['#5A36D6', '#8A6BF2', '#F0A9C8'], ink: '#fff', accent: '#FFE9A8', soft: '#ECE5FF',
+    land: ['#B79AF6', '#8F76E6', '#6149BE', '#3A2A8A', '#231760'], snow: '#FFF3EC', sun: '#FFF1C9' },
+  light: { sky: ['#D9D3FF', '#F1E6FD', '#FFD9CB'], ink: '#211D3C', accent: '#6236E0', soft: '#5A5380',
+    land: ['#CDB9F6', '#A797E6', '#7C6FD2', '#5546A6', '#2F2768'], snow: '#FFFAF5', sun: '#FFF6D2' },
+  dusk: { sky: ['#3B2596', '#8A55D8', '#FF9E9C'], ink: '#fff', accent: '#FFD08A', soft: '#F0E4FF',
+    land: ['#C07FDB', '#8E5BC9', '#5F3EAA', '#37257F', '#1E1553'], snow: '#FFE3DA', sun: '#FFD9A0' },
+  night: { sky: ['#0C1230', '#262C6B', '#6E5DBE'], ink: '#fff', accent: '#C3B0FF', soft: '#CFCBF2',
+    land: ['#6A62BE', '#4C499C', '#30357C', '#1B2358', '#0A112C'], snow: '#D3CCFA', sun: '#FFEFCE' },
+};
+const L = LOOKS[S.look];
+for (const k of ['ink', 'accent', 'soft']) shot.style.setProperty('--' + k, L[k]);
+if (S.look === 'night') shot.classList.add('night');
+if (S.dir === 'rtl') shot.dir = 'rtl';
+if (!S.latin) shot.classList.add('other');
+
+// ---- The range runs on from one picture to the next, so a row of them in the
+// store is one landscape. x is measured in pictures from the first one.
+const noise = seed => x => { const s = Math.sin(x * 127.1 + seed * 311.7) * 43758.5453; return s - Math.floor(s) };
+function ridge(seed, step, low, high) {
+  const n = noise(seed), pts = [];
+  for (let i = Math.floor(-1 / step); i <= Math.ceil(10 / step); i++) {
+    const peak = i % 2 === 0;
+    const h = peak ? low + (high - low) * (.45 + .55 * n(i)) : low * (.55 + .5 * n(i));
+    pts.push([(i + (n(i + .5) - .5) * .5) * step, h, peak]);
+  }
+  return pts;
+}
+const at = S.index, base = H, tall = S.land * H;
+const X = x => (x - at) * W, Y = h => base - h * tall;
+let art = '';
+const g = (id, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map(([o, c, a]) => `<stop offset="${o}" stop-color="${c}" stop-opacity="${a ?? 1}"/>`).join('')}</linearGradient>`;
+art += `<defs>${g('sky', [[0, L.sky[0]], [.55, L.sky[1]], [.92, L.sky[2]]])}
+  <radialGradient id="glow"><stop offset="0" stop-color="${L.sun}" stop-opacity=".55"/><stop offset="1" stop-color="${L.sun}" stop-opacity="0"/></radialGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity="${S.look === 'light' ? .75 : .2}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>
+  <ellipse cx="${W * .5}" cy="${H * .5}" rx="${W * .75}" ry="${H * .32}" fill="url(#halo)"/>`;
+if (S.look === 'night') {
+  const n = noise(7);
+  for (let i = 0; i < 90; i++) {
+    const r = (n(i) > .85 ? .32 : .15) * u;
+    const x = n(i + .1), y = n(i + .2) * .62;
+    // Not among the words: a star there reads as a stray dot.
+    if (x > .07 && x < .93 && y > .02 && y < .27) continue;
+    art += `<circle cx="${x * W}" cy="${y * H}" r="${r}" fill="#fff" opacity="${.25 + n(i + .3) * .6}"/>`;
+  }
+}
+{
+  const sx = W * S.sun[0], sy = H * S.sun[1], r = 8 * u;
+  art += `<circle cx="${sx}" cy="${sy}" r="${r * 3.4}" fill="url(#glow)"/>`;
+  art += S.look === 'night'
+    ? `<path d="M${sx - r * .2} ${sy - r}a${r} ${r} 0 1 0 ${r * 1.15} ${r * 1.3}a${r * .85} ${r * .85} 0 0 1 ${-r * 1.15} ${-r * 1.3}z" fill="${L.sun}"/>`
+    : `<circle cx="${sx}" cy="${sy}" r="${r}" fill="${L.sun}"/>`;
+}
+const layers = [[3, .23, .62, 1], [11, .19, .46, .78], [5, .27, .30, .56], [17, .21, .16, .36]];
+layers.forEach(([seed, step, low, high], k) => {
+  const pts = ridge(seed, step, low, high);
+  const line = pts.map(([x, h]) => `${X(x).toFixed(1)},${Y(h).toFixed(1)}`).join(' ');
+  art += `<polygon points="${X(-2)},${H} ${line} ${X(11)},${H}" fill="${L.land[k]}"/>`;
+  pts.forEach(([x, h, peak], i) => {
+    if (!peak || i === 0 || i === pts.length - 1) return;
+    const [ax, ah] = pts[i - 1], [bx, bh] = pts[i + 1];
+    // The side away from the sun, a shade darker.
+    if (k < 3) art += `<polygon points="${X(x)},${Y(h)} ${X(bx)},${Y(bh)} ${X(x + (bx - x) * .35)},${Y(0)} ${X(x - (x - ax) * .12)},${Y(h * .55)}" fill="${L.land[k + 1]}" opacity=".32"/>`;
+    if (k === 0 && h > .74 && S.snow !== false) {
+      const l = (f, dx, dh) => `${X(x + dx * f)},${Y(h + dh * f)}`;
+      const la = ax - x, lh = ah - h, ra = bx - x, rh = bh - h;
+      art += `<polygon points="${X(x)},${Y(h)} ${l(.42, la, lh)} ${X(x + la * .2)},${Y(h + lh * .28)} ${X(x + la * .08)},${Y(h + lh * .46)} ${X(x + ra * .08)},${Y(h + rh * .26)} ${X(x + ra * .24)},${Y(h + rh * .44)} ${l(.34, ra, rh)}" fill="${L.snow}"/>`;
+    }
+  });
+});
+{ // Firs along the foot.
+  const n = noise(23);
+  let d = '';
+  for (let i = Math.floor(at * 34) - 3; i < (at + 1) * 34 + 3; i++) {
+    const x = X((i + n(i) * .8) / 34), h = (.05 + .11 * n(i + .4) + .05 * Math.sin(i / 5)) * tall, w = h * .23, y = H + 2;
+    d += `M${x} ${y - h}l${w * .5} ${h * .36}h${-w * .2}l${w * .45} ${h * .3}h${-w * .2}l${w * .5} ${h * .34}h${-w * 2.1}l${w * .5} ${-h * .34}h${-w * .2}l${w * .45} ${-h * .3}h${-w * .2}z`;
+  }
+  art += `<path d="${d}" fill="${L.land[4]}"/>`;
+}
+const svg = document.getElementById('scene');
+svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+svg.innerHTML = art;
+
+// ---- The words.
+const words = document.createElement('div');
+words.className = 'words';
+words.style.cssText = S.wordsStyle || `top:${S.textTop * u}px`;
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+words.innerHTML = `<h1><span>${esc(S.top)}</span><span class="accent">${esc(S.accent)}</span></h1><p>${esc(S.sub)}</p>`;
+if (S.icon) words.insertAdjacentHTML('afterbegin', `<img src="${S.icon}" style="width:${6.4 * u}px;display:block;margin-bottom:${2.4 * u}px">`);
+shot.append(words);
+
+// ---- The devices.
+for (const d of S.devices) {
+  const box = document.createElement('div');
+  const w = d.width * u, bezel = d.bezel * u, r = d.radius * u;
+  box.className = 'device';
+  box.style.cssText = `left:${d.x * u}px;top:${d.y * u}px;width:${w}px;padding:${bezel}px;border-radius:${r}px;transform:rotate(${d.turn || 0}deg);direction:ltr`;
+  box.innerHTML = `<div style="overflow:hidden;border-radius:${r - bezel}px"><img src="${d.image}"></div>`;
+  shot.append(box);
+  const scale = (w - 2 * bezel) / d.imageWidth;
+  for (const p of d.pops || []) {
+    const [px, py, pw, ph] = p.rect, k = scale * p.zoom, trim = 1;
+    const pop = document.createElement('div');
+    pop.className = 'pop';
+    const cx = d.x * u + bezel + (px + pw / 2) * scale + (p.dx || 0) * u, cy = d.y * u + bezel + (py + ph / 2) * scale + (p.dy || 0) * u;
+    pop.style.cssText = `width:${(pw - 2 * trim) * k}px;height:${(ph - 2 * trim) * k}px;left:${cx - pw * k / 2}px;top:${cy - ph * k / 2}px;border-radius:${p.radius * k}px;background-image:url("${d.image}");background-size:${d.imageWidth * k}px auto;background-position:${-(px + trim) * k}px ${-(py + trim) * k}px;direction:ltr`;
+    shot.append(pop);
+  }
+}
+
+// ---- Headline as large as it fits, the same for both lines.
+document.fonts.ready.then(async () => {
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  const h1 = words.querySelector('h1'), p = words.querySelector('p');
+  p.style.fontSize = S.subSize * u + 'px';
+  const room = (S.wordsWidth || 90) * u;
+  let size = S.headSize * u;
+  h1.style.fontSize = size + 'px';
+  h1.style.display = 'inline-block';
+  const wide = h1.getBoundingClientRect().width;
+  if (wide > room) h1.style.fontSize = size * room / wide + 'px';
+  document.title = 'ready';
+});
+</script>

@@ -1,0 +1,119 @@
+{
+  "app": "am",
+  "play": "am",
+  "currency": "ETB",
+  "scale": 50,
+  "round": 5,
+  "decimals": false,
+  "numberFormat": "comma_dot",
+  "symbolAfter": false,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "ሰላም",
+  "wallets": {
+    "bank": "የባንክ ሂሳብ",
+    "savings": "ቁጠባ",
+    "cash": "ጥሬ ገንዘብ",
+    "card": "ክሬዲት ካርድ"
+  },
+  "titles": {
+    "rent": "የቤት ኪራይ",
+    "salary": "ደመወዝ",
+    "freelance": "የግል ሥራ",
+    "market": "ገበያ",
+    "coffee": "ቡና",
+    "bus": "የአውቶቡስ ትኬት",
+    "lunch": "ምሳ ከሳራ ጋር",
+    "internet": "የቤት ኢንተርኔት",
+    "taxi": "ታክሲ",
+    "cinema": "ሲኒማ",
+    "dinner": "እራት ውጭ",
+    "electricity": "የመብራት ክፍያ",
+    "pharmacy": "መድኃኒት ቤት",
+    "shoes": "የስፖርት ጫማ",
+    "books": "መጻሕፍት",
+    "gift": "የልደት ስጦታ",
+    "streaming": "የፊልም ስርጭት",
+    "music": "የሙዚቃ ዕቅድ",
+    "lent": "ለዳዊት የተበደረ",
+    "cardPayment": "የካርድ ክፍያ"
+  },
+  "goals": {
+    "holiday": "የበዓል ጉዞ",
+    "laptop": "አዲስ ላፕቶፕ",
+    "emergency": "የአደጋ ጊዜ ገንዘብ"
+  },
+  "add": {
+    "amount": 14.5,
+    "title": "ምሳ ከሳራ ጋር"
+  },
+  "coach": {
+    "question": "በጀቶቼ በትክክል እየሄዱ ነው?",
+    "answer": "አዎ፣ **አራቱም በጀቶች በትክክል እየሄዱ ነው**፣ ወሩ ሊያልቅ {days} ቀናት ቀርተዋል።\n\n- **ምግብ፦** ከ{foodBudget} ውስጥ {food}\n- **ሸቀጣሸቀጥ፦** ከ{groceriesBudget} ውስጥ {groceries}\n- **ግዢ፦** ከ{shoppingBudget} ውስጥ {shopping}\n- **ትራንስፖርት፦** ከ{transportBudget} ውስጥ {transport}\n\nሸቀጣሸቀጥ ለገደቡ በጣም የቀረበ ነው። **{groceriesLeft}** ቀርቷል፣ በቀን ወደ **{groceriesPerDay}** ማለት ነው።\n\nገደቡ ከማለፉ በፊት ላስታውስዎ?",
+    "before": {
+      "question": "ለምግብ ምን ያህል አወጣሁ?",
+      "answer": "በዚህ ወር ለምግብ **{food}** አውጥተዋል። ከበጀትዎ **{foodLeft}** ቀርቷል።"
+    }
+  },
+  "review": "በዚህ ወር **{earned}** አግኝተው **{spent}** አውጥተዋል፣ ስለዚህ **{saved}** ተርፏል።\n\n- **ሸቀጣሸቀጥ** {groceries} ወጥቶበታል፣ ከኪራይ ቀጥሎ ትልቁ ወጪ ነው።\n- **ግዢ** በበጀቱ ውስጥ ነው፣ {shoppingLeft} ቀርቷል።\n- በአጠቃላይ ካለፈው ወር ያነሰ አውጥተዋል።\n\nሐሳብ፦ ከተረፈው ገንዘብ ከፊሉን ዛሬ ወደ አደጋ ጊዜ ገንዘብ ያዛውሩ።",
+  "captions": {
+    "home": {
+      "top": "ገንዘብዎ",
+      "accent": "በአንድ እይታ",
+      "sub": "የተጣራ ሀብት፣ ወጪ እና ሁሉም ሂሳቦች በአንድ ቦታ።"
+    },
+    "coach": {
+      "top": "ስለ ገንዘብዎ",
+      "accent": "ማንኛውንም ይጠይቁ",
+      "sub": "በጀትዎን የሚያውቅ እና በቀላሉ የሚመልስ የAI አሰልጣኝ።"
+    },
+    "add": {
+      "top": "ይመዝግቡ",
+      "accent": "በሰከንዶች ውስጥ",
+      "sub": "ይጻፉ፣ ይናገሩ ወይም ደረሰኝ ይቃኙ።"
+    },
+    "stats": {
+      "top": "ገንዘብዎ",
+      "accent": "የት እንደሚሄድ ይመልከቱ",
+      "sub": "ግልጽ የሳምንት፣ የወር እና የዓመት ገበታዎች።"
+    },
+    "budgets": {
+      "top": "በጀቶች",
+      "accent": "በመንገድዎ የሚያቆዩ",
+      "sub": "ምን ያህል እንደቀረ እና ለስንት ቀን ይወቁ።"
+    },
+    "wallets": {
+      "top": "ሁሉም ሂሳቦች",
+      "accent": "በአንድ ቦታ",
+      "sub": "ባንክ፣ ጥሬ ገንዘብ፣ ካርድ እና ቁጠባ በጋራ።"
+    },
+    "encryption": {
+      "top": "መረጃዎ",
+      "accent": "የተመሰጠረ ነው",
+      "sub": "የይለፍ ሐረግ ካከሉ እኛም ልንከፍተው አንችልም።"
+    },
+    "dark": {
+      "top": "ውብ፣",
+      "accent": "ቀንም ሌሊትም",
+      "sub": "ብርሃን እና ጨለማ፣ ለዓይን ምቹ።"
+    }
+  },
+  "feature": {
+    "top": "ገንዘብ፣",
+    "accent": "በብሩህ።",
+    "sub": "ወጪ፣ በጀት እና የAI የገንዘብ አሰልጣኝ በአንድ መተግበሪያ።"
+  },
+  "categories": {
+    "food_dining": "ምግብ",
+    "groceries": "ሸቀጣሸቀጥ",
+    "shopping": "ግዢ",
+    "transportation": "ትራንስፖርት",
+    "rent": "ኪራይ",
+    "bills_utilities": "ክፍያዎች",
+    "entertainment": "መዝናኛ",
+    "healthcare": "ጤና",
+    "subscriptions": "ምዝገባዎች",
+    "salary": "ደመወዝ",
+    "freelance": "የግል ሥራ",
+    "loan_expense": "ብድር"
+  }
+}

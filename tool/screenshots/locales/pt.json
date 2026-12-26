@@ -1,0 +1,119 @@
+{
+  "app": "pt",
+  "play": "pt-PT",
+  "currency": "EUR",
+  "scale": 0.9,
+  "round": 0,
+  "decimals": true,
+  "numberFormat": "dot_comma",
+  "symbolAfter": true,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "Inês",
+  "wallets": {
+    "bank": "Conta à ordem",
+    "savings": "Poupança",
+    "cash": "Dinheiro",
+    "card": "Cartão de crédito"
+  },
+  "titles": {
+    "rent": "Renda",
+    "salary": "Salário",
+    "freelance": "Trabalho freelance",
+    "market": "Mercado",
+    "coffee": "Café",
+    "bus": "Bilhetes de autocarro",
+    "lunch": "Almoço com a Sara",
+    "internet": "Internet em casa",
+    "taxi": "Táxi para casa",
+    "cinema": "Noite de cinema",
+    "dinner": "Jantar fora",
+    "electricity": "Conta da luz",
+    "pharmacy": "Farmácia",
+    "shoes": "Ténis de corrida",
+    "books": "Livros",
+    "gift": "Prenda de anos",
+    "streaming": "Streaming de filmes",
+    "music": "Plano de música",
+    "lent": "Emprestado ao Rui",
+    "cardPayment": "Pagamento do cartão"
+  },
+  "goals": {
+    "holiday": "Férias de verão",
+    "laptop": "Portátil novo",
+    "emergency": "Fundo de emergência"
+  },
+  "add": {
+    "amount": 16.11111111111111,
+    "title": "Almoço com a Sara"
+  },
+  "coach": {
+    "question": "Estou a cumprir os meus orçamentos?",
+    "answer": "Sim, **os quatro estão no bom caminho**, e faltam {days} dias para o fim do mês.\n\n- **Refeições:** {food} de {foodBudget}\n- **Mercearia:** {groceries} de {groceriesBudget}\n- **Compras:** {shopping} de {shoppingBudget}\n- **Transportes:** {transport} de {transportBudget}\n\nA mercearia é a mais próxima do limite. Restam **{groceriesLeft}**, cerca de **{groceriesPerDay} por dia**.\n\nQuer um aviso antes de o ultrapassar?",
+    "before": {
+      "question": "Quanto gastei em refeições?",
+      "answer": "Este mês gastou **{food}** em refeições. Restam **{foodLeft}** do orçamento."
+    }
+  },
+  "review": "Ganhou **{earned}** e gastou **{spent}**, por isso ficou com **{saved}** este mês.\n\n- **A mercearia** custou {groceries}, a maior despesa depois da renda.\n- **As compras** estão dentro do orçamento, com {shoppingLeft} de folga.\n- No total, gastou menos do que no mês passado.\n\nSugestão: passe hoje uma parte para o fundo de emergência.",
+  "captions": {
+    "home": {
+      "top": "O seu dinheiro,",
+      "accent": "num relance",
+      "sub": "Património, despesas e todas as contas numa vista serena."
+    },
+    "coach": {
+      "top": "Pergunte tudo",
+      "accent": "ao seu dinheiro",
+      "sub": "Um coach de IA que conhece os seus orçamentos e responde com clareza."
+    },
+    "add": {
+      "top": "Registe",
+      "accent": "em segundos",
+      "sub": "Escreva, diga ou digitalize um recibo."
+    },
+    "stats": {
+      "top": "Veja para onde",
+      "accent": "vai tudo",
+      "sub": "Gráficos claros por semana, mês e ano."
+    },
+    "budgets": {
+      "top": "Orçamentos que",
+      "accent": "o mantêm no rumo",
+      "sub": "Quanto resta, e para quantos dias."
+    },
+    "wallets": {
+      "top": "Todas as contas,",
+      "accent": "num só lugar",
+      "sub": "Banco, dinheiro, cartões e poupança, juntos."
+    },
+    "encryption": {
+      "top": "Os seus dados,",
+      "accent": "encriptados",
+      "sub": "Com uma frase-passe, nem nós os conseguimos abrir."
+    },
+    "dark": {
+      "top": "Bonita,",
+      "accent": "de dia e de noite",
+      "sub": "Clara e escura, agradável para os olhos."
+    }
+  },
+  "feature": {
+    "top": "Dinheiro,",
+    "accent": "mais claro.",
+    "sub": "Despesas, orçamentos e um coach de IA numa app serena."
+  },
+  "categories": {
+    "food_dining": "Refeições",
+    "groceries": "Mercearia",
+    "shopping": "Compras",
+    "transportation": "Transportes",
+    "rent": "Renda",
+    "bills_utilities": "Contas da casa",
+    "entertainment": "Lazer",
+    "healthcare": "Saúde",
+    "subscriptions": "Subscrições",
+    "salary": "Salário",
+    "freelance": "Freelance",
+    "loan_expense": "Empréstimos"
+  }
+}

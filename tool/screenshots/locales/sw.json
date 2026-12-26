@@ -1,0 +1,119 @@
+{
+  "app": "sw",
+  "play": "sw",
+  "currency": "KES",
+  "scale": 45,
+  "round": 10,
+  "decimals": false,
+  "numberFormat": "comma_dot",
+  "symbolAfter": false,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "Amina",
+  "wallets": {
+    "bank": "Akaunti ya benki",
+    "savings": "Akiba",
+    "cash": "Pesa taslimu",
+    "card": "Kadi ya mkopo"
+  },
+  "titles": {
+    "rent": "Kodi ya nyumba",
+    "salary": "Mshahara",
+    "freelance": "Kazi huru",
+    "market": "Sokoni",
+    "coffee": "Kahawa",
+    "bus": "Nauli ya basi",
+    "lunch": "Chakula cha mchana na Sara",
+    "internet": "Intaneti ya nyumbani",
+    "taxi": "Teksi ya nyumbani",
+    "cinema": "Sinema",
+    "dinner": "Chakula cha jioni nje",
+    "electricity": "Bili ya umeme",
+    "pharmacy": "Duka la dawa",
+    "shoes": "Viatu vya michezo",
+    "books": "Vitabu",
+    "gift": "Zawadi ya kuzaliwa",
+    "streaming": "Filamu mtandaoni",
+    "music": "Mpango wa muziki",
+    "lent": "Mkopo kwa Juma",
+    "cardPayment": "Malipo ya kadi"
+  },
+  "goals": {
+    "holiday": "Safari ya Mombasa",
+    "laptop": "Kompyuta mpya",
+    "emergency": "Akiba ya dharura"
+  },
+  "add": {
+    "amount": 14.5,
+    "title": "Chakula cha mchana na Sara"
+  },
+  "coach": {
+    "question": "Je, bajeti zangu ziko sawa?",
+    "answer": "Ndiyo, **bajeti zote nne ziko sawa**, na zimebaki siku {days}.\n\n- **Chakula:** {food} kati ya {foodBudget}\n- **Mboga na bidhaa:** {groceries} kati ya {groceriesBudget}\n- **Ununuzi:** {shopping} kati ya {shoppingBudget}\n- **Usafiri:** {transport} kati ya {transportBudget}\n\nMboga na bidhaa iko karibu zaidi na kikomo. Zimebaki **{groceriesLeft}**, yaani takriban **{groceriesPerDay} kwa siku**.\n\nUngependa nikukumbushe kabla ya kuvuka?",
+    "before": {
+      "question": "Nimetumia kiasi gani kwa chakula?",
+      "answer": "Mwezi huu umetumia **{food}** kwa chakula. Zimebaki **{foodLeft}** kwenye bajeti."
+    }
+  },
+  "review": "Umepata **{earned}** na kutumia **{spent}**, hivyo umebakiwa na **{saved}** mwezi huu.\n\n- **Mboga na bidhaa** zimegharimu {groceries}, gharama kubwa zaidi baada ya kodi.\n- **Ununuzi** uko ndani ya bajeti, na {shoppingLeft} zimebaki.\n- Kwa jumla umetumia kidogo kuliko mwezi uliopita.\n\nPendekezo: hamisha sehemu ya baki kwenye akiba ya dharura leo.",
+  "captions": {
+    "home": {
+      "top": "Pesa zako,",
+      "accent": "kwa mtazamo mmoja",
+      "sub": "Mali halisi, matumizi na akaunti zote mahali pamoja."
+    },
+    "coach": {
+      "top": "Uliza pesa zako",
+      "accent": "chochote",
+      "sub": "Kocha wa AI anayejua bajeti zako na kujibu kwa lugha rahisi."
+    },
+    "add": {
+      "top": "Rekodi",
+      "accent": "kwa sekunde chache",
+      "sub": "Andika, sema au changanua risiti. Basi."
+    },
+    "stats": {
+      "top": "Ona pesa zako",
+      "accent": "zinakoenda",
+      "sub": "Chati wazi za wiki, mwezi na mwaka."
+    },
+    "budgets": {
+      "top": "Bajeti",
+      "accent": "zinazokuweka sawa",
+      "sub": "Jua kilichobaki, na kwa siku ngapi."
+    },
+    "wallets": {
+      "top": "Akaunti zote,",
+      "accent": "mahali pamoja",
+      "sub": "Benki, taslimu, kadi na akiba, pamoja."
+    },
+    "encryption": {
+      "top": "Data yako",
+      "accent": "imesimbwa",
+      "sub": "Weka kaulisiri, na hata sisi hatuwezi kuifungua."
+    },
+    "dark": {
+      "top": "Inapendeza,",
+      "accent": "mchana na usiku",
+      "sub": "Mwanga na giza, rahisi kwa macho."
+    }
+  },
+  "feature": {
+    "top": "Pesa,",
+    "accent": "kwa uwazi zaidi.",
+    "sub": "Matumizi, bajeti na kocha wa AI katika programu moja."
+  },
+  "categories": {
+    "food_dining": "Chakula",
+    "groceries": "Mboga na bidhaa",
+    "shopping": "Ununuzi",
+    "transportation": "Usafiri",
+    "rent": "Kodi",
+    "bills_utilities": "Bili",
+    "entertainment": "Burudani",
+    "healthcare": "Afya",
+    "subscriptions": "Usajili",
+    "salary": "Mshahara",
+    "freelance": "Kazi huru",
+    "loan_expense": "Mikopo"
+  }
+}

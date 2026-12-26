@@ -1,0 +1,119 @@
+{
+  "app": "de",
+  "play": "de-DE",
+  "currency": "EUR",
+  "scale": 0.95,
+  "round": 0,
+  "decimals": true,
+  "numberFormat": "dot_comma",
+  "symbolAfter": true,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "Lena",
+  "wallets": {
+    "bank": "Girokonto",
+    "savings": "Sparkonto",
+    "cash": "Bargeld",
+    "card": "Kreditkarte"
+  },
+  "titles": {
+    "rent": "Miete",
+    "salary": "Gehalt",
+    "freelance": "Freier Auftrag",
+    "market": "Wochenmarkt",
+    "coffee": "Kaffee",
+    "bus": "Busfahrkarten",
+    "lunch": "Mittagessen mit Sarah",
+    "internet": "Internet zu Hause",
+    "taxi": "Taxi nach Hause",
+    "cinema": "Kinoabend",
+    "dinner": "Abendessen",
+    "electricity": "Stromrechnung",
+    "pharmacy": "Apotheke",
+    "shoes": "Laufschuhe",
+    "books": "Bücher",
+    "gift": "Geburtstagsgeschenk",
+    "streaming": "Film-Streaming",
+    "music": "Musik-Abo",
+    "lent": "An Alex verliehen",
+    "cardPayment": "Kartenzahlung"
+  },
+  "goals": {
+    "holiday": "Sommerurlaub",
+    "laptop": "Neuer Laptop",
+    "emergency": "Notgroschen"
+  },
+  "add": {
+    "amount": 15.263157894736842,
+    "title": "Mittagessen mit Sarah"
+  },
+  "coach": {
+    "question": "Liege ich mit meinen Budgets im Plan?",
+    "answer": "Ja, **alle vier liegen im Plan**, und der Monat hat noch {days} Tage.\n\n- **Essen:** {food} von {foodBudget}\n- **Lebensmittel:** {groceries} von {groceriesBudget}\n- **Einkaufen:** {shopping} von {shoppingBudget}\n- **Verkehr:** {transport} von {transportBudget}\n\nLebensmittel sind am nächsten am Limit. Es bleiben **{groceriesLeft}**, also etwa **{groceriesPerDay} pro Tag**.\n\nSoll ich dich erinnern, bevor du darüber liegst?",
+    "before": {
+      "question": "Wie viel habe ich für Essen ausgegeben?",
+      "answer": "Diesen Monat waren es **{food}** für Essen. Von deinem Budget bleiben **{foodLeft}**."
+    }
+  },
+  "review": "Du hast **{earned}** eingenommen und **{spent}** ausgegeben. Damit bleiben dir **{saved}**.\n\n- **Lebensmittel** kosteten {groceries}, dein größter Posten nach der Miete.\n- **Einkaufen** liegt im Budget, {shoppingLeft} sind noch frei.\n- Insgesamt hast du weniger ausgegeben als im Vormonat.\n\nTipp: Leg einen Teil davon gleich in deinen Notgroschen.",
+  "captions": {
+    "home": {
+      "top": "Dein Geld",
+      "accent": "auf einen Blick",
+      "sub": "Vermögen, Ausgaben und alle Konten in einer ruhigen Ansicht."
+    },
+    "coach": {
+      "top": "Frag dein Geld",
+      "accent": "einfach alles",
+      "sub": "Ein KI-Coach, der deine Budgets kennt und klar antwortet."
+    },
+    "add": {
+      "top": "Erfasst",
+      "accent": "in Sekunden",
+      "sub": "Tippen, sprechen oder Beleg scannen. Fertig."
+    },
+    "stats": {
+      "top": "Sieh, wohin",
+      "accent": "alles fließt",
+      "sub": "Klare Diagramme für Woche, Monat und Jahr."
+    },
+    "budgets": {
+      "top": "Budgets, die dich",
+      "accent": "auf Kurs halten",
+      "sub": "Wie viel noch übrig ist, und für wie viele Tage."
+    },
+    "wallets": {
+      "top": "Alle Konten",
+      "accent": "an einem Ort",
+      "sub": "Bank, Bargeld, Karten und Erspartes zusammen."
+    },
+    "encryption": {
+      "top": "Deine Daten,",
+      "accent": "verschlüsselt",
+      "sub": "Mit Passphrase können nicht einmal wir sie öffnen."
+    },
+    "dark": {
+      "top": "Schön",
+      "accent": "bei Tag und Nacht",
+      "sub": "Hell und dunkel, angenehm für die Augen."
+    }
+  },
+  "feature": {
+    "top": "Geld,",
+    "accent": "nur heller.",
+    "sub": "Ausgaben, Budgets und ein KI-Geldcoach in einer ruhigen App."
+  },
+  "categories": {
+    "food_dining": "Essen gehen",
+    "groceries": "Lebensmittel",
+    "shopping": "Einkaufen",
+    "transportation": "Verkehr",
+    "rent": "Miete",
+    "bills_utilities": "Rechnungen",
+    "entertainment": "Unterhaltung",
+    "healthcare": "Gesundheit",
+    "subscriptions": "Abos",
+    "salary": "Gehalt",
+    "freelance": "Freiberuflich",
+    "loan_expense": "Verliehen"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "app": "ms",
+  "play": "ms",
+  "currency": "MYR",
+  "scale": 2.6,
+  "round": 0.1,
+  "decimals": true,
+  "numberFormat": "comma_dot",
+  "symbolAfter": false,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "Aisyah",
+  "wallets": {
+    "bank": "Akaun bank",
+    "savings": "Simpanan",
+    "cash": "Tunai",
+    "card": "Kad kredit"
+  },
+  "titles": {
+    "rent": "Sewa rumah",
+    "salary": "Gaji",
+    "freelance": "Kerja bebas",
+    "market": "Pasar tani",
+    "coffee": "Kopi",
+    "bus": "Tiket bas",
+    "lunch": "Makan tengah hari dengan Sarah",
+    "internet": "Internet rumah",
+    "taxi": "Teksi pulang",
+    "cinema": "Malam wayang",
+    "dinner": "Makan malam di luar",
+    "electricity": "Bil elektrik",
+    "pharmacy": "Farmasi",
+    "shoes": "Kasut sukan",
+    "books": "Buku",
+    "gift": "Hadiah hari jadi",
+    "streaming": "Penstriman filem",
+    "music": "Pelan muzik",
+    "lent": "Pinjaman kepada Amir",
+    "cardPayment": "Bayaran kad"
+  },
+  "goals": {
+    "holiday": "Percutian Langkawi",
+    "laptop": "Komputer riba baharu",
+    "emergency": "Dana kecemasan"
+  },
+  "add": {
+    "amount": 14.5,
+    "title": "Makan tengah hari dengan Sarah"
+  },
+  "coach": {
+    "question": "Adakah bajet saya mengikut rancangan?",
+    "answer": "Ya, **keempat-empat bajet mengikut rancangan**, dengan {days} hari lagi.\n\n- **Makanan:** {food} daripada {foodBudget}\n- **Barangan dapur:** {groceries} daripada {groceriesBudget}\n- **Beli-belah:** {shopping} daripada {shoppingBudget}\n- **Pengangkutan:** {transport} daripada {transportBudget}\n\nBarangan dapur paling hampir dengan hadnya. Baki **{groceriesLeft}**, jadi kira-kira **{groceriesPerDay} sehari**.\n\nMahu saya ingatkan sebelum melebihi had?",
+    "before": {
+      "question": "Berapa saya belanja untuk makanan?",
+      "answer": "Bulan ini anda belanja **{food}** untuk makanan. Baki bajet anda **{foodLeft}**."
+    }
+  },
+  "review": "Anda memperoleh **{earned}** dan membelanjakan **{spent}**, jadi baki anda **{saved}** bulan ini.\n\n- **Barangan dapur** berjumlah {groceries}, kos terbesar selepas sewa.\n- **Beli-belah** masih dalam bajet, dengan baki {shoppingLeft}.\n- Jumlah perbelanjaan kurang daripada bulan lepas.\n\nCadangan: pindahkan sebahagian baki ke dana kecemasan hari ini.",
+  "captions": {
+    "home": {
+      "top": "Wang anda,",
+      "accent": "sekali pandang",
+      "sub": "Nilai bersih, perbelanjaan dan semua akaun dalam satu paparan."
+    },
+    "coach": {
+      "top": "Tanya wang anda",
+      "accent": "apa sahaja",
+      "sub": "Jurulatih AI yang faham bajet anda dan menjawab dengan mudah."
+    },
+    "add": {
+      "top": "Catat",
+      "accent": "dalam beberapa saat",
+      "sub": "Taip, sebut atau imbas resit. Selesai."
+    },
+    "stats": {
+      "top": "Lihat ke mana",
+      "accent": "wang anda pergi",
+      "sub": "Carta jelas mengikut minggu, bulan dan tahun."
+    },
+    "budgets": {
+      "top": "Bajet yang",
+      "accent": "kekalkan rentak anda",
+      "sub": "Ketahui baki, dan untuk berapa hari."
+    },
+    "wallets": {
+      "top": "Semua akaun,",
+      "accent": "satu tempat",
+      "sub": "Bank, tunai, kad dan simpanan, bersama."
+    },
+    "encryption": {
+      "top": "Data anda,",
+      "accent": "disulitkan",
+      "sub": "Tambah frasa laluan, kami pun tidak dapat membukanya."
+    },
+    "dark": {
+      "top": "Cantik,",
+      "accent": "siang dan malam",
+      "sub": "Cerah dan gelap, selesa untuk mata."
+    }
+  },
+  "feature": {
+    "top": "Wang,",
+    "accent": "lebih ceria.",
+    "sub": "Belanja, bajet dan jurulatih wang AI dalam satu aplikasi."
+  },
+  "categories": {
+    "food_dining": "Makanan",
+    "groceries": "Barangan dapur",
+    "shopping": "Beli-belah",
+    "transportation": "Pengangkutan",
+    "rent": "Sewa",
+    "bills_utilities": "Bil",
+    "entertainment": "Hiburan",
+    "healthcare": "Kesihatan",
+    "subscriptions": "Langganan",
+    "salary": "Gaji",
+    "freelance": "Kerja bebas",
+    "loan_expense": "Pinjaman"
+  }
+}

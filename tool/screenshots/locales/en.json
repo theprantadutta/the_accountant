@@ -1,0 +1,106 @@
+{
+  "app": "en",
+  "play": "en-US",
+  "currency": "USD",
+  "scale": 1,
+  "round": 0,
+  "decimals": true,
+  "numberFormat": "comma_dot",
+  "symbolAfter": false,
+  "dateFormat": "MM/dd/yyyy",
+  "name": "Emma",
+  "wallets": {
+    "bank": "Main bank",
+    "savings": "Savings",
+    "cash": "Cash",
+    "card": "Credit card"
+  },
+  "titles": {
+    "rent": "Rent",
+    "salary": "Salary",
+    "freelance": "Freelance design",
+    "market": "Farmers market",
+    "coffee": "Coffee",
+    "bus": "Bus tickets",
+    "lunch": "Lunch with Sarah",
+    "internet": "Home internet",
+    "taxi": "Taxi home",
+    "cinema": "Cinema night",
+    "dinner": "Dinner out",
+    "electricity": "Electricity bill",
+    "pharmacy": "Pharmacy",
+    "shoes": "Running shoes",
+    "books": "Books",
+    "gift": "Birthday gift",
+    "streaming": "Movie streaming",
+    "music": "Music plan",
+    "lent": "Lent to Alex",
+    "cardPayment": "Card payment"
+  },
+  "goals": {
+    "holiday": "Summer holiday",
+    "laptop": "New laptop",
+    "emergency": "Emergency fund"
+  },
+  "add": {
+    "amount": 14.5,
+    "title": "Lunch with Sarah"
+  },
+  "coach": {
+    "question": "Am I on track with my budgets?",
+    "answer": "Yes, **all four are on track** with {days} days to go.\n\n- **Food:** {food} of {foodBudget}\n- **Groceries:** {groceries} of {groceriesBudget}\n- **Shopping:** {shopping} of {shoppingBudget}\n- **Transport:** {transport} of {transportBudget}\n\nGroceries is the closest to its limit. You have **{groceriesLeft}** left, so about **{groceriesPerDay} a day** keeps you under it.\n\nWant me to set a reminder before you go over?",
+    "before": {
+      "question": "How much did I spend on food?",
+      "answer": "You have spent **{food}** on food this month. That leaves **{foodLeft}** of your budget."
+    }
+  },
+  "review": "You earned **{earned}** and spent **{spent}**, so you kept **{saved}** this month.\n\n- **Groceries** came to {groceries}, your biggest cost after rent.\n- **Shopping** is inside its budget, with {shoppingLeft} to spare.\n- You spent less than last month overall.\n\nTry this: move part of what you kept into your emergency fund today.",
+  "captions": {
+    "home": {
+      "top": "Your money,",
+      "accent": "at a glance",
+      "sub": "Net worth, spending and every account in one calm view."
+    },
+    "coach": {
+      "top": "Ask your money",
+      "accent": "anything",
+      "sub": "An AI coach that knows your budgets and answers in plain words."
+    },
+    "add": {
+      "top": "Log it",
+      "accent": "in seconds",
+      "sub": "Type it, say it or scan a receipt. Done."
+    },
+    "stats": {
+      "top": "See where",
+      "accent": "it all goes",
+      "sub": "Clear charts by week, month and year."
+    },
+    "budgets": {
+      "top": "Budgets that",
+      "accent": "keep you on pace",
+      "sub": "Know what is left, and for how many days."
+    },
+    "wallets": {
+      "top": "Every account,",
+      "accent": "one place",
+      "sub": "Bank, cash, cards and savings, together."
+    },
+    "encryption": {
+      "top": "Your data,",
+      "accent": "encrypted",
+      "sub": "Add a passphrase and not even we can open it."
+    },
+    "dark": {
+      "top": "Beautiful,",
+      "accent": "day and night",
+      "sub": "Light and dark, made to be easy on the eyes."
+    }
+  },
+  "feature": {
+    "top": "Money,",
+    "accent": "brighter.",
+    "sub": "Spending, budgets and an AI money coach in one calm app."
+  },
+  "categories": {}
+}
