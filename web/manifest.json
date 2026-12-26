@@ -3,7 +3,7 @@
     "short_name": "the_accountant",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FFFAF6",
+    "background_color": "#6744DF",
     "theme_color": "#6744DF",
     "description": "A new Flutter project.",
     "orientation": "portrait-primary",
