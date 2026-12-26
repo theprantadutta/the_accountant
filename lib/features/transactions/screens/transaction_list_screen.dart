@@ -970,27 +970,20 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen> {
                 ),
         ),
         const SizedBox(height: 12),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
+        Padding(
           padding: const EdgeInsets.symmetric(horizontal: SunriseSpace.screenX),
-          child: Row(
-            children: [
-              for (final (value, label) in [
-                (_TypeChip.all, l10n.activityAll),
-                (_TypeChip.spent, l10n.activitySpent),
-                (_TypeChip.earned, l10n.activityEarned),
-                (_TypeChip.transfers, l10n.activityTransfers),
-              ]) ...[
-                SunriseChip(
-                  label: label,
-                  selected: chip == value,
-                  onTap: () => _setTypeChip(value),
-                ),
-                const SizedBox(width: 8),
-              ],
+          child: SunriseSegmented<_TypeChip>(
+            value: chip,
+            options: [
+              SegmentOption(_TypeChip.all, l10n.activityAll),
+              SegmentOption(_TypeChip.spent, l10n.activitySpent),
+              SegmentOption(_TypeChip.earned, l10n.activityEarned),
+              SegmentOption(_TypeChip.transfers, l10n.activityTransfers),
             ],
+            onChanged: _setTypeChip,
           ),
         ),
+        const SizedBox(height: 4),
         // Kept in the tree while searching, so clearing the search lands back
         // on the month that was open.
         Offstage(

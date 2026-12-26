@@ -173,7 +173,7 @@ flutter_launcher_icons:
     generate: true
     image_path: "assets/launcher/app-icon-1024.png"
     background_color: "#FFFAF6"
-    theme_color: "#F97316"
+    theme_color: "#6744DF"
 
 # The splash is native code, not generated: AlpineSplash.kt and SplashScene.kt
 # on Android, AlpineSplash.swift on iOS. NativeSplash (lib/core/services) is

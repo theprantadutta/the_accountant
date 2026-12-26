@@ -66,7 +66,11 @@ class _SoftEdgeState extends State<SoftEdge> {
     if (list.localToGlobal(Offset.zero, ancestor: page).dy.abs() > 1) {
       return;
     }
-    final scrolled = metrics.pixels - metrics.minScrollExtent - widget.after;
+    // What lies above the edge: a chat's list is built upwards from its foot.
+    final above = metrics.axisDirection == AxisDirection.up
+        ? metrics.extentAfter
+        : metrics.extentBefore;
+    final scrolled = above - widget.after;
     _strength.value = (scrolled / SoftEdgeRender.height).clamp(0.0, 1.0);
   }
 

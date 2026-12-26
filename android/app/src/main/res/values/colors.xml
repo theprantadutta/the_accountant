@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Tint for the notification small icon (Sunrise accent). -->
-    <color name="notification_accent">#EA580C</color>
+    <color name="notification_accent">#6744DF</color>
     <!-- The splash before it moves; also in SplashScene.kt. -->
     <color name="splash_ground">#F1E2FB</color>
 </resources>
