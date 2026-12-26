@@ -365,7 +365,8 @@ class _HistoryCardState extends ConsumerState<_HistoryCard> {
               getDotPainter: (spot, _, _, index) => FlDotCirclePainter(
                 radius: index == spots.length - 1 ? 4.5 : 0,
                 color: c.gradientEnd,
-                strokeWidth: 2.5,
+                // Or the hidden ones cut gaps in the line.
+                strokeWidth: index == spots.length - 1 ? 2.5 : 0,
                 strokeColor: c.surface,
               ),
             ),
