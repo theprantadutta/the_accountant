@@ -3,7 +3,7 @@ description: "A personal finance management application with a focus on privacy,
 
 publish_to: 'none'
 
-version: 5.2.7+49
+version: 6.0.0+50
 
 environment:
   sdk: ^3.12.0
@@ -123,7 +123,6 @@ flutter:
   assets:
     - .env
     - assets/legal/
-    - assets/logo/
     - assets/launcher/splash-glyph.png
 
   # Lexend, instanced from the variable font into static weights so that a
@@ -172,7 +171,7 @@ flutter_launcher_icons:
   web:
     generate: true
     image_path: "assets/launcher/app-icon-1024.png"
-    background_color: "#FFFAF6"
+    background_color: "#6744DF"
     theme_color: "#6744DF"
 
 # The splash is native code, not generated: AlpineSplash.kt and SplashScene.kt

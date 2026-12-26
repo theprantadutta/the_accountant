@@ -1,0 +1,80 @@
+<en-US>
+• A whole new look, light and dark, with a new app icon
+• Smoother animations and scrolling, and a new opening screen
+• Wallets has its own tab, with all your accounts together
+• Repeating payments can wait for you to confirm the real amount
+• Set a repeat right from the Add form
+• Your goals now show on the monthly summary
+</en-US>
+<bn-BD>
+• একদম নতুন চেহারা, লাইট ও ডার্ক দুটোতেই, সঙ্গে নতুন অ্যাপ আইকন
+• আরও মসৃণ অ্যানিমেশন ও স্ক্রল, আর নতুন শুরুর স্ক্রিন
+• ওয়ালেটের জন্য আলাদা ট্যাব, সব অ্যাকাউন্ট একসঙ্গে
+• নিয়মিত পেমেন্ট এখন আপনার আসল পরিমাণ নিশ্চিত করার অপেক্ষা করতে পারে
+• যোগ করার ফর্ম থেকেই পুনরাবৃত্তি ঠিক করুন
+• মাসিক সারাংশে এখন আপনার লক্ষ্যগুলো দেখা যায়
+</bn-BD>
+<hi-IN>
+• बिल्कुल नया रूप, लाइट और डार्क दोनों में, साथ में नया ऐप आइकन
+• ज़्यादा स्मूद एनिमेशन और स्क्रॉल, और नई शुरुआती स्क्रीन
+• वॉलेट का अपना टैब, सभी खाते एक साथ
+• दोहराए जाने वाले भुगतान अब असली रकम की पुष्टि का इंतज़ार कर सकते हैं
+• जोड़ने वाले फ़ॉर्म से ही दोहराव सेट करें
+• मासिक सारांश में अब आपके लक्ष्य भी दिखते हैं
+</hi-IN>
+<de-DE>
+• Ein ganz neues Aussehen, hell und dunkel, mit neuem App-Symbol
+• Flüssigere Animationen und Scrollen, dazu ein neuer Startbildschirm
+• Geldbörsen haben einen eigenen Tab, alle Konten beisammen
+• Wiederkehrende Zahlungen können warten, bis du den Betrag bestätigst
+• Wiederholungen direkt beim Hinzufügen festlegen
+• Deine Ziele stehen jetzt in der Monatsübersicht
+</de-DE>
+<fr-FR>
+• Un tout nouveau design, clair et sombre, avec une nouvelle icône
+• Animations et défilement plus fluides, et un nouvel écran d'ouverture
+• Les portefeuilles ont leur onglet, avec tous vos comptes réunis
+• Les paiements récurrents peuvent attendre que vous confirmiez le montant
+• Programmez une répétition dès le formulaire d'ajout
+• Vos objectifs figurent dans le résumé mensuel
+</fr-FR>
+<pt-PT>
+• Um visual totalmente novo, claro e escuro, com um novo ícone
+• Animações e deslocamento mais fluidos, e um novo ecrã de abertura
+• As carteiras têm o seu separador, com todas as contas juntas
+• Os pagamentos recorrentes podem esperar que confirme o valor real
+• Defina uma repetição logo no formulário de adicionar
+• Os seus objetivos aparecem agora no resumo mensal
+</pt-PT>
+<ms>
+• Rupa baharu sepenuhnya, cerah dan gelap, dengan ikon aplikasi baharu
+• Animasi dan tatal lebih lancar, serta skrin pembukaan baharu
+• Dompet ada tab sendiri, dengan semua akaun anda bersama
+• Bayaran berulang boleh menunggu anda mengesahkan jumlah sebenar
+• Tetapkan ulangan terus dari borang Tambah
+• Matlamat anda kini ada dalam ringkasan bulanan
+</ms>
+<fa-IR>
+• ظاهری کاملاً تازه، روشن و تیره، با نماد جدید برنامه
+• پویانمایی و پیمایش روان‌تر و صفحهٔ شروع جدید
+• کیف پول‌ها زبانهٔ خود را دارند، با همهٔ حساب‌ها در یک جا
+• پرداخت‌های تکراری می‌توانند منتظر تأیید مبلغ واقعی از سوی شما بمانند
+• تکرار را از همان فرم افزودن تنظیم کنید
+• هدف‌های شما اکنون در خلاصهٔ ماهانه دیده می‌شوند
+</fa-IR>
+<sw>
+• Mwonekano mpya kabisa, wa mwanga na giza, pamoja na ikoni mpya
+• Uhuishaji na kusogeza laini zaidi, na skrini mpya ya kufungua
+• Pochi zina kichupo chake, akaunti zako zote pamoja
+• Malipo yanayojirudia yanaweza kusubiri uthibitishe kiasi halisi
+• Weka marudio moja kwa moja kwenye fomu ya Kuongeza
+• Malengo yako sasa yanaonekana kwenye muhtasari wa mwezi
+</sw>
+<am>
+• ሙሉ በሙሉ አዲስ ገጽታ፣ በብርሃንና በጨለማ፣ ከአዲስ የመተግበሪያ አዶ ጋር
+• ይበልጥ ለስላሳ እንቅስቃሴና ማሸብለል፣ እና አዲስ የመክፈቻ ገጽ
+• ቦርሳዎች የራሳቸው ትር አላቸው፣ ሁሉም ሂሳቦችዎ በአንድ ላይ
+• ተደጋጋሚ ክፍያዎች ትክክለኛውን መጠን እስኪያረጋግጡ መጠበቅ ይችላሉ
+• ድግግሞሽን ከመጨመሪያ ቅጹ በቀጥታ ያዘጋጁ
+• ግቦችዎ አሁን በወርሃዊ ማጠቃለያ ላይ ይታያሉ
+</am>
