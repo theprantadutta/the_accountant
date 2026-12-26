@@ -153,7 +153,10 @@ void main() {
       int amount = 100000,
     }) async {
       final id = 'budget-$name';
-      final now = DateTime.now();
+      // Midnight, as the form saves it. With the time of day left in, a period
+      // that renews today starts a moment after the rows seeded before it.
+      final today = DateTime.now();
+      final now = DateTime(today.year, today.month, today.day);
       await db.addBudget(
         BudgetsCompanion(
           id: Value(id),

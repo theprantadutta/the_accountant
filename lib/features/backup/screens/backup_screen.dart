@@ -292,6 +292,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen>
       ].join('\n'),
       confirmText: L10n.of(context).backupEraseRestore,
       isDangerous: true,
+      hold: true,
     );
     if (confirmed != true || !mounted) return;
 

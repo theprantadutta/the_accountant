@@ -46,11 +46,10 @@ class AuthBrandHeader extends StatelessWidget {
         const SizedBox(height: 22),
         if (showWordmark) ...[
           Text(
-            L10n.of(context).authTheAccountant.toUpperCase(),
-            style: SunriseType.overline.copyWith(
+            L10n.of(context).authTheAccountant,
+            style: SunriseType.label.copyWith(
               color: c.accentText,
-              letterSpacing: 3,
-              fontSize: 12,
+              fontWeight: FontWeight.w700,
             ),
           ),
           const SizedBox(height: 8),
@@ -76,10 +75,10 @@ class AuthBrandHeader extends StatelessWidget {
     final tile = Container(
       width: 88,
       height: 88,
-      padding: EdgeInsets.all(isLogo ? 18 : 0),
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        gradient: gradient ?? c.gradient,
+        // The mark is a tile of its own.
+        gradient: isLogo ? null : gradient ?? c.gradient,
         borderRadius: BorderRadius.circular(26),
         boxShadow: [
           BoxShadow(
@@ -91,7 +90,19 @@ class AuthBrandHeader extends StatelessWidget {
         ],
       ),
       child: isLogo
-          ? Image.asset('assets/logo/glyph-white-256.png')
+          // The mark fills the middle two fifths of its picture.
+          ? ClipRRect(
+              borderRadius: BorderRadius.circular(26),
+              child: const OverflowBox(
+                maxWidth: 250,
+                maxHeight: 250,
+                child: Image(
+                  image: AssetImage('assets/launcher/splash-glyph.png'),
+                  width: 250,
+                  height: 250,
+                ),
+              ),
+            )
           : Icon(icon, size: 40, color: c.onFill, fill: 1),
     );
 

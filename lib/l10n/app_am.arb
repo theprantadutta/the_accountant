@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "ፎቶ ተመርጧል! የመስቀል ባህሪው በቅርቡ ይመጣል።",
   "authNameCannotBeEmpty": "ስም ባዶ ሊሆን አይችልም",
   "authProfileUpdatedSuccessfully": "መገለጫው በተሳካ ሁኔታ ተዘምኗል!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "ግላዊነት እና ውሎች",
   "legalReviewTheseBeforeYouContinue": "ከመቀጠልዎ በፊት እነዚህን ይገምግሙ።",
   "premiumLimitReached": "ገደቡ ደርሷል",
@@ -2672,5 +2672,6 @@
   "paywallFaqSaveQ": "ዓመታዊው ምን ያህል ይቆጥባል?",
   "paywallFaqSaveA": "አሥራ ሁለት ወርሃዊ ክፍያዎች {monthlyTotal} ይሆናሉ። ዓመታዊው ዕቅድ {yearly} ስለሆነ በዓመት {saved} ይቆጥባሉ።",
   "paywallFaqCancelQ": "በማንኛውም ጊዜ መሰረዝ እችላለሁ?",
-  "paywallFaqCancelA": "አዎ። በመተግበሪያ መደብርዎ የደንበኝነት ቅንብሮች ውስጥ እድሳትን ያጥፉ፤ የከፈሉበት ጊዜ እስኪያበቃ ድረስ መዳረሻዎ ይቀጥላል። የዕድሜ ልክ መዳረሻ አይታደስም።"
+  "paywallFaqCancelA": "አዎ። በመተግበሪያ መደብርዎ የደንበኝነት ቅንብሮች ውስጥ እድሳትን ያጥፉ፤ የከፈሉበት ጊዜ እስኪያበቃ ድረስ መዳረሻዎ ይቀጥላል። የዕድሜ ልክ መዳረሻ አይታደስም።",
+  "holdToConfirm": "ለማረጋገጥ ተጭነው ይያዙ"
 }

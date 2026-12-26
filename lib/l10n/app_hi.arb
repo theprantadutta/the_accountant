@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "फ़ोटो चुनी गई! अपलोड फ़ीचर जल्द आ रहा है।",
   "authNameCannotBeEmpty": "नाम ख़ाली नहीं हो सकता",
   "authProfileUpdatedSuccessfully": "प्रोफ़ाइल अपडेट हो गई!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "गोपनीयता और शर्तें",
   "legalReviewTheseBeforeYouContinue": "आगे बढ़ने से पहले इन्हें देख लें।",
   "premiumLimitReached": "सीमा पूरी हुई",
@@ -2672,5 +2672,6 @@
   "paywallFaqSaveQ": "सालाना प्लान से कितनी बचत होती है?",
   "paywallFaqSaveA": "बारह मासिक भुगतान {monthlyTotal} होते हैं। सालाना प्लान {yearly} का है, यानी साल में {saved} की बचत।",
   "paywallFaqCancelQ": "क्या मैं कभी भी रद्द कर सकता/सकती हूँ?",
-  "paywallFaqCancelA": "हाँ। अपने ऐप स्टोर की सब्सक्रिप्शन सेटिंग में नवीनीकरण बंद करें; भुगतान की गई अवधि ख़त्म होने तक एक्सेस बना रहेगा। लाइफ़टाइम कभी नवीनीकृत नहीं होता।"
+  "paywallFaqCancelA": "हाँ। अपने ऐप स्टोर की सब्सक्रिप्शन सेटिंग में नवीनीकरण बंद करें; भुगतान की गई अवधि ख़त्म होने तक एक्सेस बना रहेगा। लाइफ़टाइम कभी नवीनीकृत नहीं होता।",
+  "holdToConfirm": "पुष्टि के लिए दबाकर रखें"
 }

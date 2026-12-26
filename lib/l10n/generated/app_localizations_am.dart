@@ -1951,7 +1951,7 @@ class L10nAm extends L10n {
   String get authProfileUpdatedSuccessfully => 'መገለጫው በተሳካ ሁኔታ ተዘምኗል!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'ግላዊነት እና ውሎች';
@@ -9627,4 +9627,7 @@ class L10nAm extends L10n {
   @override
   String get paywallFaqCancelA =>
       'አዎ። በመተግበሪያ መደብርዎ የደንበኝነት ቅንብሮች ውስጥ እድሳትን ያጥፉ፤ የከፈሉበት ጊዜ እስኪያበቃ ድረስ መዳረሻዎ ይቀጥላል። የዕድሜ ልክ መዳረሻ አይታደስም።';
+
+  @override
+  String get holdToConfirm => 'ለማረጋገጥ ተጭነው ይያዙ';
 }

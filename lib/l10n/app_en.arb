@@ -874,7 +874,7 @@
   "authPhotoSelectedUploadFeatureComing": "Photo selected! Upload feature coming soon.",
   "authNameCannotBeEmpty": "Name cannot be empty",
   "authProfileUpdatedSuccessfully": "Profile updated successfully!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "Privacy & Terms",
   "legalReviewTheseBeforeYouContinue": "Review these before you continue.",
   "premiumLimitReached": "Limit Reached",
@@ -8754,5 +8754,6 @@
   "paywallFaqSaveQ": "How much does yearly save?",
   "paywallFaqSaveA": "Twelve monthly payments come to {monthlyTotal}. The yearly plan is {yearly}, so you keep {saved} over a year.",
   "paywallFaqCancelQ": "Can I cancel anytime?",
-  "paywallFaqCancelA": "Yes. Turn off renewal in your app store’s subscription settings, and you keep access until the period you paid for ends. Lifetime access never renews."
+  "paywallFaqCancelA": "Yes. Turn off renewal in your app store’s subscription settings, and you keep access until the period you paid for ends. Lifetime access never renews.",
+  "holdToConfirm": "Press and hold to confirm"
 }

@@ -2001,7 +2001,7 @@ class L10nEn extends L10n {
   String get authProfileUpdatedSuccessfully => 'Profile updated successfully!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'Privacy & Terms';
@@ -9817,4 +9817,7 @@ class L10nEn extends L10n {
   @override
   String get paywallFaqCancelA =>
       'Yes. Turn off renewal in your app store’s subscription settings, and you keep access until the period you paid for ends. Lifetime access never renews.';
+
+  @override
+  String get holdToConfirm => 'Press and hold to confirm';
 }

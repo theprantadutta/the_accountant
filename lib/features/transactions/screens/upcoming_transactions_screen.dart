@@ -67,60 +67,54 @@ class _UpcomingTransactionsScreenState
             icon: const BackButtonIcon(),
             onPressed: () => Navigator.pop(context),
           ),
-          bottom: TabBar(
-            controller: _tabController,
-            indicatorColor: AppColors.primaryAccent,
-            labelColor: AppColors.textPrimary,
-            unselectedLabelColor: AppColors.textSecondary,
-            tabs: [
-              Tab(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.schedule, size: 18),
-                    const SizedBox(width: 8),
-                    Text(
-                      L10n.of(context).txnUpcomingTab(
-                        state.upcomingTransactions.length +
-                            state.scheduled.length,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Tab(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.warning_amber, size: 18, color: AppColors.error),
-                    const SizedBox(width: 8),
-                    Text(
-                      L10n.of(context).txnOverdueTab(
-                        state.overdueTransactions.length +
-                            state.scheduledOverdue.length,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
         ),
         body: CappedBody(
           child: state.isLoading
               ? const SingleChildScrollView(child: ShimmerTransactionList())
-              : TabBarView(
-                  controller: _tabController,
+              : Column(
                   children: [
-                    _buildTransactionList(
-                      state.upcomingTransactions,
-                      state.scheduled,
-                      isOverdue: false,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+                      child: AnimatedBuilder(
+                        animation: _tabController,
+                        builder: (context, _) => SunriseSegmented<int>(
+                          value: _tabController.index,
+                          onChanged: _tabController.animateTo,
+                          options: [
+                            SegmentOption(
+                              0,
+                              L10n.of(context).txnUpcomingTab(
+                                state.upcomingTransactions.length +
+                                    state.scheduled.length,
+                              ),
+                            ),
+                            SegmentOption(
+                              1,
+                              L10n.of(context).txnOverdueTab(
+                                state.overdueTransactions.length +
+                                    state.scheduledOverdue.length,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                    _buildTransactionList(
-                      state.overdueTransactions,
-                      state.scheduledOverdue,
-                      isOverdue: true,
+                    Expanded(
+                      child: TabBarView(
+                        controller: _tabController,
+                        children: [
+                          _buildTransactionList(
+                            state.upcomingTransactions,
+                            state.scheduled,
+                            isOverdue: false,
+                          ),
+                          _buildTransactionList(
+                            state.overdueTransactions,
+                            state.scheduledOverdue,
+                            isOverdue: true,
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),

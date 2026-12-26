@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "ছবি বাছা হয়েছে! আপলোডের সুবিধা শীঘ্রই আসছে।",
   "authNameCannotBeEmpty": "নাম খালি রাখা যাবে না",
   "authProfileUpdatedSuccessfully": "প্রোফাইল হালনাগাদ হয়েছে!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "গোপনীয়তা ও শর্তাবলী",
   "legalReviewTheseBeforeYouContinue": "চালিয়ে যাওয়ার আগে এগুলি দেখে নিন।",
   "premiumLimitReached": "সীমায় পৌঁছে গেছে",
@@ -2693,5 +2693,6 @@
   "paywallFaqSaveQ": "বার্ষিকে কত সাশ্রয় হয়?",
   "paywallFaqSaveA": "বারোটি মাসিক পেমেন্ট মিলে {monthlyTotal}। বার্ষিক প্ল্যান {yearly}, তাই বছরে আপনার {saved} বাঁচে।",
   "paywallFaqCancelQ": "যেকোনো সময় বাতিল করা যাবে?",
-  "paywallFaqCancelA": "হ্যাঁ। অ্যাপ স্টোরের সাবস্ক্রিপশন সেটিংসে নবায়ন বন্ধ করুন, যতদিনের টাকা দিয়েছেন ততদিন অ্যাক্সেস থাকবে। লাইফটাইম কখনও নবায়ন হয় না।"
+  "paywallFaqCancelA": "হ্যাঁ। অ্যাপ স্টোরের সাবস্ক্রিপশন সেটিংসে নবায়ন বন্ধ করুন, যতদিনের টাকা দিয়েছেন ততদিন অ্যাক্সেস থাকবে। লাইফটাইম কখনও নবায়ন হয় না।",
+  "holdToConfirm": "নিশ্চিত করতে চেপে ধরে রাখুন"
 }

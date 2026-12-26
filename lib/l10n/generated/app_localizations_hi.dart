@@ -1993,7 +1993,7 @@ class L10nHi extends L10n {
   String get authProfileUpdatedSuccessfully => 'प्रोफ़ाइल अपडेट हो गई!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'गोपनीयता और शर्तें';
@@ -9819,4 +9819,7 @@ class L10nHi extends L10n {
   @override
   String get paywallFaqCancelA =>
       'हाँ। अपने ऐप स्टोर की सब्सक्रिप्शन सेटिंग में नवीनीकरण बंद करें; भुगतान की गई अवधि ख़त्म होने तक एक्सेस बना रहेगा। लाइफ़टाइम कभी नवीनीकृत नहीं होता।';
+
+  @override
+  String get holdToConfirm => 'पुष्टि के लिए दबाकर रखें';
 }

@@ -89,13 +89,18 @@ class LargeTitleHeader extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: SunriseType.largeTitle.copyWith(color: c.ink),
+            // As tall as a button, so every tab's title sits at one height.
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 48),
+              alignment: AlignmentDirectional.centerStart,
+              child: Semantics(
+                header: true,
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: SunriseType.largeTitle.copyWith(color: c.ink),
+                ),
               ),
             ),
           ),

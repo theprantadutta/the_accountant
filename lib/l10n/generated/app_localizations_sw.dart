@@ -2008,7 +2008,7 @@ class L10nSw extends L10n {
   String get authProfileUpdatedSuccessfully => 'Wasifu umesasishwa!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'Faragha na Masharti';
@@ -9872,4 +9872,7 @@ class L10nSw extends L10n {
   @override
   String get paywallFaqCancelA =>
       'Ndiyo. Zima usasishaji kwenye mipangilio ya usajili ya duka lako la programu; utaendelea kuwa na ufikiaji hadi kipindi ulicholipia kiishe. Ufikiaji wa maisha hausasishwi kamwe.';
+
+  @override
+  String get holdToConfirm => 'Bonyeza na ushikilie ili kuthibitisha';
 }

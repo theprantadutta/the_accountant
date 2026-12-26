@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "عکس انتخاب شد! قابلیت بارگذاری به‌زودی می‌آید.",
   "authNameCannotBeEmpty": "نام نمی‌تواند خالی باشد",
   "authProfileUpdatedSuccessfully": "نمایه با موفقیت به‌روزرسانی شد!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "حریم خصوصی و شرایط",
   "legalReviewTheseBeforeYouContinue": "پیش از ادامه این موارد را مطالعه کنید.",
   "premiumLimitReached": "به سقف رسیدید",
@@ -2672,5 +2672,6 @@
   "paywallFaqSaveQ": "طرح سالانه چقدر صرفه‌جویی دارد؟",
   "paywallFaqSaveA": "دوازده پرداخت ماهانه می‌شود {monthlyTotal}. طرح سالانه {yearly} است، پس در سال {saved} صرفه‌جویی می‌کنید.",
   "paywallFaqCancelQ": "می‌توانم هر زمان لغو کنم؟",
-  "paywallFaqCancelA": "بله. تمدید را در تنظیمات اشتراک فروشگاه خاموش کنید؛ تا پایان دوره‌ای که پرداخته‌اید دسترسی دارید. دسترسی مادام‌العمر هرگز تمدید نمی‌شود."
+  "paywallFaqCancelA": "بله. تمدید را در تنظیمات اشتراک فروشگاه خاموش کنید؛ تا پایان دوره‌ای که پرداخته‌اید دسترسی دارید. دسترسی مادام‌العمر هرگز تمدید نمی‌شود.",
+  "holdToConfirm": "برای تأیید، نگه دارید"
 }

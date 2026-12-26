@@ -80,6 +80,11 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
       },
     );
 
+    void openSummary() {
+      final now = DateTime.now();
+      _push(MonthlySummaryScreenGated(month: DateTime(now.year, now.month)));
+    }
+
     return SunriseTabPage(
       child: RefreshIndicator(
         color: c.accent,
@@ -92,7 +97,14 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
           ),
           padding: const EdgeInsets.only(bottom: SunriseSpace.tabBarClearance),
           children: [
-            LargeTitleHeader(title: l10n.statsTitle),
+            LargeTitleHeader(
+              title: l10n.statsTitle,
+              trailing: SunriseIconButton(
+                icon: Symbols.calendar_month_rounded,
+                tooltip: l10n.summaryTitle,
+                onTap: openSummary,
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(
                 horizontal: SunriseSpace.screenX,
@@ -119,14 +131,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                           ),
                     const SizedBox(height: SunriseSpace.gap),
                     _InsightsCard(
-                      onInsights: () {
-                        final now = DateTime.now();
-                        _push(
-                          MonthlySummaryScreenGated(
-                            month: DateTime(now.year, now.month),
-                          ),
-                        );
-                      },
+                      onInsights: openSummary,
                       onCoach: () => _push(const AIAssistantScreenGated()),
                     ),
                     const SizedBox(height: 26),

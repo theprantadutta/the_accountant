@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
+import 'package:the_accountant/shared/widgets/sunrise/hold_to_confirm_button.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 
 /// Asks "are you sure?" as a Sunrise bottom sheet. Resolves to true on
 /// confirm, false on cancel, null when dismissed.
+///
+/// With [hold] the button has to be held down: for what erases everything.
 ///
 /// [cancelText] and [confirmText] default to the reader's language.
 Future<bool?> showConfirmationDialog({
@@ -14,6 +17,7 @@ Future<bool?> showConfirmationDialog({
   String? confirmText,
   Color? confirmColor,
   bool isDangerous = false,
+  bool hold = false,
 }) {
   final l10n = L10n.of(context);
   return showSunriseSheet<bool>(
@@ -25,6 +29,7 @@ Future<bool?> showConfirmationDialog({
       confirmText: confirmText ?? l10n.actionConfirm,
       confirmColor: confirmColor,
       isDangerous: isDangerous,
+      hold: hold,
     ),
   );
 }
@@ -39,6 +44,7 @@ class ConfirmationDialog extends StatelessWidget {
     this.confirmText = 'Confirm',
     this.confirmColor,
     this.isDangerous = false,
+    this.hold = false,
   });
 
   final String title;
@@ -49,13 +55,19 @@ class ConfirmationDialog extends StatelessWidget {
   /// Kept for callers; the button follows [isDangerous].
   final Color? confirmColor;
   final bool isDangerous;
+  final bool hold;
 
   @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
     return SunriseBottomSheet(
       actions: [
-        if (isDangerous)
+        if (hold)
+          HoldToConfirmButton(
+            label: confirmText,
+            onConfirmed: () => Navigator.pop(context, true),
+          )
+        else if (isDangerous)
           SunriseButton.destructive(
             label: confirmText,
             onPressed: () => Navigator.pop(context, true),

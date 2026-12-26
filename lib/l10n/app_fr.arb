@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "Photo sélectionnée ! L'envoi arrive bientôt.",
   "authNameCannotBeEmpty": "Le nom ne peut pas être vide",
   "authProfileUpdatedSuccessfully": "Profil mis à jour !",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "Confidentialité et conditions",
   "legalReviewTheseBeforeYouContinue": "Lisez-les avant de continuer.",
   "premiumLimitReached": "Limite atteinte",
@@ -2672,5 +2672,6 @@
   "paywallFaqSaveQ": "Combien fait économiser l'offre annuelle ?",
   "paywallFaqSaveA": "Douze paiements mensuels font {monthlyTotal}. L'offre annuelle coûte {yearly} : vous gardez {saved} sur un an.",
   "paywallFaqCancelQ": "Puis-je annuler à tout moment ?",
-  "paywallFaqCancelA": "Oui. Désactivez le renouvellement dans les réglages d'abonnement de votre store ; vous gardez l'accès jusqu'à la fin de la période payée. L'accès à vie ne se renouvelle jamais."
+  "paywallFaqCancelA": "Oui. Désactivez le renouvellement dans les réglages d'abonnement de votre store ; vous gardez l'accès jusqu'à la fin de la période payée. L'accès à vie ne se renouvelle jamais.",
+  "holdToConfirm": "Maintenez appuyé pour confirmer"
 }

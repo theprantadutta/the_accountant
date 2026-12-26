@@ -3681,7 +3681,7 @@ abstract class L10n {
   /// No description provided for @authTheAccountant.
   ///
   /// In en, this message translates to:
-  /// **'THE ACCOUNTANT'**
+  /// **'The Accountant'**
   String get authTheAccountant;
 
   /// No description provided for @legalPrivacyTerms.
@@ -16172,6 +16172,12 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Yes. Turn off renewal in your app store’s subscription settings, and you keep access until the period you paid for ends. Lifetime access never renews.'**
   String get paywallFaqCancelA;
+
+  /// No description provided for @holdToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold to confirm'**
+  String get holdToConfirm;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

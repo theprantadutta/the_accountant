@@ -7,6 +7,7 @@ import 'package:the_accountant/core/themes/app_page_transitions.dart';
 import 'package:the_accountant/core/themes/app_spacing.dart';
 import 'package:the_accountant/core/themes/app_typography.dart';
 import 'package:the_accountant/features/authentication/presentation/screens/sign_in_screen.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/shared/widgets/glass_card.dart';
 import 'package:the_accountant/shared/widgets/legal_loading_placeholder.dart';
 import 'package:the_accountant/shared/widgets/legal_markdown_style.dart';
@@ -179,24 +180,14 @@ class _LegalAcceptanceScreenState extends State<LegalAcceptanceScreen>
   }
 
   Widget _buildTabs() {
-    return GlassCard(
-      padding: EdgeInsets.zero,
-      borderRadius: AppSpacing.borderRadiusMd,
-      child: TabBar(
-        controller: _tabController,
-        indicatorSize: TabBarIndicatorSize.tab,
-        indicator: BoxDecoration(
-          gradient: AppColors.primaryGradient,
-          borderRadius: AppSpacing.borderRadiusMd,
-        ),
-        dividerColor: Colors.transparent,
-        labelColor: AppColors.textPrimary,
-        unselectedLabelColor: AppColors.textMuted,
-        labelStyle: AppTypography.labelLarge,
-        unselectedLabelStyle: AppTypography.labelLarge,
-        tabs: [
-          Tab(text: L10n.of(context).settingsPrivacyPolicy),
-          Tab(text: L10n.of(context).legalTermsTab),
+    return AnimatedBuilder(
+      animation: _tabController,
+      builder: (context, _) => SunriseSegmented<int>(
+        value: _tabController.index,
+        onChanged: _tabController.animateTo,
+        options: [
+          SegmentOption(0, L10n.of(context).settingsPrivacyPolicy),
+          SegmentOption(1, L10n.of(context).legalTermsTab),
         ],
       ),
     );

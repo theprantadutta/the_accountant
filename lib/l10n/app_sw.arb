@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "Picha imechaguliwa! Kipengele cha kupakia kinakuja hivi karibuni.",
   "authNameCannotBeEmpty": "Jina haliwezi kuwa tupu",
   "authProfileUpdatedSuccessfully": "Wasifu umesasishwa!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "Faragha na Masharti",
   "legalReviewTheseBeforeYouContinue": "Pitia haya kabla ya kuendelea.",
   "premiumLimitReached": "Kikomo Kimefikiwa",
@@ -2672,5 +2672,6 @@
   "paywallFaqSaveQ": "Mpango wa mwaka unaokoa kiasi gani?",
   "paywallFaqSaveA": "Malipo kumi na mawili ya mwezi ni {monthlyTotal}. Mpango wa mwaka ni {yearly}, hivyo unaokoa {saved} kwa mwaka.",
   "paywallFaqCancelQ": "Naweza kughairi wakati wowote?",
-  "paywallFaqCancelA": "Ndiyo. Zima usasishaji kwenye mipangilio ya usajili ya duka lako la programu; utaendelea kuwa na ufikiaji hadi kipindi ulicholipia kiishe. Ufikiaji wa maisha hausasishwi kamwe."
+  "paywallFaqCancelA": "Ndiyo. Zima usasishaji kwenye mipangilio ya usajili ya duka lako la programu; utaendelea kuwa na ufikiaji hadi kipindi ulicholipia kiishe. Ufikiaji wa maisha hausasishwi kamwe.",
+  "holdToConfirm": "Bonyeza na ushikilie ili kuthibitisha"
 }

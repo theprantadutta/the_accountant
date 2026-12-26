@@ -2017,7 +2017,7 @@ class L10nFr extends L10n {
   String get authProfileUpdatedSuccessfully => 'Profil mis à jour !';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'Confidentialité et conditions';
@@ -9959,4 +9959,7 @@ class L10nFr extends L10n {
   @override
   String get paywallFaqCancelA =>
       'Oui. Désactivez le renouvellement dans les réglages d\'abonnement de votre store ; vous gardez l\'accès jusqu\'à la fin de la période payée. L\'accès à vie ne se renouvelle jamais.';
+
+  @override
+  String get holdToConfirm => 'Maintenez appuyé pour confirmer';
 }

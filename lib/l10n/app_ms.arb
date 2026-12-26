@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "Foto dipilih! Ciri muat naik akan datang tidak lama lagi.",
   "authNameCannotBeEmpty": "Nama tidak boleh kosong",
   "authProfileUpdatedSuccessfully": "Profil berjaya dikemas kini!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "Privasi & Terma",
   "legalReviewTheseBeforeYouContinue": "Semak ini sebelum anda meneruskan.",
   "premiumLimitReached": "Had Dicapai",
@@ -2672,5 +2672,6 @@
   "paywallFaqSaveQ": "Berapa jimat dengan pelan tahunan?",
   "paywallFaqSaveA": "Dua belas bayaran bulanan berjumlah {monthlyTotal}. Pelan tahunan ialah {yearly}, jadi anda jimat {saved} setahun.",
   "paywallFaqCancelQ": "Boleh saya batalkan bila-bila masa?",
-  "paywallFaqCancelA": "Ya. Matikan pembaharuan dalam tetapan langganan gedung aplikasi anda; akses kekal sehingga tempoh yang dibayar tamat. Akses seumur hidup tidak pernah diperbaharui."
+  "paywallFaqCancelA": "Ya. Matikan pembaharuan dalam tetapan langganan gedung aplikasi anda; akses kekal sehingga tempoh yang dibayar tamat. Akses seumur hidup tidak pernah diperbaharui.",
+  "holdToConfirm": "Tekan dan tahan untuk mengesahkan"
 }

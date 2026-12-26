@@ -2011,7 +2011,7 @@ class L10nDe extends L10n {
   String get authProfileUpdatedSuccessfully => 'Profil aktualisiert!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'Datenschutz & Bedingungen';
@@ -9926,4 +9926,7 @@ class L10nDe extends L10n {
   @override
   String get paywallFaqCancelA =>
       'Ja. Schalte die Verlängerung in den Abo-Einstellungen deines App-Stores aus; der Zugang bleibt bis zum Ende des bezahlten Zeitraums. Lebenslanger Zugang verlängert sich nie.';
+
+  @override
+  String get holdToConfirm => 'Zum Bestätigen gedrückt halten';
 }

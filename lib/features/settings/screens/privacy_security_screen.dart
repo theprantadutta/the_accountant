@@ -335,6 +335,7 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
       message: L10n.of(context).settingsClearAllDataBody,
       confirmText: L10n.of(context).settingsDeleteEverything,
       isDangerous: true,
+      hold: true,
     );
 
     if (confirmed == true && mounted) {

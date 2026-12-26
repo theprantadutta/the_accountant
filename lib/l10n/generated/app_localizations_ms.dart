@@ -2008,7 +2008,7 @@ class L10nMs extends L10n {
   String get authProfileUpdatedSuccessfully => 'Profil berjaya dikemas kini!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'Privasi & Terma';
@@ -9884,4 +9884,7 @@ class L10nMs extends L10n {
   @override
   String get paywallFaqCancelA =>
       'Ya. Matikan pembaharuan dalam tetapan langganan gedung aplikasi anda; akses kekal sehingga tempoh yang dibayar tamat. Akses seumur hidup tidak pernah diperbaharui.';
+
+  @override
+  String get holdToConfirm => 'Tekan dan tahan untuk mengesahkan';
 }

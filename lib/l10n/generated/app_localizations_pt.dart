@@ -2012,7 +2012,7 @@ class L10nPt extends L10n {
   String get authProfileUpdatedSuccessfully => 'Perfil atualizado com sucesso!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'Privacidade e termos';
@@ -9905,4 +9905,7 @@ class L10nPt extends L10n {
   @override
   String get paywallFaqCancelA =>
       'Sim. Desative a renovação nas definições de subscrição da loja; mantém o acesso até ao fim do período pago. O acesso vitalício nunca se renova.';
+
+  @override
+  String get holdToConfirm => 'Mantenha pressionado para confirmar';
 }

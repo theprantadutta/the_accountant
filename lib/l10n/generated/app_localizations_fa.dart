@@ -1999,7 +1999,7 @@ class L10nFa extends L10n {
       'نمایه با موفقیت به‌روزرسانی شد!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'حریم خصوصی و شرایط';
@@ -9819,4 +9819,7 @@ class L10nFa extends L10n {
   @override
   String get paywallFaqCancelA =>
       'بله. تمدید را در تنظیمات اشتراک فروشگاه خاموش کنید؛ تا پایان دوره‌ای که پرداخته‌اید دسترسی دارید. دسترسی مادام‌العمر هرگز تمدید نمی‌شود.';
+
+  @override
+  String get holdToConfirm => 'برای تأیید، نگه دارید';
 }

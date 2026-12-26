@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "Foto selecionada! O envio estará disponível em breve.",
   "authNameCannotBeEmpty": "O nome não pode estar vazio",
   "authProfileUpdatedSuccessfully": "Perfil atualizado com sucesso!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "Privacidade e termos",
   "legalReviewTheseBeforeYouContinue": "Reveja isto antes de continuar.",
   "premiumLimitReached": "Limite atingido",
@@ -2672,5 +2672,6 @@
   "paywallFaqSaveQ": "Quanto se poupa com o plano anual?",
   "paywallFaqSaveA": "Doze pagamentos mensais somam {monthlyTotal}. O plano anual custa {yearly}, por isso poupa {saved} num ano.",
   "paywallFaqCancelQ": "Posso cancelar a qualquer momento?",
-  "paywallFaqCancelA": "Sim. Desative a renovação nas definições de subscrição da loja; mantém o acesso até ao fim do período pago. O acesso vitalício nunca se renova."
+  "paywallFaqCancelA": "Sim. Desative a renovação nas definições de subscrição da loja; mantém o acesso até ao fim do período pago. O acesso vitalício nunca se renova.",
+  "holdToConfirm": "Mantenha pressionado para confirmar"
 }

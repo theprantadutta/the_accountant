@@ -1991,7 +1991,7 @@ class L10nBn extends L10n {
   String get authProfileUpdatedSuccessfully => 'প্রোফাইল হালনাগাদ হয়েছে!';
 
   @override
-  String get authTheAccountant => 'THE ACCOUNTANT';
+  String get authTheAccountant => 'The Accountant';
 
   @override
   String get legalPrivacyTerms => 'গোপনীয়তা ও শর্তাবলী';
@@ -9767,4 +9767,7 @@ class L10nBn extends L10n {
   @override
   String get paywallFaqCancelA =>
       'হ্যাঁ। অ্যাপ স্টোরের সাবস্ক্রিপশন সেটিংসে নবায়ন বন্ধ করুন, যতদিনের টাকা দিয়েছেন ততদিন অ্যাক্সেস থাকবে। লাইফটাইম কখনও নবায়ন হয় না।';
+
+  @override
+  String get holdToConfirm => 'নিশ্চিত করতে চেপে ধরে রাখুন';
 }

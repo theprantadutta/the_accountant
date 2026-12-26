@@ -345,6 +345,7 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
       message: L10n.of(context).settingsRestoreFromCloudBody,
       confirmText: L10n.of(context).backupEraseRestore,
       isDangerous: true,
+      hold: true,
     );
     if (confirmed != true || !mounted) return;
 

@@ -594,7 +594,7 @@
   "authPhotoSelectedUploadFeatureComing": "Foto ausgewählt! Hochladen kommt bald.",
   "authNameCannotBeEmpty": "Name darf nicht leer sein",
   "authProfileUpdatedSuccessfully": "Profil aktualisiert!",
-  "authTheAccountant": "THE ACCOUNTANT",
+  "authTheAccountant": "The Accountant",
   "legalPrivacyTerms": "Datenschutz & Bedingungen",
   "legalReviewTheseBeforeYouContinue": "Lies dir das durch, bevor du fortfährst.",
   "premiumLimitReached": "Limit erreicht",
@@ -2672,5 +2672,6 @@
   "paywallFaqSaveQ": "Wie viel spart der Jahrestarif?",
   "paywallFaqSaveA": "Zwölf Monatszahlungen ergeben {monthlyTotal}. Der Jahrestarif kostet {yearly}, du sparst also {saved} im Jahr.",
   "paywallFaqCancelQ": "Kann ich jederzeit kündigen?",
-  "paywallFaqCancelA": "Ja. Schalte die Verlängerung in den Abo-Einstellungen deines App-Stores aus; der Zugang bleibt bis zum Ende des bezahlten Zeitraums. Lebenslanger Zugang verlängert sich nie."
+  "paywallFaqCancelA": "Ja. Schalte die Verlängerung in den Abo-Einstellungen deines App-Stores aus; der Zugang bleibt bis zum Ende des bezahlten Zeitraums. Lebenslanger Zugang verlängert sich nie.",
+  "holdToConfirm": "Zum Bestätigen gedrückt halten"
 }

@@ -2,7 +2,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:the_accountant/core/providers/currency_provider.dart';
+import 'package:the_accountant/core/utils/color_utils.dart';
 import 'package:the_accountant/core/utils/currency_formatter.dart';
+import 'package:the_accountant/core/utils/icon_registry.dart';
+import 'package:the_accountant/features/objectives/providers/objectives_provider.dart';
+import 'package:the_accountant/features/objectives/screens/objective_detail_screen.dart';
 import 'package:the_accountant/features/ads/reward_flow.dart';
 import 'package:the_accountant/features/ads/rewarded_ads.dart';
 import 'package:the_accountant/features/ai_assistant/providers/ai_quota_provider.dart';
@@ -140,6 +145,7 @@ class _MonthlySummaryScreenState extends ConsumerState<MonthlySummaryScreen> {
               ),
               const SizedBox(height: SunriseSpace.section),
               _Categories(snapshot: snapshot),
+              const _Goals(),
             ],
     );
   }
@@ -163,9 +169,10 @@ class _Totals extends StatelessWidget {
     final income = (now['income'] as num).toDouble();
     final spent = (now['expense'] as num).toDouble();
     final lastSpent = (last['expense'] as num).toDouble();
-    final change = lastSpent <= 0
-        ? null
-        : (spent - lastSpent) / lastSpent * 100;
+    // Nothing to say when it rounds to no change at all.
+    final percent = lastSpent <= 0
+        ? 0
+        : ((spent - lastSpent) / lastSpent * 100).round();
 
     return GradientCard(
       child: Column(
@@ -197,14 +204,14 @@ class _Totals extends StatelessWidget {
                   label: l10n.summaryEarned(_money(income, currency)),
                 ),
               ),
-              if (change != null)
+              if (percent != 0)
                 HeroTag(
-                  icon: change <= 0
+                  icon: percent < 0
                       ? Symbols.trending_down_rounded
                       : Symbols.trending_up_rounded,
-                  label: change <= 0
-                      ? l10n.summaryLessThanLast(change.abs().round())
-                      : l10n.summaryMoreThanLast(change.round()),
+                  label: percent < 0
+                      ? l10n.summaryLessThanLast(percent.abs())
+                      : l10n.summaryMoreThanLast(percent),
                 ),
             ],
           ),
@@ -244,7 +251,7 @@ class _ReviewCard extends ConsumerWidget {
             children: [
               IconTile(
                 icon: Symbols.auto_awesome_rounded,
-                color: c.onHero,
+                color: c.onFill,
                 gradient: c.gradient,
                 size: 36,
                 fill: 1,
@@ -386,6 +393,59 @@ class _Categories extends StatelessWidget {
   }
 }
 
+/// The savings goals still being saved for, each a tap from its own page.
+class _Goals extends ConsumerWidget {
+  const _Goals();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final goals = (ref.watch(goalsProvider).asData?.value ?? const [])
+        .where((g) => g.progressPercent < 100)
+        .take(3)
+        .toList();
+    if (goals.isEmpty) return const SizedBox.shrink();
+
+    final l10n = L10n.of(context);
+    final c = context.sunrise;
+    final currency = ref.watch(defaultCurrencyProvider);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(height: SunriseSpace.section),
+        SectionTitle(l10n.walletsGoals),
+        SettingsGroup(
+          children: [
+            for (final goal in goals)
+              SettingsRow(
+                icon: IconRegistry.getIcon(goal.objective.iconName),
+                emoji: IconRegistry.emojiOf(goal.objective.iconName),
+                iconColor: ColorUtils.hexToColor(goal.objective.color),
+                title: goal.name,
+                subtitle: l10n.goalOfTarget(
+                  _money(goal.targetAmount / 100, currency),
+                ),
+                wrapSubtitle: (child) => Sensitive(child: child),
+                trailingWidget: Sensitive(
+                  child: Text(
+                    _money(goal.currentAmount / 100, currency),
+                    style: SunriseType.amount.copyWith(color: c.ink),
+                  ),
+                ),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) =>
+                        ObjectiveDetailScreen(objectiveId: goal.objective.id),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
 class _CategoryRow extends StatelessWidget {
   const _CategoryRow({
     required this.name,
@@ -406,7 +466,9 @@ class _CategoryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.sunrise;
-    final diff = lastMonth <= 0 ? null : amount - lastMonth;
+    final diff = lastMonth <= 0 || (amount - lastMonth).abs() < .005
+        ? null
+        : amount - lastMonth;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -428,15 +490,7 @@ class _CategoryRow extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 6),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: LinearProgressIndicator(
-            value: share.clamp(0.0, 1.0),
-            minHeight: 6,
-            backgroundColor: c.toggleOff,
-            color: accent,
-          ),
-        ),
+        ProgressTrack(value: share, color: accent, height: 6),
         if (diff != null) ...[
           const SizedBox(height: 4),
           Sensitive(
