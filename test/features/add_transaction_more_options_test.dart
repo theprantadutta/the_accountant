@@ -67,7 +67,8 @@ void main() {
 
     expect(toggle, findsOneWidget);
     expect(body, findsNothing);
-    expect(find.text('Repeat monthly'), findsNothing);
+    // The commonest of them has a switch of its own, always in sight.
+    expect(find.text('Repeat monthly'), findsOneWidget);
     expect(
       find.text('Repeat, loan, split, payment method, budget, goal'),
       findsOneWidget,

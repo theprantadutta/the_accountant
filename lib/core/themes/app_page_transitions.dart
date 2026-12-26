@@ -31,9 +31,10 @@ const PageTransitionsTheme appPageTransitionsTheme = PageTransitionsTheme(
 ///
 /// The fix is a Material 3 fade-through: the two routes never share the screen.
 /// The departing route fades out over the first [_switchPoint] of the timeline,
-/// then the arriving route fades in over the rest while scaling up slightly.
-/// The handoff lands on the ambient background, which never moves — so the
-/// screen dissolves and re-forms in place instead of double-exposing.
+/// then the arriving route fades in over the rest while gliding the last few
+/// pixels into place: from the leading edge going in, and back the same way
+/// coming out, so a push has a direction. The handoff lands on the ambient
+/// background, which never moves. With reduced motion there is only the fade.
 class FadeThroughPageTransitionsBuilder extends PageTransitionsBuilder {
   const FadeThroughPageTransitionsBuilder();
 
@@ -91,25 +92,34 @@ class FadeThroughTransition extends StatelessWidget {
     required Animation<double> secondaryAnimation,
     required this.child,
   }) : _enterOpacity = animation.drive(_enterOpacityTween),
-       _enterScale = animation.drive(_enterScaleTween),
+       _enterGlide = animation.drive(_enterGlideTween),
+       _exitGlide = secondaryAnimation.drive(_exitGlideTween),
        _exitOpacity = secondaryAnimation.drive(_exitOpacityTween);
 
   /// Fraction of the timeline spent clearing the old route before the new one
   /// starts appearing. Below ~0.25 the two overlap perceptibly again.
   static const double _switchPoint = 0.3;
 
-  /// How small the arriving route starts. Subtle on purpose: enough to read as
-  /// forward motion, not so much that the layout visibly resizes.
-  static const double _enterScaleFrom = 0.94;
+  /// How far the arriving route travels, and how far the one it covers gives
+  /// way. Small on purpose: a direction, not a journey.
+  static const double _enterFrom = 30;
+  static const double _exitTo = -14;
 
   static final Animatable<double> _enterOpacityTween = CurveTween(
     curve: const Interval(_switchPoint, 1.0, curve: Curves.easeOut),
   );
 
-  static final Animatable<double> _enterScaleTween =
-      Tween<double>(begin: _enterScaleFrom, end: 1.0).chain(
+  static final Animatable<double> _enterGlideTween =
+      Tween<double>(begin: _enterFrom, end: 0).chain(
         CurveTween(
           curve: const Interval(_switchPoint, 1.0, curve: Curves.easeOutCubic),
+        ),
+      );
+
+  static final Animatable<double> _exitGlideTween =
+      Tween<double>(begin: 0, end: _exitTo).chain(
+        CurveTween(
+          curve: const Interval(0.0, _switchPoint, curve: Curves.easeIn),
         ),
       );
 
@@ -123,17 +133,30 @@ class FadeThroughTransition extends StatelessWidget {
       );
 
   final Animation<double> _enterOpacity;
-  final Animation<double> _enterScale;
+  final Animation<double> _enterGlide;
+  final Animation<double> _exitGlide;
   final Animation<double> _exitOpacity;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    final way = Directionality.of(context) == TextDirection.rtl ? -1 : 1;
     return FadeTransition(
       opacity: _exitOpacity,
       child: FadeTransition(
         opacity: _enterOpacity,
-        child: ScaleTransition(scale: _enterScale, child: child),
+        child: AnimatedBuilder(
+          animation: Listenable.merge([_enterGlide, _exitGlide]),
+          builder: (context, child) => Transform.translate(
+            offset: Offset(
+              still ? 0 : (_enterGlide.value + _exitGlide.value) * way,
+              0,
+            ),
+            child: child,
+          ),
+          child: child,
+        ),
       ),
     );
   }

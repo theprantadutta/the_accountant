@@ -1201,6 +1201,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
           ),
           if (!_isTransfer) ...[
             const SizedBox(height: SunriseSpace.gap),
+            _buildRepeatMonthlyRow(),
+            const SizedBox(height: SunriseSpace.gap),
             _buildMoreOptionsToggle(),
             AnimatedSize(
               duration: const Duration(milliseconds: 220),
@@ -1212,8 +1214,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                       key: const Key('add_more_options_body'),
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const SizedBox(height: SunriseSpace.gap),
-                        _buildRepeatMonthlyRow(),
                         const SizedBox(height: SunriseSpace.gap),
                         _buildForeignRow(wallets),
                         const SizedBox(height: 16),
