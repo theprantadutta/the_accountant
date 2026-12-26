@@ -6530,10 +6530,10 @@ class L10nFa extends L10n {
   String get backupSectionOnDevice => 'روی این دستگاه';
 
   @override
-  String get backupSectionGoogleDrive => 'GOOGLE DRIVE';
+  String get backupSectionGoogleDrive => 'Google Drive';
 
   @override
-  String get backupSectionInDrive => 'نسخه‌های پشتیبان در DRIVE';
+  String get backupSectionInDrive => 'نسخه‌های پشتیبان در Drive';
 
   @override
   String backupBackedUpCount(int count) {

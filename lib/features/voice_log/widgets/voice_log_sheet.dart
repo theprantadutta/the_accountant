@@ -534,13 +534,8 @@ class _VoiceLogSheetState extends ConsumerState<_VoiceLogSheet> {
     return Column(
       children: [
         Text(
-          l10n.voiceTrySaying.toUpperCase(),
-          style: SunriseType.label.copyWith(
-            color: c.subtle,
-            fontSize: 12,
-            fontWeight: FontWeight.w700,
-            letterSpacing: .8,
-          ),
+          l10n.voiceTrySaying,
+          style: SunriseType.label.copyWith(color: c.subtle),
         ),
         const SizedBox(height: 10),
         SingleChildScrollView(
@@ -685,9 +680,7 @@ class _VoiceLogSheetState extends ConsumerState<_VoiceLogSheet> {
                     l10n.voiceReady(_drafts.where((d) => d.ready).length),
                     style: SunriseType.label.copyWith(
                       color: c.muted,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: .8,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),
@@ -1341,12 +1334,11 @@ class _KindBadge extends StatelessWidget {
         Icon(icon, size: 13, color: color, weight: 700),
         const SizedBox(width: 3),
         Text(
-          label.toUpperCase(),
+          label,
           style: SunriseType.label.copyWith(
             color: color,
             fontSize: 10.5,
             fontWeight: FontWeight.w800,
-            letterSpacing: .7,
           ),
         ),
       ],

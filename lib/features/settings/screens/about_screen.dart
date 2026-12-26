@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
-import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:the_accountant/core/themes/app_colors.dart';
 import 'package:the_accountant/core/themes/app_spacing.dart';
@@ -35,78 +34,85 @@ class AboutScreen extends StatelessWidget {
                 SizedBox(height: AppSpacing.xl),
 
                 // Version info
-                _buildInfoCard([
-                  _buildInfoRow('Version', version),
-                  _buildDivider(),
-                  _buildInfoRow('Build', build),
-                ]),
+                SettingsGroup(
+                  children: [
+                    SettingsRow(
+                      icon: Symbols.info_rounded,
+                      title: 'Version',
+                      value: version,
+                      trailing: SettingsTrailing.none,
+                    ),
+                    SettingsRow(
+                      icon: Symbols.tag_rounded,
+                      title: 'Build',
+                      value: build,
+                      trailing: SettingsTrailing.none,
+                    ),
+                  ],
+                ),
                 SizedBox(height: AppSpacing.md),
 
                 // Links
-                _buildInfoCard([
-                  _buildLinkTile(
-                    icon: Icons.privacy_tip_outlined,
-                    title: L10n.of(context).settingsPrivacyPolicy,
-                    isExternal: false,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => LegalDocumentViewer(
-                          title: L10n.of(context).settingsPrivacyPolicy,
-                          assetPath: 'assets/legal/privacy.md',
+                SettingsGroup(
+                  children: [
+                    SettingsRow(
+                      icon: Symbols.shield_lock_rounded,
+                      title: L10n.of(context).settingsPrivacyPolicy,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => LegalDocumentViewer(
+                            title: L10n.of(context).settingsPrivacyPolicy,
+                            assetPath: 'assets/legal/privacy.md',
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  _buildDivider(),
-                  _buildLinkTile(
-                    icon: Icons.description_outlined,
-                    title: L10n.of(context).settingsTermsOfService,
-                    isExternal: false,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => LegalDocumentViewer(
-                          title: L10n.of(context).settingsTermsOfService,
-                          assetPath: 'assets/legal/terms.md',
+                    SettingsRow(
+                      icon: Symbols.description_rounded,
+                      title: L10n.of(context).settingsTermsOfService,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => LegalDocumentViewer(
+                            title: L10n.of(context).settingsTermsOfService,
+                            assetPath: 'assets/legal/terms.md',
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  _buildDivider(),
-                  _buildLinkTile(
-                    icon: Icons.receipt_long_outlined,
-                    title: L10n.of(context).settingsRefundPolicy,
-                    isExternal: false,
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => LegalDocumentViewer(
-                          title: L10n.of(context).settingsRefundPolicy,
-                          assetPath: 'assets/legal/refund.md',
+                    SettingsRow(
+                      icon: Symbols.receipt_long_rounded,
+                      title: L10n.of(context).settingsRefundPolicy,
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => LegalDocumentViewer(
+                            title: L10n.of(context).settingsRefundPolicy,
+                            assetPath: 'assets/legal/refund.md',
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  _buildDivider(),
-                  _buildLinkTile(
-                    icon: Icons.code,
-                    title: L10n.of(context).settingsOpenSourceLicenses,
-                    isExternal: false,
-                    onTap: () => _showLicenses(context, version),
-                  ),
-                ]),
+                    SettingsRow(
+                      icon: Symbols.code_rounded,
+                      title: L10n.of(context).settingsOpenSourceLicenses,
+                      onTap: () => _showLicenses(context, version),
+                    ),
+                  ],
+                ),
                 SizedBox(height: AppSpacing.md),
 
                 // Developer info
-                _buildInfoCard([
-                  _buildLinkTile(
-                    icon: Icons.person_outline,
-                    title: L10n.of(context).settingsMeetTheDeveloper,
-                    isExternal: false,
-                    onTap: () => _showDeveloperDialog(context, version),
-                  ),
-                ]),
+                SettingsGroup(
+                  children: [
+                    SettingsRow(
+                      icon: Symbols.person_rounded,
+                      title: L10n.of(context).settingsMeetTheDeveloper,
+                      onTap: () => _showDeveloperDialog(context, version),
+                    ),
+                  ],
+                ),
                 SizedBox(height: AppSpacing.xl),
 
                 // Copyright
@@ -137,25 +143,16 @@ class AboutScreen extends StatelessWidget {
   Widget _buildAppHeader(BuildContext context) {
     return Column(
       children: [
-        // App icon
-        Container(
-          width: 100,
-          height: 100,
-          decoration: BoxDecoration(
-            gradient: AppColors.primaryGradient,
-            borderRadius: BorderRadius.circular(24),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primaryAccent.withValues(alpha: 0.3),
-                blurRadius: 20,
-                spreadRadius: 2,
-              ),
-            ],
-          ),
-          child: Icon(
-            Icons.account_balance_wallet,
-            size: 50,
-            color: AppColors.onAccent,
+        // The mark fills the middle two fifths of its picture.
+        ClipRect(
+          child: Align(
+            widthFactor: .44,
+            heightFactor: .44,
+            child: Image.asset(
+              'assets/launcher/splash-glyph.png',
+              width: 232,
+              height: 232,
+            ),
           ),
         ),
         SizedBox(height: AppSpacing.lg),
@@ -173,85 +170,6 @@ class AboutScreen extends StatelessWidget {
           style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
         ),
       ],
-    );
-  }
-
-  Widget _buildInfoCard(List<Widget> children) {
-    return Container(
-      decoration: BoxDecoration(
-        color: AppColors.primarySurface,
-        borderRadius: AppSpacing.borderRadiusLg,
-        border: Border.all(color: AppColors.glassBorder),
-      ),
-      // Transparent Material so any tile ink is visible over the coloured card.
-      child: Material(
-        type: MaterialType.transparency,
-        borderRadius: AppSpacing.borderRadiusLg,
-        clipBehavior: Clip.antiAlias,
-        child: Column(children: children),
-      ),
-    );
-  }
-
-  Widget _buildInfoRow(String label, String value) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-        horizontal: AppSpacing.md,
-        vertical: AppSpacing.sm,
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            label,
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 15),
-          ),
-          Text(
-            value,
-            style: TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildLinkTile({
-    required IconData icon,
-    required String title,
-    required VoidCallback onTap,
-    bool isExternal = true,
-  }) {
-    return ListTile(
-      leading: Icon(icon, color: AppColors.primaryAccent, size: 22),
-      title: Text(
-        title,
-        style: TextStyle(
-          color: AppColors.textPrimary,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-      trailing: Icon(
-        isExternal ? Icons.open_in_new : Icons.chevron_right,
-        color: AppColors.textMuted,
-        size: 18,
-      ),
-      onTap: () {
-        HapticFeedback.selectionClick();
-        onTap();
-      },
-    );
-  }
-
-  Widget _buildDivider() {
-    return Divider(
-      height: 1,
-      thickness: 1,
-      color: AppColors.divider,
-      indent: 56,
     );
   }
 

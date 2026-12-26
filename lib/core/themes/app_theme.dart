@@ -102,11 +102,11 @@ class AppTheme {
         surfaceContainer: c.surface,
         surfaceContainerHigh: c.surface,
         surfaceContainerHighest: c.isDark
-            ? const Color(0xFF2B1F19)
+            ? const Color(0xFF1D2740)
             : const Color(0xFFFFF3EA),
         outline: c.chevron,
         outlineVariant: c.divider,
-        shadow: const Color(0xFF2B1B12),
+        shadow: const Color(0xFF1B1640),
         scrim: Colors.black,
         inverseSurface: c.ink,
         onInverseSurface: c.base,

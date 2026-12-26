@@ -136,7 +136,7 @@ class AuthProviderButton extends StatelessWidget {
         child: Container(
           height: 56,
           decoration: BoxDecoration(
-            color: c.isDark ? const Color(0xFF2B1F19) : c.surface,
+            color: c.isDark ? const Color(0xFF1D2740) : c.surface,
             borderRadius: SunriseRadius.buttonAll,
             border: Border.all(
               color: c.isDark ? const Color(0x14FFFFFF) : c.tabBarBorder,

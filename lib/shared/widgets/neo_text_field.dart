@@ -154,7 +154,7 @@ class _NeoTextFieldState extends State<NeoTextField>
     // light, a lifted brown in dark, so it reads on cards as well as on the
     // wash. Focus changes the outline's colour only, never its weight, so
     // the field does not jump.
-    final fill = c.isDark ? const Color(0xFF2B1F19) : c.surface;
+    final fill = c.isDark ? const Color(0xFF1D2740) : c.surface;
     final Color borderColor;
     if (hasError) {
       borderColor = c.negative;

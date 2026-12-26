@@ -11294,13 +11294,13 @@ abstract class L10n {
   /// Backup screen section header (all caps).
   ///
   /// In en, this message translates to:
-  /// **'GOOGLE DRIVE'**
+  /// **'Google Drive'**
   String get backupSectionGoogleDrive;
 
   /// Backup screen section header (all caps).
   ///
   /// In en, this message translates to:
-  /// **'BACKUPS IN DRIVE'**
+  /// **'Backups in Drive'**
   String get backupSectionInDrive;
 
   /// Snackbar after saving a backup file.

@@ -6473,10 +6473,10 @@ class L10nBn extends L10n {
   String get backupSectionOnDevice => 'এই ডিভাইসে';
 
   @override
-  String get backupSectionGoogleDrive => 'GOOGLE DRIVE';
+  String get backupSectionGoogleDrive => 'Google Drive';
 
   @override
-  String get backupSectionInDrive => 'DRIVE-এ থাকা ব্যাকআপ';
+  String get backupSectionInDrive => 'Drive-এ থাকা ব্যাকআপ';
 
   @override
   String backupBackedUpCount(int count) {

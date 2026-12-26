@@ -6571,10 +6571,10 @@ class L10nPt extends L10n {
   String get backupSectionOnDevice => 'NESTE DISPOSITIVO';
 
   @override
-  String get backupSectionGoogleDrive => 'GOOGLE DRIVE';
+  String get backupSectionGoogleDrive => 'Google Drive';
 
   @override
-  String get backupSectionInDrive => 'CÓPIAS NO DRIVE';
+  String get backupSectionInDrive => 'Cópias no Drive';
 
   @override
   String backupBackedUpCount(int count) {

@@ -73,7 +73,7 @@ void main() {
   /// in the tree at all until it is scrolled to.
   Future<void> scrollToDriveList(WidgetTester tester) async {
     await tester.scrollUntilVisible(
-      find.text('BACKUPS IN DRIVE'),
+      find.text('Backups in Drive'),
       300,
       scrollable: find.byType(Scrollable).first,
     );

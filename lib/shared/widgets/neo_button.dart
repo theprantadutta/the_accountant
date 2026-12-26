@@ -76,7 +76,7 @@ class NeoButton extends StatelessWidget {
       List<BoxShadow>? shadow,
     ) = switch (style) {
       NeoButtonStyle.primary when onPressed == null => (
-        c.isDark ? const Color(0xFF2B1F19) : c.toggleOff,
+        c.isDark ? const Color(0xFF1D2740) : c.toggleOff,
         null,
         c.faint,
         null,

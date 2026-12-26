@@ -167,11 +167,8 @@ class TransactionDateHeader extends StatelessWidget {
             AppSpacing.gapHSm,
           ],
           Text(
-            label.toUpperCase(),
-            style: AppTypography.labelSmall.copyWith(
-              color: labelColor,
-              letterSpacing: 0.8,
-            ),
+            label,
+            style: AppTypography.labelSmall.copyWith(color: labelColor),
           ),
           AppSpacing.gapHMd,
           Expanded(child: Container(height: 1, color: AppColors.divider)),

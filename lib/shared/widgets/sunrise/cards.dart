@@ -5,14 +5,15 @@ import 'package:the_accountant/shared/widgets/sunrise/alpine_scene.dart';
 import 'package:the_accountant/shared/widgets/sunrise/pressable.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise_background.dart';
 
-/// A white (or dark-surface) card, radius 22. The basic Sunrise container.
-const _nightCard = LinearGradient(
+/// The fill of a card at night: a faint lift from the top-left.
+const nightCardGradient = LinearGradient(
   begin: Alignment(-1, -.6),
   end: Alignment(1, .6),
   colors: [Color(0xFF1D2740), Color(0xFF181F33)],
   stops: [0, .88],
 );
 
+/// A white (or dark-surface) card, radius 22. The basic Sunrise container.
 class SunriseCard extends StatelessWidget {
   const SunriseCard({
     super.key,
@@ -63,7 +64,7 @@ class SunriseCard extends StatelessWidget {
       body = DecoratedBox(
         decoration: BoxDecoration(
           color: color ?? c.surface,
-          gradient: color == null && c.isDark ? _nightCard : null,
+          gradient: color == null && c.isDark ? nightCardGradient : null,
           borderRadius: r,
           border: border ?? Border.all(color: c.tabBarBorder),
           boxShadow: shadow ? c.cardShadow : null,

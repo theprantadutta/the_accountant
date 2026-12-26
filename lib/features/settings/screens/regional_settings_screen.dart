@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/core/providers/locale_provider.dart';
 import 'package:the_accountant/core/utils/time_formatter.dart';
@@ -144,16 +144,7 @@ class RegionalSettingsScreen extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            l10n.settingsPreview,
-            style: TextStyle(
-              color: AppColors.textMuted,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 1.2,
-            ),
-          ),
-          SizedBox(height: AppSpacing.md),
+          SectionLabel(l10n.settingsPreview),
           _buildPreviewRow(l10n.previewDate, formattedDate),
           SizedBox(height: AppSpacing.sm),
           _buildPreviewRow(l10n.previewTime, formattedTime),

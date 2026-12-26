@@ -1,10 +1,9 @@
-import 'package:material_symbols_icons/symbols.dart';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/features/encryption/screens/passphrase_screen.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
 import 'package:the_accountant/core/providers/sync_provider.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter/services.dart';
@@ -743,24 +742,10 @@ class _BackupScreenState extends ConsumerState<BackupScreen>
     return '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
   }
 
-  Widget _header(String title, {Widget? action}) => Padding(
-    padding: EdgeInsets.only(left: AppSpacing.sm, bottom: AppSpacing.sm),
-    child: Row(
-      children: [
-        Expanded(
-          child: Text(
-            title,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textMuted,
-              letterSpacing: 1.2,
-            ),
-          ),
-        ),
-        ?action,
-      ],
-    ),
+  Widget _header(String title, {Widget? action}) => SectionLabel(
+    title,
+    trailing: action,
+    padding: const EdgeInsetsDirectional.fromSTEB(2, 8, 2, 10),
   );
 
   /// Ask Drive again, by hand.

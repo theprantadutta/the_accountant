@@ -4,6 +4,7 @@ import 'package:the_accountant/core/themes/app_colors.dart';
 import 'package:the_accountant/core/themes/app_spacing.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_colors.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_tokens.dart';
+import 'package:the_accountant/shared/widgets/sunrise/cards.dart';
 import 'package:the_accountant/shared/widgets/sunrise/pressable.dart';
 
 /// Tints a [GlassCard] can take.
@@ -22,8 +23,7 @@ enum GlassCardVariant {
 ///
 /// The API is unchanged so its 40-odd call sites restyle without edits:
 /// standard is a white (or dark-surface) card at radius 22 with the warm lift;
-/// the variants are soft tinted fills; `enableBlur` makes it frosted. Borders
-/// only appear when a caller asks for one explicitly.
+/// the variants are soft tinted fills; `enableBlur` makes it frosted.
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -124,6 +124,9 @@ class GlassCard extends StatelessWidget {
             : null);
     final Gradient? fillGradient =
         gradient ?? (standard ? null : getVariantGradient(variant));
+    // The same card as SunriseCard: a hairline ring, and a lift at night.
+    final plain =
+        standard && !enableBlur && gradient == null && backgroundColor == null;
 
     Widget card = Container(
       width: width,
@@ -131,11 +134,19 @@ class GlassCard extends StatelessWidget {
       padding: padding ?? const EdgeInsets.all(SunriseSpace.card),
       decoration: BoxDecoration(
         color: fill,
-        gradient: fill == null ? fillGradient : null,
+        gradient: plain && c.isDark
+            ? nightCardGradient
+            : fill == null
+            ? fillGradient
+            : null,
         borderRadius: radius,
-        border: borderColor == null || borderWidth == 0
+        border: borderWidth == 0
             ? null
-            : Border.all(color: borderColor!, width: borderWidth),
+            : borderColor != null
+            ? Border.all(color: borderColor!, width: borderWidth)
+            : plain
+            ? Border.all(color: c.tabBarBorder)
+            : null,
         boxShadow: [
           if (standard && !enableBlur) ...c.cardShadow,
           if (enableGlow)

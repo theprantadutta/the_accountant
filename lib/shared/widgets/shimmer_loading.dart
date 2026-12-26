@@ -12,8 +12,8 @@ import 'package:the_accountant/core/themes/app_spacing.dart';
 Widget _shimmer(BuildContext context, {required Widget child}) {
   final dark = Theme.of(context).brightness == Brightness.dark;
   return Shimmer.fromColors(
-    baseColor: dark ? const Color(0xFF221813) : AppColors.primarySurface,
-    highlightColor: dark ? const Color(0xFF3A2B22) : AppColors.glassBorder,
+    baseColor: dark ? const Color(0xFF18213A) : AppColors.primarySurface,
+    highlightColor: dark ? const Color(0xFF2A3554) : AppColors.glassBorder,
     period: const Duration(milliseconds: 1400),
     child: child,
   );

@@ -220,11 +220,10 @@ class _CardBillCard extends ConsumerWidget {
             ),
             if (bill.history.isNotEmpty) ...[
               const SizedBox(height: 16),
-              Text(
+              SectionLabel(
                 l10n.cardEarlierStatements,
-                style: SunriseType.overline.copyWith(color: c.subtle),
+                padding: const EdgeInsets.only(bottom: 6),
               ),
-              const SizedBox(height: 6),
               for (final s in bill.history)
                 _Line(
                   label: day(s.statementDate),

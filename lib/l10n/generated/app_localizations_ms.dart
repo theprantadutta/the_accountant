@@ -6566,10 +6566,10 @@ class L10nMs extends L10n {
   String get backupSectionOnDevice => 'PADA PERANTI INI';
 
   @override
-  String get backupSectionGoogleDrive => 'GOOGLE DRIVE';
+  String get backupSectionGoogleDrive => 'Google Drive';
 
   @override
-  String get backupSectionInDrive => 'SANDARAN DALAM DRIVE';
+  String get backupSectionInDrive => 'Sandaran dalam Drive';
 
   @override
   String backupBackedUpCount(int count) {

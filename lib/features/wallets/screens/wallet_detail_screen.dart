@@ -142,8 +142,8 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
               ),
               const SizedBox(height: 22),
               Text(
-                L10n.of(context).entityAccount.toUpperCase(),
-                style: SunriseType.overline.copyWith(
+                L10n.of(context).entityAccount,
+                style: SunriseType.label.copyWith(
                   color: AppColors.onWallet.withValues(alpha: .8),
                 ),
               ),

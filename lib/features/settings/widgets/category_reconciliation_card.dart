@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:the_accountant/core/services/category_reconciliation_service.dart';
@@ -31,19 +32,7 @@ class CategoryReconciliationCard extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(
-          padding: EdgeInsets.only(left: AppSpacing.sm),
-          child: Text(
-            L10n.of(context).settingsNeedsYourConfirmation,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: AppColors.warning,
-              letterSpacing: 1.2,
-            ),
-          ),
-        ),
-        SizedBox(height: AppSpacing.sm),
+        SectionLabel(L10n.of(context).settingsNeedsYourConfirmation),
         for (final item in items) ...[
           _ReconciliationTile(item: item),
           SizedBox(height: AppSpacing.sm),

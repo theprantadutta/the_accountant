@@ -153,7 +153,7 @@ class AppPalette {
       sunrise: c,
       primaryDark: c.base,
       primarySurface: c.surface,
-      primaryElevated: d ? const Color(0xFF2B1F19) : c.surface,
+      primaryElevated: d ? const Color(0xFF1D2740) : c.surface,
       primaryAccent: c.accent,
       primaryGlow: c.gradientStart,
       primaryPressed: c.accentText,

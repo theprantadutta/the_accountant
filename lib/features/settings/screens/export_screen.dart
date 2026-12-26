@@ -170,20 +170,10 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     );
   }
 
-  Widget _buildSectionHeader(String title) {
-    return Padding(
-      padding: EdgeInsets.only(left: AppSpacing.sm, bottom: AppSpacing.sm),
-      child: Text(
-        title,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textMuted,
-          letterSpacing: 1.2,
-        ),
-      ),
-    );
-  }
+  Widget _buildSectionHeader(String title) => SectionLabel(
+    title,
+    padding: const EdgeInsetsDirectional.fromSTEB(2, 8, 2, 10),
+  );
 
   Widget _buildSettingsCard(List<Widget> children) {
     return Container(

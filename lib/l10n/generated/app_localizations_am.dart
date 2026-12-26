@@ -6391,10 +6391,10 @@ class L10nAm extends L10n {
   String get backupSectionOnDevice => 'በዚህ መሣሪያ ላይ';
 
   @override
-  String get backupSectionGoogleDrive => 'GOOGLE DRIVE';
+  String get backupSectionGoogleDrive => 'Google Drive';
 
   @override
-  String get backupSectionInDrive => 'በDRIVE ውስጥ ያሉ ምትኬዎች';
+  String get backupSectionInDrive => 'በdrive ውስጥ ያሉ ምትኬዎች';
 
   @override
   String backupBackedUpCount(int count) {

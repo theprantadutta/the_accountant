@@ -59,7 +59,7 @@ class _CurrencyPickerState extends ConsumerState<CurrencyPicker> {
             constraints: const BoxConstraints(minHeight: 54),
             decoration: BoxDecoration(
               color: context.sunrise.isDark
-                  ? const Color(0xFF2B1F19)
+                  ? const Color(0xFF1D2740)
                   : context.sunrise.surface,
               borderRadius: SunriseRadius.inputAll,
               border: Border.all(

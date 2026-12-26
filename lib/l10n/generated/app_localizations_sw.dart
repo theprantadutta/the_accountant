@@ -6565,10 +6565,10 @@ class L10nSw extends L10n {
   String get backupSectionOnDevice => 'KWENYE KIFAA HIKI';
 
   @override
-  String get backupSectionGoogleDrive => 'GOOGLE DRIVE';
+  String get backupSectionGoogleDrive => 'Google Drive';
 
   @override
-  String get backupSectionInDrive => 'NAKALA KWENYE DRIVE';
+  String get backupSectionInDrive => 'Nakala kwenye Drive';
 
   @override
   String backupBackedUpCount(int count) {

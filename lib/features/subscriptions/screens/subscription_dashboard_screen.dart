@@ -34,10 +34,7 @@ class SubscriptionDashboardScreen extends ConsumerWidget {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: Text(
-            L10n.of(context).subRecurring,
-            style: AppTypography.headlineSmall,
-          ),
+          title: Text(L10n.of(context).subRecurring),
           leading: IconButton(
             tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             icon: const BackButtonIcon(),

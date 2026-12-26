@@ -6527,10 +6527,10 @@ class L10nEn extends L10n {
   String get backupSectionOnDevice => 'ON THIS DEVICE';
 
   @override
-  String get backupSectionGoogleDrive => 'GOOGLE DRIVE';
+  String get backupSectionGoogleDrive => 'Google Drive';
 
   @override
-  String get backupSectionInDrive => 'BACKUPS IN DRIVE';
+  String get backupSectionInDrive => 'Backups in Drive';
 
   @override
   String backupBackedUpCount(int count) {

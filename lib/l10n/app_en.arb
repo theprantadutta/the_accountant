@@ -4197,11 +4197,11 @@
   "@backupSectionOnDevice": {
     "description": "Backup screen section header (all caps)."
   },
-  "backupSectionGoogleDrive": "GOOGLE DRIVE",
+  "backupSectionGoogleDrive": "Google Drive",
   "@backupSectionGoogleDrive": {
     "description": "Backup screen section header (all caps)."
   },
-  "backupSectionInDrive": "BACKUPS IN DRIVE",
+  "backupSectionInDrive": "Backups in Drive",
   "@backupSectionInDrive": {
     "description": "Backup screen section header (all caps)."
   },

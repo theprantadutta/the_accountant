@@ -266,10 +266,9 @@ class _TransactionDetailScreenState
                     fill: 1,
                   ),
                   Spacer(),
-                  SunrisePill(
+                  HeroTag(
                     label: settled ? kind : state,
-                    color: c.onHero,
-                    background: onGlass,
+
                     icon: !settled
                         ? Symbols.schedule_rounded
                         : isTransfer
@@ -280,13 +279,13 @@ class _TransactionDetailScreenState
                   ),
                 ],
               ),
-              const SizedBox(height: 22),
+              const SizedBox(height: 14),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
                   amount,
-                  style: SunriseType.amountHero.copyWith(color: c.onHero),
+                  style: SunriseType.balance.copyWith(color: c.onHero),
                 ),
               ),
               const SizedBox(height: 6),
@@ -303,18 +302,11 @@ class _TransactionDetailScreenState
               Text(
                 '${AppDateFormatter.formatDate(row.date, dateFormat)}'
                 ' · ${AppTimeFormatter.of(context, row.date)}',
-                style: SunriseType.body.copyWith(
-                  color: c.onHero.withValues(alpha: .85),
-                ),
+                style: SunriseType.body.copyWith(color: c.onHero),
               ),
               if (specialType != TransactionSpecialType.none) ...[
                 const SizedBox(height: 14),
-                SunrisePill(
-                  label: specialType.label,
-                  icon: specialType.icon,
-                  color: c.onHero,
-                  background: onGlass,
-                ),
+                HeroTag(label: specialType.label, icon: specialType.icon),
               ],
             ],
           ),

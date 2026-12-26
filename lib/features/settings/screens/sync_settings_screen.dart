@@ -1,6 +1,5 @@
-import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,20 +88,10 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
     );
   }
 
-  Widget _buildSectionHeader(String title) {
-    return Padding(
-      padding: EdgeInsets.only(left: AppSpacing.sm),
-      child: Text(
-        title,
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: AppColors.textMuted,
-          letterSpacing: 1.2,
-        ),
-      ),
-    );
-  }
+  Widget _buildSectionHeader(String title) => SectionLabel(
+    title,
+    padding: const EdgeInsetsDirectional.fromSTEB(2, 8, 2, 2),
+  );
 
   Widget _buildSyncStatusCard(
     SyncOperationState syncState,
@@ -121,18 +110,7 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Section header
-          Padding(
-            padding: EdgeInsets.only(bottom: AppSpacing.md),
-            child: Text(
-              L10n.of(context).settingsSyncStatus,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textMuted,
-                letterSpacing: 1.2,
-              ),
-            ),
-          ),
+          SectionLabel(L10n.of(context).settingsSyncStatus),
           // Status row
           Row(
             children: [

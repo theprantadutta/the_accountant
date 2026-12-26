@@ -602,15 +602,10 @@ class _Section extends StatelessWidget {
               children: [
                 Flexible(
                   child: Text(
-                    title.toUpperCase(),
+                    title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: SunriseType.label.copyWith(
-                      color: c.muted,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: .8,
-                    ),
+                    style: SunriseType.rowTitle.copyWith(color: c.ink),
                   ),
                 ),
                 if (selected > 0) ...[

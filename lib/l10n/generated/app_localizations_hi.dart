@@ -6523,10 +6523,10 @@ class L10nHi extends L10n {
   String get backupSectionOnDevice => 'इस डिवाइस पर';
 
   @override
-  String get backupSectionGoogleDrive => 'GOOGLE DRIVE';
+  String get backupSectionGoogleDrive => 'Google Drive';
 
   @override
-  String get backupSectionInDrive => 'DRIVE में बैकअप';
+  String get backupSectionInDrive => 'Drive में बैकअप';
 
   @override
   String backupBackedUpCount(int count) {
