@@ -44,7 +44,11 @@ class AppTheme {
       // Inverted: dark icons are what shows up on a light bar.
       statusBarIconBrightness: c.isDark ? Brightness.light : Brightness.dark,
       statusBarBrightness: c.brightness,
-      systemNavigationBarColor: c.base,
+      // See-through at both ends, with no grey scrim of the system's own: the
+      // page runs edge to edge and the app keeps its own content clear.
+      systemStatusBarContrastEnforced: false,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarContrastEnforced: false,
       systemNavigationBarIconBrightness: c.isDark
           ? Brightness.light
           : Brightness.dark,
@@ -127,7 +131,10 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         toolbarHeight: 64,
-        titleSpacing: 8,
+        titleSpacing: 20,
+        actionsPadding: const EdgeInsetsDirectional.only(
+          end: SunriseSpace.screenX,
+        ),
         titleTextStyle: SunriseType.pushTitle.copyWith(color: c.ink),
         iconTheme: IconThemeData(color: c.ink),
         systemOverlayStyle: overlay,
@@ -559,15 +566,20 @@ class _RoundNavIcon extends StatelessWidget {
   final SunriseColors colors;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 40,
-    height: 40,
-    decoration: BoxDecoration(
-      color: colors.surface,
-      shape: BoxShape.circle,
-      boxShadow: colors.cardShadow,
+  Widget build(BuildContext context) => Transform.translate(
+    // The bar centres its button in 56, which leaves it 8 short of the edge
+    // the cards below line up on.
+    offset: Offset(Directionality.of(context) == TextDirection.rtl ? -8 : 8, 0),
+    child: Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        color: colors.surface,
+        shape: BoxShape.circle,
+        border: Border.all(color: colors.tabBarBorder),
+      ),
+      alignment: Alignment.center,
+      child: Icon(icon, size: 22, color: colors.ink),
     ),
-    alignment: Alignment.center,
-    child: Icon(icon, size: 22, color: colors.ink),
   );
 }

@@ -15,6 +15,7 @@ export 'headers.dart';
 export 'overlays.dart';
 export 'pressable.dart';
 export 'settings_group.dart';
+export 'soft_edge.dart';
 export 'sunrise_background.dart';
 export 'sunrise_page.dart';
 export 'tab_bar.dart';

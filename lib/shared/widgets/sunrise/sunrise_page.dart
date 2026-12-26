@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_colors.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_tokens.dart';
 import 'package:the_accountant/shared/widgets/sunrise/headers.dart';
+import 'package:the_accountant/shared/widgets/sunrise/soft_edge.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise_background.dart';
 
 /// Caps a phone-shaped column at [SunriseSpace.maxContentWidth] and centres
@@ -48,6 +49,7 @@ class CappedBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
+      final child = SoftEdge(child: this.child);
       if (constraints.maxWidth <= maxWidth) return child;
       return Center(
         child: SizedBox(
@@ -147,7 +149,7 @@ class SunrisePushPage extends StatelessWidget {
                           close: close,
                           onBack: onBack,
                         ),
-                    Expanded(child: content),
+                    Expanded(child: SoftEdge(child: content)),
                   ],
                 ),
                 if (bottom != null)
@@ -207,6 +209,9 @@ class SunriseTabPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SunriseBackground(
-    child: SafeArea(bottom: false, child: SunriseContentWidth(child: child)),
+    child: SafeArea(
+      bottom: false,
+      child: SoftEdge(child: SunriseContentWidth(child: child)),
+    ),
   );
 }

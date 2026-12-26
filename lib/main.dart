@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:the_accountant/core/services/native_splash.dart';
 import 'package:the_accountant/core/services/analytics_service.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -48,6 +49,8 @@ void main() async {
   // The native splash plays over start-up; AuthWrapper asks it to leave once
   // there is a finished screen to show.
   NativeSplash.start();
+  // Android 15 and later do this anyway; older phones get the same look.
+  unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
   // None of these needs another, so none waits for another.
   final prefsLoading = SharedPreferences.getInstance();
   await Future.wait([

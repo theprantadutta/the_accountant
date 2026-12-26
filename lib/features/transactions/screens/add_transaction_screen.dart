@@ -1247,23 +1247,15 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       ),
     );
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: (c.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark)
-          .copyWith(
-            statusBarColor: Colors.transparent,
-            systemNavigationBarColor: c.base,
-            systemNavigationBarIconBrightness: c.isDark
-                ? Brightness.light
-                : Brightness.dark,
-          ),
-      child: Scaffold(
-        backgroundColor: c.base,
-        body: SunriseBackground(
-          child: Column(
-            children: [
-              // Stays put, so the form never scrolls behind the clock.
-              SunriseContentWidth(child: _buildTopBar()),
-              Expanded(
+    return Scaffold(
+      backgroundColor: c.base,
+      body: SunriseBackground(
+        child: Column(
+          children: [
+            // Stays put, so the form never scrolls behind the clock.
+            SunriseContentWidth(child: _buildTopBar()),
+            Expanded(
+              child: SoftEdge(
                 child: SingleChildScrollView(
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
@@ -1278,10 +1270,10 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   ),
                 ),
               ),
-              // Save button (sticky at bottom)
-              _buildSaveButton(),
-            ],
-          ),
+            ),
+            // Save button (sticky at bottom)
+            _buildSaveButton(),
+          ],
         ),
       ),
     );

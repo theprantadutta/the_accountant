@@ -133,13 +133,6 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(
-      const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light,
-      ),
-    );
-
     // Someone who has asked their device to stop animating gets no entrance at
     // all — the content is simply there.
     final reduceMotion = MediaQuery.disableAnimationsOf(context);

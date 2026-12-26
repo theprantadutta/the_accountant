@@ -228,15 +228,18 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
             ),
           ];
 
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: c.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        backgroundColor: c.base,
-        body: Stack(
-          children: [
-            Column(
-              children: [
-                Expanded(
+    return Scaffold(
+      backgroundColor: c.base,
+      body: Stack(
+        children: [
+          Column(
+            children: [
+              Expanded(
+                child: SoftEdge(
+                  // The mountains reach the very top; the text after them
+                  // must not run behind the clock.
+                  inset: MediaQuery.paddingOf(context).top + 48,
+                  after: 90,
                   child: SingleChildScrollView(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -283,45 +286,45 @@ class _PremiumScreenState extends ConsumerState<PremiumScreen> {
                     ),
                   ),
                 ),
-                if (!isPremium && chosen != null)
-                  _Footer(
-                    plan: chosen,
-                    error: _errorMessage,
-                    onClearError: () => setState(() => _errorMessage = null),
-                    loading: busy && _selectedProductId == chosen.id,
-                    onBuy: busy ? null : () => _purchaseProduct(chosen.id),
-                  )
-                else
-                  SizedBox(height: MediaQuery.paddingOf(context).bottom),
+              ),
+              if (!isPremium && chosen != null)
+                _Footer(
+                  plan: chosen,
+                  error: _errorMessage,
+                  onClearError: () => setState(() => _errorMessage = null),
+                  loading: busy && _selectedProductId == chosen.id,
+                  onBuy: busy ? null : () => _purchaseProduct(chosen.id),
+                )
+              else
+                SizedBox(height: MediaQuery.paddingOf(context).bottom),
+            ],
+          ),
+          Positioned(
+            top: MediaQuery.paddingOf(context).top + 8,
+            left: 12,
+            right: 15,
+            child: Row(
+              children: [
+                _Haze(
+                  round: true,
+                  onTap: () => Navigator.of(context).maybePop(),
+                  label: MaterialLocalizations.of(context).closeButtonTooltip,
+                  child: const Icon(Symbols.close_rounded, size: 20),
+                ),
+                const Spacer(),
+                _Haze(
+                  onTap: busy ? null : _restorePurchases,
+                  label: l10n.paywallRestorePurchases,
+                  child: Text(
+                    busy
+                        ? l10n.paywallProcessing
+                        : l10n.paywallRestorePurchases,
+                  ),
+                ),
               ],
             ),
-            Positioned(
-              top: MediaQuery.paddingOf(context).top + 8,
-              left: 12,
-              right: 15,
-              child: Row(
-                children: [
-                  _Haze(
-                    round: true,
-                    onTap: () => Navigator.of(context).maybePop(),
-                    label: MaterialLocalizations.of(context).closeButtonTooltip,
-                    child: const Icon(Symbols.close_rounded, size: 20),
-                  ),
-                  const Spacer(),
-                  _Haze(
-                    onTap: busy ? null : _restorePurchases,
-                    label: l10n.paywallRestorePurchases,
-                    child: Text(
-                      busy
-                          ? l10n.paywallProcessing
-                          : l10n.paywallRestorePurchases,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -125,46 +125,48 @@ class _ResponsiveFinancialOverviewState
     return SunriseBackground(
       child: SafeArea(
         bottom: false,
-        child: RefreshIndicator(
-          onRefresh: () =>
-              ref.read(financialDataProvider.notifier).refreshData(),
-          color: c.accent,
-          backgroundColor: c.surface,
-          edgeOffset: 0,
-          child: ListView(
-            physics: const AlwaysScrollableScrollPhysics(
-              parent: BouncingScrollPhysics(),
-            ),
-            padding: EdgeInsets.fromLTRB(
-              SunriseSpace.screenX,
-              SunriseSpace.screenTop,
-              SunriseSpace.screenX,
-              SunriseSpace.tabBarClearance,
-            ),
-            children: [
-              SunriseContentWidth(
-                maxWidth: tablet ? 980 : SunriseSpace.maxContentWidth,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (var i = 0; i < blocks.length; i++)
-                      _Staggered(
-                        animation: _entrance,
-                        index: i,
-                        count: blocks.length,
-                        child: Padding(
-                          padding: EdgeInsets.only(
-                            bottom: i == blocks.length - 1
-                                ? 0
-                                : SunriseSpace.section,
-                          ),
-                          child: blocks[i],
-                        ),
-                      ),
-                  ],
-                ),
+        child: SoftEdge(
+          child: RefreshIndicator(
+            onRefresh: () =>
+                ref.read(financialDataProvider.notifier).refreshData(),
+            color: c.accent,
+            backgroundColor: c.surface,
+            edgeOffset: 0,
+            child: ListView(
+              physics: const AlwaysScrollableScrollPhysics(
+                parent: BouncingScrollPhysics(),
               ),
-            ],
+              padding: EdgeInsets.fromLTRB(
+                SunriseSpace.screenX,
+                SunriseSpace.screenTop,
+                SunriseSpace.screenX,
+                SunriseSpace.tabBarClearance,
+              ),
+              children: [
+                SunriseContentWidth(
+                  maxWidth: tablet ? 980 : SunriseSpace.maxContentWidth,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (var i = 0; i < blocks.length; i++)
+                        _Staggered(
+                          animation: _entrance,
+                          index: i,
+                          count: blocks.length,
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              bottom: i == blocks.length - 1
+                                  ? 0
+                                  : SunriseSpace.section,
+                            ),
+                            child: blocks[i],
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

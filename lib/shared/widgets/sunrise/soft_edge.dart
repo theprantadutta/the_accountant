@@ -1,0 +1,188 @@
+import 'dart:math' as math;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// Lets a scrolling page dissolve into the sky at its top edge, rather than be
+/// cut off in a straight line under the clock or the title.
+///
+/// Nothing is faded at rest: the edge softens over the first few pixels of
+/// scrolling and sharpens again on the way back. It fades the content itself,
+/// not a colour over it, so it is right on any background, day or night.
+class SoftEdge extends StatefulWidget {
+  const SoftEdge({
+    super.key,
+    required this.child,
+    this.inset = 0,
+    this.after = 0,
+  });
+
+  final Widget child;
+
+  /// How much of the top is kept wholly clear once faded: the status bar, for
+  /// a page that scrolls behind it.
+  final double inset;
+
+  /// How far to scroll before the edge starts to soften, for a page that opens
+  /// on artwork meant to reach the very top.
+  final double after;
+
+  @override
+  State<SoftEdge> createState() => _SoftEdgeState();
+}
+
+class _SoftEdgeState extends State<SoftEdge> {
+  final _strength = ValueNotifier<double>(0);
+
+  @override
+  void dispose() {
+    _strength.dispose();
+    super.dispose();
+  }
+
+  bool _onScroll(ScrollMetrics metrics, BuildContext? from) {
+    // A list whose contents changed says so in the middle of layout, when
+    // nothing may be measured yet. The frame's end is soon enough.
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (mounted && (from?.mounted ?? false)) _update(metrics, from);
+      });
+      return false;
+    }
+    _update(metrics, from);
+    return false;
+  }
+
+  void _update(ScrollMetrics metrics, BuildContext? from) {
+    if (metrics.axis != Axis.vertical || !metrics.hasPixels) return;
+    // Only the page itself: not a list under a header of its own, nor a text
+    // field that happens to scroll.
+    final page = context.findRenderObject();
+    final list = from?.findRenderObject();
+    if (page is! RenderBox || list is! RenderBox) return;
+    if (!page.hasSize || !list.attached || !list.hasSize) return;
+    if (list.localToGlobal(Offset.zero, ancestor: page).dy.abs() > 1) {
+      return;
+    }
+    final scrolled = metrics.pixels - metrics.minScrollExtent - widget.after;
+    _strength.value = (scrolled / SoftEdgeRender.height).clamp(0.0, 1.0);
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      NotificationListener<ScrollMetricsNotification>(
+        onNotification: (n) => _onScroll(n.metrics, n.context),
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (n) => _onScroll(n.metrics, n.context),
+          child: _SoftEdge(
+            strength: _strength,
+            inset: widget.inset,
+            child: widget.child,
+          ),
+        ),
+      );
+}
+
+class _SoftEdge extends SingleChildRenderObjectWidget {
+  const _SoftEdge({
+    required this.strength,
+    required this.inset,
+    required super.child,
+  });
+
+  final ValueNotifier<double> strength;
+  final double inset;
+
+  @override
+  SoftEdgeRender createRenderObject(BuildContext context) =>
+      SoftEdgeRender(strength, inset);
+
+  @override
+  void updateRenderObject(BuildContext context, SoftEdgeRender renderObject) =>
+      renderObject
+        ..strength = strength
+        ..inset = inset;
+}
+
+class SoftEdgeRender extends RenderProxyBox {
+  SoftEdgeRender(this._strength, this._inset);
+
+  /// How deep the fade is.
+  static const double height = 30;
+
+  ValueNotifier<double> _strength;
+  set strength(ValueNotifier<double> value) {
+    if (value == _strength) return;
+    if (attached) {
+      _strength.removeListener(markNeedsPaint);
+      value.addListener(markNeedsPaint);
+    }
+    _strength = value;
+    markNeedsPaint();
+  }
+
+  double _inset;
+  set inset(double value) {
+    if (value == _inset) return;
+    _inset = value;
+    markNeedsPaint();
+  }
+
+  @override
+  bool get alwaysNeedsCompositing => child != null;
+
+  @override
+  void attach(PipelineOwner owner) {
+    super.attach(owner);
+    _strength.addListener(markNeedsPaint);
+  }
+
+  @override
+  void detach() {
+    _strength.removeListener(markNeedsPaint);
+    super.detach();
+  }
+
+  @override
+  void paint(PaintingContext context, Offset offset) {
+    final t = _strength.value;
+    // At rest there is no mask to pay for.
+    if (t <= 0 || size.isEmpty) {
+      layer = null;
+      super.paint(context, offset);
+      return;
+    }
+    // Shadows reach past the sides, so the mask does too.
+    final area = Rect.fromLTRB(
+      -40,
+      0,
+      size.width + 40,
+      math.max(size.height, 1),
+    );
+    final end = _inset + height;
+    // How much of the content shows at each step down: a smooth S, so there is
+    // no visible line where the fade begins or ends.
+    const shown = [0.0, 0.0, .1, .5, .9, 1.0];
+    const steps = [0.0, 0.0, .2, .5, .8, 1.0];
+    final mask = (layer as ShaderMaskLayer?) ?? ShaderMaskLayer();
+    mask
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          for (final a in shown)
+            Colors.black.withValues(alpha: 1 - t * (1 - a)),
+        ],
+        stops: [
+          0,
+          for (final step in steps.skip(1)) (_inset + height * step) / end,
+        ],
+      ).createShader(Rect.fromLTWH(0, 0, area.width, end))
+      ..maskRect = area.shift(offset)
+      ..blendMode = BlendMode.dstIn;
+    layer = mask;
+    context.pushLayer(mask, super.paint, offset);
+  }
+}

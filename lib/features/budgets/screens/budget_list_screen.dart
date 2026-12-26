@@ -133,46 +133,50 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
       );
     }
     final categories = ref.watch(categoryProvider).categories;
-    return RefreshIndicator(
+    return SoftEdge(
       key: ValueKey('list-$_showArchived'),
-      onRefresh: () =>
-          ref.read(budgetProvider.notifier).loadBudgets(silent: true),
-      child: ListView(
-        padding: sides,
-        children: [
-          if (!_showArchived) ...[
-            ?_BudgetSummary.of(ready),
-            SectionTitle(
-              l10n.settingsBudgets,
-              trailing: Text(
-                l10n.walletsGoalsSub(visible.length),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: SunriseType.label.copyWith(color: context.sunrise.muted),
+      child: RefreshIndicator(
+        onRefresh: () =>
+            ref.read(budgetProvider.notifier).loadBudgets(silent: true),
+        child: ListView(
+          padding: sides,
+          children: [
+            if (!_showArchived) ...[
+              ?_BudgetSummary.of(ready),
+              SectionTitle(
+                l10n.settingsBudgets,
+                trailing: Text(
+                  l10n.walletsGoalsSub(visible.length),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: SunriseType.label.copyWith(
+                    color: context.sunrise.muted,
+                  ),
+                ),
               ),
-            ),
-          ],
-          for (final p in ready) ...[
-            _card(p, categories),
-            const SizedBox(height: SunriseSpace.gap),
-          ],
-          if (!_showArchived)
-            Center(
-              child: TextButton(
-                onPressed: () {
-                  final now = DateTime.now();
-                  Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => MonthlySummaryScreenGated(
-                        month: DateTime(now.year, now.month),
+            ],
+            for (final p in ready) ...[
+              _card(p, categories),
+              const SizedBox(height: SunriseSpace.gap),
+            ],
+            if (!_showArchived)
+              Center(
+                child: TextButton(
+                  onPressed: () {
+                    final now = DateTime.now();
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => MonthlySummaryScreenGated(
+                          month: DateTime(now.year, now.month),
+                        ),
                       ),
-                    ),
-                  );
-                },
-                child: Text(l10n.summaryTitle),
+                    );
+                  },
+                  child: Text(l10n.summaryTitle),
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
