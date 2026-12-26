@@ -133,6 +133,11 @@ or App Privacy, read `docs/STORE_LISTING_AND_PRIVACY.md`. The store text for
 every language lives in `docs/store_listing/*.json`. The next iOS version
 still needs the new description pasted in.
 
+## Store Screenshots
+All store images (Play, App Store, every language) are generated. Read
+`docs/SCREENSHOTS.md` before touching them. The iPhone and iPad sets need a Mac
+and are still the old orange ones until its Mac section has been run.
+
 ## Development Guidelines
 
 ### Code Generation

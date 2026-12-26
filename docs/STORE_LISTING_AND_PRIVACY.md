@@ -36,10 +36,10 @@ changing the text, check each claim against the code:
   - The free tier has **no caps** on wallets, categories, budgets, goals or payment methods.
   - Google Drive backup and CSV import/export are **free**.
   - Premium adds cloud sync, more AI, PDF reports and 5 themes.
-- **Themes:** `lib/core/themes/sunrise/sunrise_accent.dart`. There are 6 accents: Sunrise is free, the other 5 are premium.
+- **Themes:** `lib/core/themes/sunrise/sunrise_accent.dart`. There are 7: Alpine (the default) and Sunrise are free, the other 5 are premium.
 - **Prices:** `lib/features/premium/constants/product_ids.dart`. Yearly "save about 44%" is $19.99 vs 12 × $2.99.
 - **AI quota:** `lib/features/ai_assistant/models/ai_quota.dart`. 10 free a month, plus rewarded-ad credits.
-- **Design:** the "Sunrise" system has warm gradients, soft cards, and light and dark mode. Never write "neon" or "glassmorphic".
+- **Design:** the default theme is "Alpine": violet mountain scenes, soft cards, and light and dark mode. Never write "neon" or "glassmorphic".
 - **Don't claim** "no tracking", "encrypted backups", "priority support" or home-screen widgets. None of these exist.
 - **Never** mention Cashew anywhere.
 
@@ -126,9 +126,13 @@ were all set on the 5.2.1 version. For the next version, the same steps are:
      Hebrew localization (see the warning below).
    - Fastest way to move 3,000-character text in without typos: `pbcopy` the
      field from the JSON, focus the textarea, then cmd+A, cmd+V.
-6. **Screenshots:** check they show the current Sunrise design.
-   - Google Play's screenshots (orange, Sunrise) are current.
-   - Compare the iOS screenshots against them.
+6. **Screenshots:** they must show the violet Alpine design of
+   6.0.0. How every image is made, on Windows and on a Mac, is in
+   [`SCREENSHOTS.md`](SCREENSHOTS.md).
+   - The Google Play set is in `play_store_screenshots/<locale>/`, ten
+     languages, each with a banner.
+   - The iOS set in the repo is still the old orange one until the Mac section of
+     that guide has been run.
 7. "Submit for Review": leave it to the user **unless they ask for it in that
    session** — they have asked for it directly on several releases.
 
@@ -142,22 +146,11 @@ remove it with the App Store Connect API:
 `DELETE /v1/appStoreVersionLocalizations/{id}` (and the matching
 `appInfoLocalizations` entry).
 
-### ⚠️ Still to do on iOS: the encryption screenshot
+### ⚠️ Still to do on iOS: new screenshots
 
-Description, subtitle and promotional text now mention encryption (done for
-5.2.1). Only the screenshot page is still missing on iOS.
+The App Store still has the orange set, without the encryption page. Run the Mac
+section of [`SCREENSHOTS.md`](SCREENSHOTS.md); its page 07 is the encryption one.
 
-- **Screenshots:** Play got a new page 03 "Your data, *encrypted*" with the subline
-  "Locked on your phone, in backups and in sync. Add a passphrase and not even
-  we can open it." It shows the real Passphrase protection screen (Sunrise
-  Light). Add the same page to *App Store Screenshots* (iPhone, 1206×2622) and
-  *App Store iPad Screenshots* (2064×2752) in the Claude Design project
-  "The Accountant app redesign"
-  (https://claude.ai/design/p/80d98355-75ba-46ad-adda-688129c5ac03).
-  Capture iPhone/iPad shots of the passphrase screen from the iOS build: don't
-  reuse the Android status bar.
-- ~~Description, subtitle and promotional text~~ — done for 5.2.1. The English
-  subtitle is now "Budgets, loans & encryption" (27).
 - **Wording rule:** never claim "only you can open it" without the passphrase
   condition. Without a passphrase our server holds the key.
 - **App Privacy:** re-check it matches the 5.0 encryption (see section above).
