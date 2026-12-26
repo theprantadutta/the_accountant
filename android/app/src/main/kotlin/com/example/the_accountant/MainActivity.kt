@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.view.ViewGroup
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.window.SplashScreenView
 import androidx.annotation.RequiresApi
@@ -13,6 +14,7 @@ import androidx.core.view.WindowCompat
 import androidx.fragment.app.FragmentActivity
 import io.flutter.embedding.android.FlutterEngineConfigurator
 import io.flutter.embedding.android.FlutterFragment
+import io.flutter.embedding.android.TransparencyMode
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugins.GeneratedPluginRegistrant
@@ -40,6 +42,8 @@ class MainActivity : FragmentActivity(), FlutterEngineConfigurator {
         super.onCreate(savedInstanceState)
         // Full height from the first frame, so the splash never changes size.
         WindowCompat.setDecorFitsSystemWindows(window, false)
+        // Without this the system paints its own black strips behind the bars.
+        window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
         @Suppress("DEPRECATION")
         window.statusBarColor = Color.TRANSPARENT
         @Suppress("DEPRECATION")
@@ -77,6 +81,9 @@ class MainActivity : FragmentActivity(), FlutterEngineConfigurator {
         val fragment = FlutterFragment.withNewEngine()
             .shouldAutomaticallyHandleOnBackPressed(true)
             .shouldDelayFirstAndroidViewDraw(false)
+            // A see-through one, the default, is drawn on top of the splash:
+            // its first frame would cut the splash short.
+            .transparencyMode(TransparencyMode.opaque)
             .build<FlutterFragment>()
         // State loss is fine: a restored activity comes back through onCreate.
         supportFragmentManager.beginTransaction()
