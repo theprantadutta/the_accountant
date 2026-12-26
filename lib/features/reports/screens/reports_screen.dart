@@ -130,7 +130,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen> {
                       onCoach: () => _push(const AIAssistantScreenGated()),
                     ),
                     const SizedBox(height: 26),
-                    const _CategoryGrid(),
+                    const _CategoryList(),
                     const SizedBox(height: 26),
                     const _SummaryRow(),
                     const SizedBox(height: 26),
@@ -286,7 +286,7 @@ class _Headline extends StatelessWidget {
               value,
               maxLines: 1,
               style: SunriseType.heroTitle.copyWith(
-                color: emphasised ? color : color.withValues(alpha: .55),
+                color: emphasised ? color : c.muted,
                 fontFeatures: const [FontFeature.tabularFigures()],
               ),
             ),
@@ -541,9 +541,98 @@ void openCategoryTransactions(
   );
 }
 
-/// Categories as a two-column grid of cards.
-class _CategoryGrid extends ConsumerWidget {
-  const _CategoryGrid();
+/// One category: its share as a bar in its own colour, and what it came to.
+class _CategoryRow extends StatelessWidget {
+  const _CategoryRow({
+    super.key,
+    required this.icon,
+    required this.emoji,
+    required this.name,
+    required this.color,
+    required this.percentage,
+    required this.amount,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String? emoji;
+  final String name;
+  final Color color;
+  final double percentage;
+  final String amount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.sunrise;
+    return Pressable(
+      onTap: onTap,
+      semanticLabel: name,
+      scale: .985,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 11),
+        child: Row(
+          children: [
+            IconTile(icon: icon, emoji: emoji, color: color, size: 39),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: SunriseType.rowTitle.copyWith(color: c.ink),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Sensitive(
+                        child: Text(
+                          amount,
+                          maxLines: 1,
+                          style: SunriseType.amount.copyWith(color: c.ink),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 7),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ProgressTrack(
+                          value: percentage / 100,
+                          color: color,
+                          height: 6,
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      SizedBox(
+                        width: 34,
+                        child: Text(
+                          '${percentage.toStringAsFixed(0)}%',
+                          textAlign: TextAlign.end,
+                          style: SunriseType.caption.copyWith(color: c.muted),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Where the money went, largest first.
+class _CategoryList extends ConsumerWidget {
+  const _CategoryList();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -596,81 +685,33 @@ class _CategoryGrid extends ConsumerWidget {
             ),
           )
         else
-          LayoutBuilder(
-            builder: (context, box) {
-              final w = (box.maxWidth - SunriseSpace.gap) / 2;
-              return Wrap(
-                spacing: SunriseSpace.gap,
-                runSpacing: SunriseSpace.gap,
-                children: [
-                  for (final d in data)
-                    SizedBox(
-                      width: w,
-                      // Opens that category's transactions; the tile said
-                      // what was spent there but led nowhere.
-                      child: Pressable(
-                        key: ValueKey('stats_category_${d.categoryId}'),
-                        semanticLabel: nameFor(d),
-                        onTap: () => openCategoryTransactions(
-                          context,
-                          ref,
-                          categoryId: d.categoryId,
-                          name: nameFor(d),
-                        ),
-                        child: SunriseCard(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  IconTile(
-                                    icon: iconFor(d.categoryId),
-                                    emoji: emojiFor(d.categoryId),
-                                    color: colorFor(d),
-                                    size: 38,
-                                  ),
-                                  const Spacer(),
-                                  Text(
-                                    '${d.percentage.toStringAsFixed(0)}%',
-                                    style: SunriseType.label.copyWith(
-                                      color: c.subtle,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 14),
-                              Text(
-                                nameFor(d),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: SunriseType.rowTitle.copyWith(
-                                  color: c.ink,
-                                ),
-                              ),
-                              Sensitive(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: AlignmentDirectional.centerStart,
-                                  child: Text(
-                                    _money(ref, d.amount),
-                                    style: SunriseType.statValue.copyWith(
-                                      color: c.ink,
-                                      fontSize: 19,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+          SunriseCard(
+            padding: const EdgeInsets.symmetric(
+              horizontal: SunriseSpace.card,
+              vertical: 4,
+            ),
+            child: Column(
+              children: [
+                for (final (i, d) in data.indexed) ...[
+                  if (i > 0) Divider(height: 1, thickness: 1, color: c.divider),
+                  _CategoryRow(
+                    key: ValueKey('stats_category_${d.categoryId}'),
+                    icon: iconFor(d.categoryId),
+                    emoji: emojiFor(d.categoryId),
+                    name: nameFor(d),
+                    color: colorFor(d),
+                    percentage: d.percentage,
+                    amount: _money(ref, d.amount),
+                    onTap: () => openCategoryTransactions(
+                      context,
+                      ref,
+                      categoryId: d.categoryId,
+                      name: nameFor(d),
                     ),
+                  ),
                 ],
-              );
-            },
+              ],
+            ),
           ),
       ],
     );

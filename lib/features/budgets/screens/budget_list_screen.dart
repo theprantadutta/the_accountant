@@ -1,9 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:the_accountant/core/providers/currency_provider.dart';
-import 'package:the_accountant/core/themes/app_colors.dart';
+import 'package:the_accountant/core/utils/color_utils.dart';
+import 'package:the_accountant/core/utils/currency_formatter.dart';
+import 'package:the_accountant/core/utils/icon_registry.dart';
+import 'package:the_accountant/features/ai/screens/monthly_summary_screen.dart';
+import 'package:the_accountant/features/categories/providers/category_provider.dart';
+import 'package:the_accountant/features/settings/providers/settings_provider.dart';
+import 'package:the_accountant/shared/widgets/sensitive.dart';
 import 'package:the_accountant/data/datasources/local/database_provider.dart';
 import 'package:the_accountant/features/budgets/domain/budget_engine.dart';
 import 'package:the_accountant/features/budgets/providers/budget_provider.dart';
@@ -29,73 +37,162 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = L10n.of(context);
+    final c = context.sunrise;
     final budgetState = ref.watch(budgetProvider);
-    final currency = ref.watch(defaultCurrencyProvider);
-
     final visible = budgetState.budgets
         .where((b) => _showArchived ? b.isArchived : !b.isArchived)
         .toList();
+    final progress = ref.watch(_budgetProgressProvider).value ?? const {};
+    final ready = [for (final b in visible) ?progress[b.id]];
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          _showArchived
-              ? L10n.of(context).budgetArchivedTitle
-              : L10n.of(context).settingsBudgets,
-        ),
-        actions: [
-          IconButton(
-            tooltip: _showArchived
-                ? L10n.of(context).budgetShowActive
-                : L10n.of(context).budgetShowArchived,
-            icon: Icon(
-              _showArchived ? Icons.inbox_outlined : Icons.archive_outlined,
-            ),
-            onPressed: () => setState(() => _showArchived = !_showArchived),
-          ),
-          IconButton(
-            tooltip: L10n.of(context).budgetNew,
-            icon: const Icon(Icons.add),
-            onPressed: _createBudget,
-          ),
-        ],
-      ),
-      body: CappedBody(
-        child: budgetState.isLoading
-            ? const Padding(
-                padding: EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    ShimmerBudgetItem(),
-                    ShimmerBudgetItem(),
-                    ShimmerBudgetItem(),
+      backgroundColor: c.base,
+      body: SunriseBackground(
+        child: SafeArea(
+          bottom: false,
+          child: CappedBody(
+            child: Column(
+              children: [
+                PushHeader(
+                  title: _showArchived
+                      ? l10n.budgetArchivedTitle
+                      : l10n.settingsBudgets,
+                  actions: [
+                    SunriseIconButton(
+                      tooltip: _showArchived
+                          ? l10n.budgetShowActive
+                          : l10n.budgetShowArchived,
+                      icon: _showArchived
+                          ? Symbols.inbox_rounded
+                          : Symbols.archive_rounded,
+                      onTap: () =>
+                          setState(() => _showArchived = !_showArchived),
+                    ),
+                    SunriseIconButton(
+                      tooltip: l10n.budgetNew,
+                      icon: Symbols.add_rounded,
+                      onTap: _createBudget,
+                    ),
                   ],
                 ),
-              )
-            : visible.isEmpty
-            ? _EmptyBudgets(
-                archived: _showArchived,
-                onCreate: _showArchived ? null : _createBudget,
-              )
-            : RefreshIndicator(
-                onRefresh: () =>
-                    ref.read(budgetProvider.notifier).loadBudgets(silent: true),
-                child: ListView.builder(
-                  padding: const EdgeInsets.only(bottom: 24),
-                  itemCount: visible.length,
-                  itemBuilder: (context, index) {
-                    final budget = visible[index];
-                    return _BudgetRow(
-                      key: ValueKey(budget.id),
-                      budget: budget,
-                      currency: currency,
-                      onOpen: () => _openBudget(budget),
-                      onMenu: () => _showActions(budget),
-                    );
-                  },
+                Expanded(
+                  child: AnimatedSwitcher(
+                    duration: SunriseMotion.of(
+                      context,
+                      const Duration(milliseconds: 220),
+                    ),
+                    child: _body(
+                      l10n,
+                      visible,
+                      ready,
+                      loading:
+                          budgetState.isLoading ||
+                          (visible.isNotEmpty && ready.isEmpty),
+                    ),
+                  ),
                 ),
-              ),
+              ],
+            ),
+          ),
+        ),
       ),
+    );
+  }
+
+  Widget _body(
+    L10n l10n,
+    List<BudgetView> visible,
+    List<BudgetProgress> ready, {
+    required bool loading,
+  }) {
+    const sides = EdgeInsets.fromLTRB(
+      SunriseSpace.screenX,
+      0,
+      SunriseSpace.screenX,
+      32,
+    );
+    if (loading) {
+      return ListView(
+        key: const ValueKey('loading'),
+        padding: sides,
+        children: const [
+          ShimmerCard(height: 122),
+          SizedBox(height: 26),
+          ShimmerCard(height: 128),
+          SizedBox(height: SunriseSpace.gap),
+          ShimmerCard(height: 128),
+        ],
+      );
+    }
+    if (visible.isEmpty) {
+      return _EmptyBudgets(
+        key: ValueKey('empty-$_showArchived'),
+        archived: _showArchived,
+        onCreate: _showArchived ? null : _createBudget,
+      );
+    }
+    final categories = ref.watch(categoryProvider).categories;
+    return RefreshIndicator(
+      key: ValueKey('list-$_showArchived'),
+      onRefresh: () =>
+          ref.read(budgetProvider.notifier).loadBudgets(silent: true),
+      child: ListView(
+        padding: sides,
+        children: [
+          if (!_showArchived) ...[
+            ?_BudgetSummary.of(ready),
+            SectionTitle(
+              l10n.settingsBudgets,
+              trailing: Text(
+                l10n.walletsGoalsSub(visible.length),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: SunriseType.label.copyWith(color: context.sunrise.muted),
+              ),
+            ),
+          ],
+          for (final p in ready) ...[
+            _card(p, categories),
+            const SizedBox(height: SunriseSpace.gap),
+          ],
+          if (!_showArchived)
+            Center(
+              child: TextButton(
+                onPressed: () {
+                  final now = DateTime.now();
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => MonthlySummaryScreenGated(
+                        month: DateTime(now.year, now.month),
+                      ),
+                    ),
+                  );
+                },
+                child: Text(l10n.summaryTitle),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _card(BudgetProgress p, List<Category> categories) {
+    // A budget on one category wears that category's icon and colour.
+    final only = p.budget.categoryIds.length == 1
+        ? categories
+              .where((cat) => cat.id == p.budget.categoryIds.single)
+              .firstOrNull
+        : null;
+    return BudgetProgressCard(
+      key: ValueKey(p.budget.id),
+      progress: p,
+      currency: p.currency,
+      icon: only == null ? null : IconRegistry.getIcon(only.iconName),
+      emoji: only == null ? null : IconRegistry.emojiOf(only.iconName),
+      tint: only == null ? null : ColorUtils.hexToColor(only.colorCode),
+      onTap: () => _openBudget(p.budget),
+      onLongPress: () => _showActions(p.budget),
     );
   }
 
@@ -123,68 +220,44 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
   }
 
   Future<void> _showActions(BudgetView budget) async {
-    final action = await showModalBottomSheet<String>(
+    final action = await showSunriseSheet<String>(
       context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 8),
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.textMuted.withValues(alpha: 0.4),
-                borderRadius: BorderRadius.circular(2),
+      builder: (context) {
+        final l10n = L10n.of(context);
+        return SunriseBottomSheet(
+          title: budget.name,
+          child: Column(
+            children: [
+              SheetAction(
+                icon: Symbols.edit_rounded,
+                label: l10n.actionEdit,
+                onTap: () => Navigator.pop(context, 'edit'),
               ),
-            ),
-            const SizedBox(height: 12),
-            ListTile(
-              leading: const Icon(Icons.edit_outlined),
-              title: Text(L10n.of(context).actionEdit),
-              onTap: () => Navigator.pop(context, 'edit'),
-            ),
-            ListTile(
-              leading: Icon(
-                budget.isPinned ? Icons.push_pin : Icons.push_pin_outlined,
+              SheetAction(
+                icon: Symbols.keep_rounded,
+                label: budget.isPinned ? l10n.budgetUnpin : l10n.budgetPinToTop,
+                onTap: () => Navigator.pop(context, 'pin'),
               ),
-              title: Text(
-                budget.isPinned
-                    ? L10n.of(context).budgetUnpin
-                    : L10n.of(context).budgetPinToTop,
+              SheetAction(
+                icon: budget.isArchived
+                    ? Symbols.unarchive_rounded
+                    : Symbols.archive_rounded,
+                label: budget.isArchived ? l10n.trashRestore : l10n.catArchive,
+                subtitle: budget.isArchived
+                    ? l10n.budgetStartCounting
+                    : l10n.budgetStopCounting,
+                onTap: () => Navigator.pop(context, 'archive'),
               ),
-              onTap: () => Navigator.pop(context, 'pin'),
-            ),
-            ListTile(
-              leading: Icon(
-                budget.isArchived
-                    ? Icons.unarchive_outlined
-                    : Icons.archive_outlined,
+              SheetAction(
+                icon: Symbols.delete_rounded,
+                label: l10n.actionDelete,
+                destructive: true,
+                onTap: () => Navigator.pop(context, 'delete'),
               ),
-              title: Text(
-                budget.isArchived
-                    ? L10n.of(context).trashRestore
-                    : L10n.of(context).catArchive,
-              ),
-              subtitle: Text(
-                budget.isArchived
-                    ? L10n.of(context).budgetStartCounting
-                    : L10n.of(context).budgetStopCounting,
-              ),
-              onTap: () => Navigator.pop(context, 'archive'),
-            ),
-            ListTile(
-              leading: Icon(Icons.delete_outline, color: AppColors.error),
-              title: Text(
-                L10n.of(context).actionDelete,
-                style: TextStyle(color: AppColors.error),
-              ),
-              onTap: () => Navigator.pop(context, 'delete'),
-            ),
-            const SizedBox(height: 8),
-          ],
-        ),
-      ),
+            ],
+          ),
+        );
+      },
     );
 
     if (!mounted || action == null) return;
@@ -210,46 +283,160 @@ class _BudgetListScreenState extends ConsumerState<BudgetListScreen> {
   }
 }
 
-/// One row: the card, fed by the engine.
-class _BudgetRow extends ConsumerWidget {
-  final BudgetView budget;
-  final String currency;
-  final VoidCallback onOpen;
-  final VoidCallback onMenu;
+/// Every budget's progress this period, by budget id. Worked out again when the
+/// budgets change, keeping the old figures up meanwhile so nothing flickers.
+final _budgetProgressProvider =
+    FutureProvider.autoDispose<Map<String, BudgetProgress>>((ref) async {
+      final budgets = ref.watch(budgetProvider).budgets;
+      final engine = BudgetEngine(ref.watch(databaseProvider));
+      return {
+        for (final p in await engine.progressForAll(budgets)) p.budget.id: p,
+      };
+    });
 
-  const _BudgetRow({
-    super.key,
-    required this.budget,
-    required this.currency,
-    required this.onOpen,
-    required this.onMenu,
-  });
+/// What is left across the spending budgets, with the share used as a ring.
+class _BudgetSummary extends ConsumerWidget {
+  const _BudgetSummary._(this.budgets);
+
+  final List<BudgetProgress> budgets;
+
+  /// Null when the budgets cannot honestly be added up: none for spending, or
+  /// limits in different currencies.
+  static Widget? of(List<BudgetProgress> all) {
+    final spending = [
+      for (final p in all)
+        if (!p.budget.isIncome) p,
+    ];
+    if (spending.isEmpty) return null;
+    if (spending.map((p) => p.currency).toSet().length > 1) return null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 26),
+      child: _BudgetSummary._(spending),
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final engine = BudgetEngine(ref.watch(databaseProvider));
+    final l10n = L10n.of(context);
+    final c = context.sunrise;
+    final limit = budgets.fold(0, (sum, p) => sum + p.limit);
+    final spent = budgets.fold(0, (sum, p) => sum + p.spent);
+    final over = spent > limit;
+    final left = (limit - spent).abs().formatCurrency(
+      budgets.first.currency,
+      useDecimals: ref.watch(defaultDecimalProvider),
+      numberFormat: ref.watch(numberFormatSettingProvider),
+    );
+    final fraction = limit <= 0 ? 0.0 : spent / limit;
+    // Only said when they all end together.
+    final ends = budgets.map((p) => p.window.end).toSet();
+    final days = ends.length == 1
+        ? ends.single.difference(DateTime.now()).inDays
+        : null;
+    final still = MediaQuery.disableAnimationsOf(context);
 
-    return FutureBuilder<BudgetProgress>(
-      future: engine.progressFor(budget),
-      builder: (context, snapshot) {
-        final progress = snapshot.data;
-        if (progress == null) return const ShimmerBudgetItem();
-        return BudgetProgressCard(
-          progress: progress,
-          currency: currency,
-          onTap: onOpen,
-          onLongPress: onMenu,
-        );
-      },
+    return SunriseCard(
+      padding: const EdgeInsets.all(18),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SensitiveText(
+                  over
+                      ? l10n.budgetAmountOver(left)
+                      : l10n.budgetAmountLeft(left),
+                  amounts: [left],
+                  maxLines: 2,
+                  style: SunriseType.heroTitle.copyWith(
+                    color: over ? c.negative : c.ink,
+                  ),
+                ),
+                if (days != null && days >= 0) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l10n.budgetDaysLeft(days),
+                    style: SunriseType.label.copyWith(color: c.muted),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 14),
+          SizedBox.square(
+            dimension: 84,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(
+                begin: still ? fraction.clamp(0, 1) : 0,
+                end: fraction.clamp(0, 1),
+              ),
+              duration: still
+                  ? Duration.zero
+                  : const Duration(milliseconds: 620),
+              curve: Curves.easeOutCubic,
+              builder: (_, v, child) => CustomPaint(
+                painter: _RingPainter(
+                  value: v,
+                  color: over ? c.negative : c.accent,
+                ),
+                child: child,
+              ),
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: FittedBox(
+                    child: Text(
+                      '${(fraction * 100).round()}%',
+                      style: SunriseType.section.copyWith(color: c.ink),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
+}
+
+class _RingPainter extends CustomPainter {
+  const _RingPainter({required this.value, required this.color});
+
+  final double value;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const width = 10.0;
+    final rect = (Offset.zero & size).deflate(width / 2);
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeCap = StrokeCap.round;
+    canvas.drawOval(rect, paint..color = color.withValues(alpha: .16));
+    if (value > 0) {
+      canvas.drawArc(
+        rect,
+        -math.pi / 2,
+        2 * math.pi * value,
+        false,
+        paint..color = color,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      old.value != value || old.color != color;
 }
 
 class _EmptyBudgets extends StatelessWidget {
   final bool archived;
   final VoidCallback? onCreate;
 
-  const _EmptyBudgets({required this.archived, this.onCreate});
+  const _EmptyBudgets({super.key, required this.archived, this.onCreate});
 
   @override
   Widget build(BuildContext context) => Center(

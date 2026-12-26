@@ -22,12 +22,20 @@ class BudgetProgressCard extends ConsumerWidget {
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
 
+  /// The look of the category it covers, when it covers just one.
+  final IconData? icon;
+  final String? emoji;
+  final Color? tint;
+
   const BudgetProgressCard({
     super.key,
     required this.progress,
     required this.currency,
     this.onTap,
     this.onLongPress,
+    this.icon,
+    this.emoji,
+    this.tint,
   });
 
   @override
@@ -49,13 +57,8 @@ class BudgetProgressCard extends ConsumerWidget {
     // Read out only what is on screen.
     final hidden = ref.watch(amountsHiddenProvider);
 
-    // The bar fill. The warning token is a dark amber meant for text, which
-    // reads as brown on a bar, so "getting there" uses the brand's amber.
-    final accent = switch (fraction) {
-      < 0.5 => AppColors.success,
-      < 0.8 => const Color(0xFFF59E0B),
-      _ => AppColors.error,
-    };
+    final c = context.sunrise;
+    final accent = isOver ? c.negative : tint ?? c.accent;
 
     return Semantics(
       button: onTap != null,
@@ -64,117 +67,74 @@ class BudgetProgressCard extends ConsumerWidget {
         hidden ? l10n.amountHidden : money(progress.spent),
         hidden ? l10n.amountHidden : money(progress.limit),
       ),
-      child: InkWell(
+      child: SunriseCard(
         onTap: onTap,
         onLongPress: onLongPress,
-        borderRadius: SunriseRadius.cardAll,
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          decoration: BoxDecoration(
-            color: context.sunrise.surface,
-            borderRadius: SunriseRadius.cardAll,
-            boxShadow: context.sunrise.cardShadow,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
               children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        progress.budget.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                          color: AppColors.textPrimary,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    // Large sums on a narrow phone shrink rather than push
-                    // the row past the card.
-                    ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: MediaQuery.sizeOf(context).width * .5,
-                      ),
-                      child: Sensitive(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: Text(
-                            '${money(progress.spent)} / ${money(progress.limit)}',
-                            maxLines: 1,
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.textPrimary,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                IconTile(
+                  icon: icon ?? Symbols.donut_large_rounded,
+                  emoji: emoji,
+                  color: tint ?? c.accent,
+                  size: 39,
                 ),
-                const SizedBox(height: 12),
-                _PaceBar(
-                  fraction: fraction,
-                  accent: accent,
-                  progress: progress,
+                const SizedBox(width: 11),
+                Expanded(
+                  child: Text(
+                    progress.budget.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: SunriseType.rowTitle.copyWith(color: c.ink),
+                  ),
                 ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Icon(
-                      isOver
-                          ? Icons.warning_amber_rounded
-                          : Icons.check_circle_outline,
-                      size: 16,
-                      color: isOver ? AppColors.error : AppColors.success,
-                    ),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: SensitiveText(
-                        isOver
-                            ? l10n.budgetAmountOver(left)
-                            : l10n.budgetAmountLeft(left),
-                        amounts: [left],
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: isOver ? AppColors.error : AppColors.success,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
-                        ),
-                      ),
-                    ),
-                    Text(
-                      _paceLabel(progress, l10n),
-                      style: TextStyle(
-                        color: AppColors.textSecondary,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
+                const SizedBox(width: 8),
+                Text(
+                  '${(progress.fraction * 100).round()}%',
+                  style: SunriseType.amount.copyWith(
+                    color: isOver ? c.negative : c.ink,
+                  ),
                 ),
               ],
             ),
-          ),
+            const SizedBox(height: 13),
+            _PaceBar(fraction: fraction, accent: accent, progress: progress),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: Sensitive(
+                    child: Text(
+                      '${money(progress.spent)} / ${money(progress.limit)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: SunriseType.caption.copyWith(color: c.muted),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: SensitiveText(
+                    isOver
+                        ? l10n.budgetAmountOver(left)
+                        : l10n.budgetAmountLeft(left),
+                    amounts: [left],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: SunriseType.label.copyWith(
+                      color: isOver ? c.negative : c.positive,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );
-  }
-
-  /// What is still available per day, or how the window is going.
-  static String _paceLabel(BudgetProgress progress, L10n l10n) {
-    final now = DateTime.now();
-    if (progress.window.end.isBefore(now)) return l10n.budgetPeriodEnded;
-    final perDay = progress.dailyAllowanceFrom(now);
-    if (perDay == null) return progress.isOver ? l10n.budgetPaceOver : '';
-    final days = progress.window.end.difference(now).inDays;
-    return l10n.budgetDaysLeft(days);
   }
 }
 
@@ -201,28 +161,16 @@ class _PaceBar extends StatelessWidget {
       builder: (context, constraints) {
         final width = constraints.maxWidth;
         return SizedBox(
-          height: 8,
+          height: 9,
           child: Stack(
             children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(4),
-                child: Container(
-                  height: 8,
-                  width: width,
-                  color: context.sunrise.toggleOff,
-                  child: FractionallySizedBox(
-                    alignment: Alignment.centerLeft,
-                    widthFactor: fraction,
-                    child: Container(color: accent),
-                  ),
-                ),
-              ),
+              ProgressTrack(value: fraction, color: accent),
               if (pace > 0 && pace < 1)
                 Positioned(
                   left: (width * pace).clamp(0.0, width - 2),
                   child: Container(
                     width: 2,
-                    height: 8,
+                    height: 9,
                     color: AppColors.textPrimary.withValues(alpha: 0.55),
                   ),
                 ),

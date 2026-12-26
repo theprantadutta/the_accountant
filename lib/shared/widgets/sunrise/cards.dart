@@ -437,3 +437,50 @@ class SunrisePill extends StatelessWidget {
     );
   }
 }
+
+/// A rounded progress bar that fills once, when it first appears, and glides to
+/// any later value.
+class ProgressTrack extends StatelessWidget {
+  const ProgressTrack({
+    super.key,
+    required this.value,
+    required this.color,
+    this.height = 9,
+  });
+
+  /// 0 to 1; anything past either end is held there.
+  final double value;
+  final Color color;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    final target = value.isFinite ? value.clamp(0.0, 1.0) : 0.0;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(height),
+      child: ColoredBox(
+        color: color.withValues(alpha: context.sunrise.isDark ? .2 : .14),
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: still ? target : 0, end: target),
+            duration: still ? Duration.zero : const Duration(milliseconds: 520),
+            curve: Curves.easeOutCubic,
+            builder: (_, v, _) => FractionallySizedBox(
+              alignment: AlignmentDirectional.centerStart,
+              widthFactor: v,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: color,
+                  borderRadius: BorderRadius.circular(height),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

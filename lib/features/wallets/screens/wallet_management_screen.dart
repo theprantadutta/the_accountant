@@ -394,15 +394,10 @@ class _FeaturedWalletCard extends ConsumerWidget {
                     ),
                   ),
                 ),
-                if (wallet.isDefault)
-                  SunrisePill(
-                    label: l10n.payDefault,
-                    color: context.sunrise.onHero,
-                    background: context.sunrise.onHero.withValues(alpha: .24),
-                  ),
+                if (wallet.isDefault) HeroTag(label: l10n.payDefault),
               ],
             ),
-            Spacer(),
+            const SizedBox(height: 14),
             Text(
               isCard ? l10n.walletOutstanding : l10n.walletBalance,
               style: SunriseType.label.copyWith(
@@ -422,19 +417,17 @@ class _FeaturedWalletCard extends ConsumerWidget {
                 ),
               ),
             ),
-            if (isCard && limit > 0) ...[
-              const SizedBox(height: 4),
-              SensitiveText(
-                '${l10n.walletAvailable} $available · '
-                '${l10n.walletLimit} $limitText',
-                amounts: [available, limitText],
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: SunriseType.caption.copyWith(
-                  color: context.sunrise.onHero.withValues(alpha: .85),
+            const SizedBox(height: 6),
+            if (isCard && limit > 0)
+              Sensitive(
+                child: HeroTag(
+                  label:
+                      '${l10n.walletAvailable} $available · '
+                      '${l10n.walletLimit} $limitText',
                 ),
-              ),
-            ],
+              )
+            else
+              HeroTag(label: wallet.currency),
           ],
         ),
       ),

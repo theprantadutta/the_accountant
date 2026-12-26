@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:the_accountant/features/voice_log/providers/voice_fab_provider.dart';
 import 'package:the_accountant/core/providers/currency_provider.dart';
 import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/core/utils/responsive.dart';
@@ -431,9 +432,12 @@ class _Header extends ConsumerWidget {
                   SunriseIconButton(icon: icon, tooltip: tooltip, onTap: onTap),
             ),
             const SizedBox(width: 10),
-            // Say a transaction instead of typing it.
-            VoiceLogButton(onTap: () => startVoiceLog(context, ref)),
-            const SizedBox(width: 10),
+            // Say a transaction instead of typing it. The floating button is
+            // the same thing, so only one of them shows.
+            if (!ref.watch(voiceFabProvider.select((f) => f.enabled))) ...[
+              VoiceLogButton(onTap: () => startVoiceLog(context, ref)),
+              const SizedBox(width: 10),
+            ],
             KeyedSubtree(
               key: bellKey,
               child: SunriseIconButton(

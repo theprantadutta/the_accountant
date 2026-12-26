@@ -1011,7 +1011,8 @@ class _GoPremiumBanner extends StatelessWidget {
   }
 }
 
-/// What premium users see in place of the banner.
+/// What premium users see in place of the banner: the same landscape, with
+/// what they have.
 class _PremiumActiveCard extends StatelessWidget {
   const _PremiumActiveCard({required this.tier, required this.onTap});
 
@@ -1022,38 +1023,29 @@ class _PremiumActiveCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
     final c = context.sunrise;
-    return SunriseCard(
+    return GradientCard(
       onTap: onTap,
-      padding: const EdgeInsets.all(14),
-      child: Row(
+      height: 106,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          IconTile(
-            icon: Symbols.verified_rounded,
-            color: c.onFill,
-            gradient: c.gradient,
-            size: 44,
-            radius: SunriseRadius.iconTileLg,
-            fill: 1,
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
+          Row(
+            children: [
+              Icon(Symbols.crown_rounded, size: 22, color: c.onHero, fill: 1),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
                   l10n.morePremiumActive,
-                  style: SunriseType.rowTitle.copyWith(color: c.ink),
-                ),
-                Text(
-                  '$tier · ${l10n.morePremiumThanks}',
-                  maxLines: 2,
+                  maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: SunriseType.caption.copyWith(color: c.subtle),
+                  style: SunriseType.section.copyWith(color: c.onHero),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          Icon(Symbols.chevron_right_rounded, color: c.chevron, size: 20),
+          const SizedBox(height: 8),
+          HeroTag(label: tier),
         ],
       ),
     );

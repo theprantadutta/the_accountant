@@ -1,5 +1,4 @@
-import 'package:flutter/animation.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/widgets.dart';
 
 /// The family every Sunrise style is set in (bundled, see pubspec).
 const String kSunriseFont = 'DMSans';
@@ -69,6 +68,10 @@ abstract final class SunriseMotion {
 
   static const Curve emphasized = Cubic(0.2, 0, 0, 1);
   static const Curve standard = Curves.easeOutCubic;
+
+  /// [duration], or nothing at all when the phone asks for less motion.
+  static Duration of(BuildContext context, Duration duration) =>
+      MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
 }
 
 /// The Sunrise type scale. Colourless: apply a token colour at the use site.
