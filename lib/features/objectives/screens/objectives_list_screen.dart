@@ -43,14 +43,14 @@ class _ObjectivesListScreenState extends ConsumerState<ObjectivesListScreen> {
               : L10n.of(context).settingsGoals,
         ),
         actions: [
-          IconButton(
+          SunriseIconButton(
             tooltip: _showArchived
                 ? L10n.of(context).budgetShowActive
                 : L10n.of(context).budgetShowArchived,
-            icon: Icon(
-              _showArchived ? Icons.inbox_outlined : Icons.archive_outlined,
-            ),
-            onPressed: () => setState(() => _showArchived = !_showArchived),
+            icon: _showArchived
+                ? Symbols.inbox_rounded
+                : Symbols.archive_rounded,
+            onTap: () => setState(() => _showArchived = !_showArchived),
           ),
         ],
       ),
@@ -134,7 +134,7 @@ class _ObjectivesListScreenState extends ConsumerState<ObjectivesListScreen> {
           children: [
             const SizedBox(height: 12),
             ListTile(
-              leading: const Icon(Icons.edit_outlined),
+              leading: const Icon(Symbols.edit_rounded),
               title: Text(L10n.of(context).actionEdit),
               onTap: () => Navigator.pop(context, 'edit'),
             ),
@@ -153,7 +153,7 @@ class _ObjectivesListScreenState extends ConsumerState<ObjectivesListScreen> {
               leading: Icon(
                 objective.isArchived
                     ? Icons.unarchive_outlined
-                    : Icons.archive_outlined,
+                    : Symbols.archive_rounded,
               ),
               title: Text(
                 objective.isArchived

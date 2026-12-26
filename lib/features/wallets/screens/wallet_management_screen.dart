@@ -375,7 +375,10 @@ class _FeaturedWalletCard extends ConsumerWidget {
       onTap: onTap,
       onLongPress: onLongPress,
       child: GradientCard(
-        height: 176,
+        // Grows with the reader's text size, so the words still fit.
+        height:
+            176 +
+            110 * (MediaQuery.textScalerOf(context).scale(1) - 1).clamp(0, 2),
         radius: SunriseRadius.hero,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

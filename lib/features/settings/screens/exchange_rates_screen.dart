@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:the_accountant/core/providers/currency_provider.dart';
@@ -46,10 +46,10 @@ class _ExchangeRatesScreenState extends ConsumerState<ExchangeRatesScreen> {
             style: AppTypography.titleLarge,
           ),
           actions: [
-            IconButton(
-              icon: const Icon(Icons.refresh),
+            SunriseIconButton(
+              icon: Symbols.refresh_rounded,
               tooltip: L10n.of(context).settingsRefreshRates,
-              onPressed: currencyState.isLoading
+              onTap: currencyState.isLoading
                   ? null
                   : () => ref.read(currencyProvider.notifier).refreshRates(),
             ),
@@ -408,7 +408,7 @@ class _ExchangeRateTile extends StatelessWidget {
               ),
               AppSpacing.gapHSm,
               IconButton(
-                icon: const Icon(Icons.edit_outlined),
+                icon: const Icon(Symbols.edit_rounded),
                 color: AppColors.textSecondary,
                 onPressed: onEditRate,
                 tooltip: L10n.of(context).settingsSetCustomRate,

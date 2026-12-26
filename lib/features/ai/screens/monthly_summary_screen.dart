@@ -172,10 +172,8 @@ class _Totals extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            l10n.summarySpent.toUpperCase(),
-            style: SunriseType.overline.copyWith(
-              color: c.onHero.withValues(alpha: .8),
-            ),
+            l10n.summarySpent,
+            style: SunriseType.label.copyWith(color: c.onHero, fontSize: 14),
           ),
           const SizedBox(height: 4),
           Sensitive(
@@ -184,7 +182,7 @@ class _Totals extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 _money(spent, currency),
-                style: SunriseType.amountHero.copyWith(color: c.onHero),
+                style: SunriseType.balance.copyWith(color: c.onHero),
               ),
             ),
           ),
@@ -194,23 +192,19 @@ class _Totals extends StatelessWidget {
             runSpacing: 8,
             children: [
               Sensitive(
-                child: SunrisePill(
+                child: HeroTag(
                   icon: Symbols.south_west_rounded,
                   label: l10n.summaryEarned(_money(income, currency)),
-                  color: c.onHero,
-                  background: c.onHero.withValues(alpha: .22),
                 ),
               ),
               if (change != null)
-                SunrisePill(
+                HeroTag(
                   icon: change <= 0
                       ? Symbols.trending_down_rounded
                       : Symbols.trending_up_rounded,
                   label: change <= 0
                       ? l10n.summaryLessThanLast(change.abs().round())
                       : l10n.summaryMoreThanLast(change.round()),
-                  color: c.onHero,
-                  background: c.onHero.withValues(alpha: .22),
                 ),
             ],
           ),

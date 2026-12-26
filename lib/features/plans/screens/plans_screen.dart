@@ -25,11 +25,11 @@ class PlansScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.plansTitle),
         actions: [
-          IconButton(
+          SunriseIconButton(
             key: const Key('plans_new'),
-            icon: const Icon(Icons.add),
+            icon: Symbols.add_rounded,
             tooltip: l10n.planNew,
-            onPressed: () => startNewPlan(context),
+            onTap: () => startNewPlan(context),
           ),
         ],
       ),

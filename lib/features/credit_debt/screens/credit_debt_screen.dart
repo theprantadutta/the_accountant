@@ -56,20 +56,21 @@ class _CreditDebtScreenState extends ConsumerState<CreditDebtScreen> {
         actions: [
           // What friends owe from a shared bill lands here, so this is
           // where people come looking to record one.
-          IconButton(
+          SunriseIconButton(
             key: const Key('credit_debt_split'),
-            icon: const Icon(Symbols.call_split_rounded),
+            icon: Symbols.call_split_rounded,
             tooltip: l10n.splitTitle,
-            onPressed: () => Navigator.of(
+            onTap: () => Navigator.of(
               context,
             ).push(MaterialPageRoute(builder: (_) => const SplitBillScreen())),
           ),
-          IconButton(
-            icon: Icon(
-              _showOnlyUnpaid ? Icons.filter_alt : Icons.filter_alt_outlined,
-              color: _showOnlyUnpaid ? context.sunrise.accent : null,
-            ),
-            onPressed: () => setState(() => _showOnlyUnpaid = !_showOnlyUnpaid),
+          const SizedBox(width: 8),
+          SunriseIconButton(
+            icon: _showOnlyUnpaid
+                ? Icons.filter_alt
+                : Icons.filter_alt_outlined,
+            foreground: _showOnlyUnpaid ? context.sunrise.accent : null,
+            onTap: () => setState(() => _showOnlyUnpaid = !_showOnlyUnpaid),
             tooltip: _showOnlyUnpaid
                 ? l10n.creditShowAll
                 : l10n.creditShowUnpaid,

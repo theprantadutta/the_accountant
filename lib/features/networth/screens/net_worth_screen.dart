@@ -36,11 +36,11 @@ class NetWorthScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.todayNetWorth),
         actions: [
-          IconButton(
+          SunriseIconButton(
             key: const Key('net_worth_add_asset'),
-            icon: const Icon(Icons.add),
+            icon: Symbols.add_rounded,
             tooltip: l10n.assetNew,
-            onPressed: () => _addAsset(context),
+            onTap: () => _addAsset(context),
           ),
         ],
       ),
@@ -91,7 +91,6 @@ class _TotalCard extends ConsumerWidget {
         ? null
         : history.last.value - history[history.length - 2].value;
     return SunriseCard(
-      glass: true,
       radius: SunriseRadius.heroBig,
       padding: const EdgeInsets.all(SunriseSpace.hero),
       child: Column(
@@ -322,6 +321,11 @@ class _HistoryCardState extends ConsumerState<_HistoryCard> {
                 }
                 return SideTitleWidget(
                   meta: meta,
+                  // The last label would hang over the card's edge.
+                  fitInside: SideTitleFitInsideData.fromTitleMeta(
+                    meta,
+                    distanceFromEdge: 0,
+                  ),
                   child: Text(
                     month.format(points[i].month),
                     style: SunriseType.caption.copyWith(color: c.subtle),

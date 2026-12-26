@@ -63,7 +63,6 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final c = context.sunrise;
     final settingsState = ref.watch(settingsProvider);
     final privacy = ref.watch(privacyProvider);
 
@@ -78,8 +77,6 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
             SettingsRow.toggle(
               key: const Key('privacy_hide_amounts'),
               icon: Symbols.visibility_off_rounded,
-              iconColor: c.accent,
-              iconBackground: c.tintOrange,
               title: l10n.privacyHideTitle,
               subtitle: l10n.privacyHideSub,
               value: privacy.hideAmounts,
@@ -88,8 +85,6 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
             SettingsRow(
               key: const Key('privacy_start'),
               icon: Symbols.lock_clock_rounded,
-              iconColor: c.accent,
-              iconBackground: c.tintOrange,
               title: l10n.privacyStartTitle,
               value: privacyStartLabel(privacy.start, l10n),
               onTap: () => choosePrivacyStart(context, ref),
@@ -97,8 +92,6 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
             SettingsRow.toggle(
               key: const Key('privacy_tap_to_reveal'),
               icon: Symbols.touch_app_rounded,
-              iconColor: c.accent,
-              iconBackground: c.tintOrange,
               title: l10n.privacyTapTitle,
               subtitle: l10n.privacyTapSub,
               value: privacy.tapToReveal,
@@ -114,8 +107,6 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
             SettingsRow(
               key: const Key('privacy_passphrase'),
               icon: Symbols.key_rounded,
-              iconColor: c.positive,
-              iconBackground: c.tintGreen,
               title: l10n.ppTitle,
               value: ref
                   .watch(keyStatusProvider)
@@ -138,8 +129,6 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
           children: [
             SettingsRow.toggle(
               icon: Symbols.fingerprint_rounded,
-              iconColor: c.accent,
-              iconBackground: c.tintOrange,
               title: l10n.settingsBiometricLock,
               subtitle: l10n.settingsUseFingerprintOrFaceTo,
               value: settingsState.biometricLockEnabled,
@@ -167,16 +156,12 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
             if (settingsState.biometricLockEnabled)
               SettingsRow(
                 icon: Symbols.timer_rounded,
-                iconColor: const Color(0xFFD97706),
-                iconBackground: c.tintAmber,
                 title: l10n.settingsAutoLock,
                 value: _getAutoLockLabel(settingsState.autoLockTimeoutMinutes),
                 onTap: _showAutoLockPicker,
               ),
             SettingsRow(
               icon: Symbols.password_rounded,
-              iconColor: const Color(0xFF0284C7),
-              iconBackground: c.tintSky,
               title: _hasPassword == false
                   ? L10n.of(context).settingsSetPassword
                   : L10n.of(context).settingsChangePassword,
@@ -209,8 +194,6 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
           children: [
             SettingsRow(
               icon: Symbols.cached_rounded,
-              iconColor: const Color(0xFFD97706),
-              iconBackground: c.tintAmber,
               title: l10n.settingsClearCache,
               subtitle: l10n.settingsClearCachedDataAndForce,
               enabled: !_isClearingCache,
@@ -218,24 +201,18 @@ class _PrivacySecurityScreenState extends ConsumerState<PrivacySecurityScreen> {
             ),
             SettingsRow(
               icon: Symbols.shield_lock_rounded,
-              iconColor: c.positive,
-              iconBackground: c.tintGreen,
               title: l10n.settingsPrivacyPolicy,
               trailing: SettingsTrailing.external,
               onTap: _openPrivacyPolicy,
             ),
             SettingsRow(
               icon: Symbols.description_rounded,
-              iconColor: const Color(0xFF7C3AED),
-              iconBackground: c.tintViolet,
               title: l10n.settingsTermsOfService,
               trailing: SettingsTrailing.external,
               onTap: _openTermsOfService,
             ),
             SettingsRow(
               icon: Symbols.receipt_long_rounded,
-              iconColor: const Color(0xFF0284C7),
-              iconBackground: c.tintSky,
               title: l10n.settingsRefundPolicy,
               trailing: SettingsTrailing.external,
               onTap: _openRefundPolicy,

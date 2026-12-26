@@ -61,10 +61,7 @@ class _UpcomingTransactionsScreenState
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: Text(
-            L10n.of(context).txUpcomingOverdue,
-            style: AppTypography.headlineSmall,
-          ),
+          title: Text(L10n.of(context).txUpcomingOverdue),
           leading: IconButton(
             tooltip: MaterialLocalizations.of(context).backButtonTooltip,
             icon: const BackButtonIcon(),

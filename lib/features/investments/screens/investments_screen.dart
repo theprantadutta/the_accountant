@@ -27,11 +27,11 @@ class InvestmentsScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.investmentsTitle),
         actions: [
-          IconButton(
+          SunriseIconButton(
             key: const Key('investments_new'),
-            icon: const Icon(Icons.add),
+            icon: Symbols.add_rounded,
             tooltip: l10n.investmentNew,
-            onPressed: add,
+            onTap: add,
           ),
         ],
       ),

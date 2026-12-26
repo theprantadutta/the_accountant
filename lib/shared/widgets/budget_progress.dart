@@ -115,12 +115,13 @@ class BudgetProgressCard extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                Flexible(
+                Expanded(
                   child: SensitiveText(
                     isOver
                         ? l10n.budgetAmountOver(left)
                         : l10n.budgetAmountLeft(left),
                     amounts: [left],
+                    textAlign: TextAlign.end,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: SunriseType.label.copyWith(

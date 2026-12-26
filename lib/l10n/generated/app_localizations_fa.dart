@@ -1904,12 +1904,6 @@ class L10nFa extends L10n {
   }
 
   @override
-  String get budgetPeriodEnded => 'دوره تمام شد';
-
-  @override
-  String get budgetPaceOver => 'بیش از حد';
-
-  @override
   String budgetDaysLeft(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -2654,9 +2648,6 @@ class L10nFa extends L10n {
 
   @override
   String get morePremiumActive => 'Premium فعال است';
-
-  @override
-  String get morePremiumThanks => 'از حمایت شما از The Accountant سپاسگزاریم';
 
   @override
   String get sectionPreferences => 'ترجیحات';

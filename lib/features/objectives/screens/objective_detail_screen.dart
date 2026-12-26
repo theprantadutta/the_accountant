@@ -1,6 +1,5 @@
-import 'package:the_accountant/core/themes/sunrise/sunrise_colors.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
 import 'package:the_accountant/shared/widgets/registry_icon.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,20 +67,21 @@ class ObjectiveDetailScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(objective.name),
         actions: [
-          IconButton(
+          SunriseIconButton(
             tooltip: L10n.of(context).actionEdit,
-            icon: const Icon(Icons.edit_outlined),
-            onPressed: () => Navigator.push(
+            icon: Symbols.edit_rounded,
+            onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (_) => AddObjectiveScreen(objective: objective),
               ),
             ),
           ),
-          IconButton(
+          const SizedBox(width: 8),
+          SunriseIconButton(
             tooltip: L10n.of(context).actionDelete,
-            icon: const Icon(Icons.delete_outline),
-            onPressed: () => _delete(context, ref, objective),
+            icon: Symbols.delete_rounded,
+            onTap: () => _delete(context, ref, objective),
           ),
         ],
       ),

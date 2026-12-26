@@ -62,7 +62,7 @@ extension NetWorthPartLabels on NetWorthPart {
   };
 
   Color get color => switch (this) {
-    NetWorthPart.cash => const Color(0xFFEA580C),
+    NetWorthPart.cash => const Color(0xFF3E8F77),
     NetWorthPart.cards => const Color(0xFF7C3AED),
     NetWorthPart.deposits => const Color(0xFF0EA5E9),
     NetWorthPart.investments => const Color(0xFF2563EB),

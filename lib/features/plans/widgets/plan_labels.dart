@@ -40,7 +40,7 @@ extension PlanKindLabels on PlanKind {
   };
 
   Color get color => switch (this) {
-    PlanKind.emi => const Color(0xFFF97316),
+    PlanKind.emi => const Color(0xFF4F7BD9),
     PlanKind.loan => const Color(0xFFE11D48),
     PlanKind.dps => const Color(0xFF0EA5E9),
     PlanKind.fdr => const Color(0xFF10B981),

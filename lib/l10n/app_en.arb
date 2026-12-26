@@ -840,8 +840,6 @@
       }
     }
   },
-  "budgetPeriodEnded": "Period ended",
-  "budgetPaceOver": "Over",
   "budgetDaysLeft": "{days, plural, =1{1 day left} other{{days} days left}}",
   "@budgetDaysLeft": {
     "placeholders": {
@@ -1235,7 +1233,6 @@
   "moreGoPremiumBody": "AI assistant, cloud sync, themes",
   "moreUnlock": "Unlock",
   "morePremiumActive": "Premium is active",
-  "morePremiumThanks": "Thanks for supporting The Accountant",
   "sectionPreferences": "PREFERENCES",
   "sectionTools": "MONEY TOOLS",
   "moreAiAssistant": "AI assistant",

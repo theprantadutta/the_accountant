@@ -1913,12 +1913,6 @@ class L10nSw extends L10n {
   }
 
   @override
-  String get budgetPeriodEnded => 'Kipindi kimeisha';
-
-  @override
-  String get budgetPaceOver => 'Umezidi';
-
-  @override
   String budgetDaysLeft(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -2668,9 +2662,6 @@ class L10nSw extends L10n {
 
   @override
   String get morePremiumActive => 'Premium inatumika';
-
-  @override
-  String get morePremiumThanks => 'Asante kwa kuiunga mkono The Accountant';
 
   @override
   String get sectionPreferences => 'MAPENDELEO';

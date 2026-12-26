@@ -641,8 +641,6 @@ class _AddWalletFormState extends ConsumerState<AddWalletForm> {
               ),
               SettingsRow.toggle(
                 icon: Symbols.star_rounded,
-                iconColor: const Color(0xFFD97706),
-                iconBackground: c.tintAmber,
                 title: l10n.walletSetAsDefault,
                 subtitle: l10n.walletUseThisWalletForNew,
                 value: _isDefault,

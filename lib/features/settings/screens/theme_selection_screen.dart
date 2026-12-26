@@ -342,26 +342,33 @@ class _PaletteChoice extends StatelessWidget {
             children: [
               AlpinePeak(accent: accent, night: night),
               const SizedBox(width: 9),
-              Flexible(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: SunriseType.rowTitle.copyWith(
-                    color: c.ink,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
+              // One flexible block: a spacer beside it took half the room and cut
+              // the longer names short.
+              Expanded(
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: SunriseType.rowTitle.copyWith(
+                          color: c.ink,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    if (isDefault) ...[
+                      const SizedBox(width: 6),
+                      Text(
+                        defaultLabel,
+                        style: SunriseType.caption.copyWith(color: c.muted),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              if (isDefault) ...[
-                const SizedBox(width: 6),
-                Text(
-                  defaultLabel,
-                  style: SunriseType.caption.copyWith(color: c.muted),
-                ),
-              ],
-              const Spacer(),
               AnimatedSwitcher(
                 duration: SunriseMotion.tab,
                 transitionBuilder: (child, a) => FadeTransition(

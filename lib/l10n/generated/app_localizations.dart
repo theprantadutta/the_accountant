@@ -3516,18 +3516,6 @@ abstract class L10n {
   /// **'{amount} over'**
   String budgetAmountOver(String amount);
 
-  /// No description provided for @budgetPeriodEnded.
-  ///
-  /// In en, this message translates to:
-  /// **'Period ended'**
-  String get budgetPeriodEnded;
-
-  /// No description provided for @budgetPaceOver.
-  ///
-  /// In en, this message translates to:
-  /// **'Over'**
-  String get budgetPaceOver;
-
   /// No description provided for @budgetDaysLeft.
   ///
   /// In en, this message translates to:
@@ -4853,12 +4841,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Premium is active'**
   String get morePremiumActive;
-
-  /// No description provided for @morePremiumThanks.
-  ///
-  /// In en, this message translates to:
-  /// **'Thanks for supporting The Accountant'**
-  String get morePremiumThanks;
 
   /// No description provided for @sectionPreferences.
   ///

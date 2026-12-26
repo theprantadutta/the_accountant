@@ -1,7 +1,6 @@
-import 'package:the_accountant/core/themes/sunrise/sunrise_colors.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:the_accountant/core/providers/currency_provider.dart';
@@ -62,10 +61,10 @@ class _BudgetDetailScreenState extends ConsumerState<BudgetDetailScreen> {
       appBar: AppBar(
         title: Text(budget.name),
         actions: [
-          IconButton(
+          SunriseIconButton(
             tooltip: L10n.of(context).actionEdit,
-            icon: const Icon(Icons.edit_outlined),
-            onPressed: () => Navigator.push(
+            icon: Symbols.edit_rounded,
+            onTap: () => Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (_) => AddBudgetScreen(budget: budget),
@@ -666,7 +665,7 @@ class _CategoryCaps extends ConsumerWidget {
                   ),
                   TextButton.icon(
                     onPressed: () => _addCap(context, ref),
-                    icon: const Icon(Icons.add, size: 18),
+                    icon: const Icon(Symbols.add_rounded, size: 18),
                     label: Text(L10n.of(context).actionAdd),
                   ),
                 ],

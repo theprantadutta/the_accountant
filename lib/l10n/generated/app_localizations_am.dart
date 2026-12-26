@@ -1859,12 +1859,6 @@ class L10nAm extends L10n {
   }
 
   @override
-  String get budgetPeriodEnded => 'ጊዜው አብቅቷል';
-
-  @override
-  String get budgetPaceOver => 'በልጧል';
-
-  @override
   String budgetDaysLeft(int days) {
     String _temp0 = intl.Intl.pluralLogic(
       days,
@@ -2592,9 +2586,6 @@ class L10nAm extends L10n {
 
   @override
   String get morePremiumActive => 'Premium ንቁ ነው';
-
-  @override
-  String get morePremiumThanks => 'The Accountant ን ስለደገፉ እናመሰግናለን';
 
   @override
   String get sectionPreferences => 'ምርጫዎች';

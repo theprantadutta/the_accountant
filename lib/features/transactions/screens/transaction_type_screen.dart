@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_page.dart';
+import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -760,14 +760,12 @@ class _TransactionTypeScreenState extends ConsumerState<TransactionTypeScreen> {
             onPressed: () => Navigator.pop(context),
           ),
           actions: [
-            IconButton(
-              icon: Icon(
-                Icons.filter_list,
-                color: _filterCategory != null
-                    ? _accentColor
-                    : AppColors.textPrimary,
-              ),
-              onPressed: () => _showFilterOptions(context),
+            SunriseIconButton(
+              icon: Symbols.filter_list_rounded,
+              foreground: _filterCategory != null
+                  ? _accentColor
+                  : AppColors.textPrimary,
+              onTap: () => _showFilterOptions(context),
             ),
           ],
         ),

@@ -493,8 +493,6 @@ class _InsightsCard extends StatelessWidget {
         ),
         SettingsRow(
           icon: Symbols.auto_awesome_rounded,
-          iconColor: const Color(0xFF7C3AED),
-          iconBackground: c.tintViolet,
           title: l10n.statsAskCoach,
           onTap: onCoach,
         ),

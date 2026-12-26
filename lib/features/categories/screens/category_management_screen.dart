@@ -59,10 +59,10 @@ class CategoryManagementScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.settingsCategories),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.add),
+          SunriseIconButton(
+            icon: Symbols.add_rounded,
             tooltip: l10n.actionAdd,
-            onPressed: () => _openForm(context),
+            onTap: () => _openForm(context),
           ),
         ],
       ),
