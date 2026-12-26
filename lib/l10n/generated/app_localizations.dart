@@ -404,12 +404,6 @@ abstract class L10n {
   /// **'Put back something removed in the last thirty days'**
   String get settingsRecentlyDeletedSubtitle;
 
-  /// No description provided for @themePremiumHeading.
-  ///
-  /// In en, this message translates to:
-  /// **'Premium Themes'**
-  String get themePremiumHeading;
-
   /// No description provided for @actionRetry.
   ///
   /// In en, this message translates to:
@@ -4206,29 +4200,11 @@ abstract class L10n {
   /// **'Sunrise Dark'**
   String get themeSunriseDark;
 
-  /// No description provided for @themeMatchSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'Match system'**
-  String get themeMatchSystem;
-
-  /// No description provided for @themeMatchSystemHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch between light and dark with your phone'**
-  String get themeMatchSystemHint;
-
   /// No description provided for @themeUnlockAll.
   ///
   /// In en, this message translates to:
   /// **'Unlock all themes'**
   String get themeUnlockAll;
-
-  /// No description provided for @themeProBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'PRO'**
-  String get themeProBadge;
 
   /// No description provided for @themeAccentSunrise.
   ///
@@ -4319,18 +4295,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Tap Add to record an expense, income or transfer.'**
   String get walkthroughAddBody;
-
-  /// No description provided for @walkthroughTransactionsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your transactions'**
-  String get walkthroughTransactionsTitle;
-
-  /// No description provided for @walkthroughTransactionsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Every transaction, month by month. Search and filter to find anything.'**
-  String get walkthroughTransactionsBody;
 
   /// No description provided for @walkthroughStatsTitle.
   ///
@@ -4470,12 +4434,6 @@ abstract class L10n {
   /// **'Tap Add to record your first one.'**
   String get todayNothingYetBody;
 
-  /// No description provided for @todayMoreWallets.
-  ///
-  /// In en, this message translates to:
-  /// **'+{count} more'**
-  String todayMoreWallets(int count);
-
   /// No description provided for @todayCoachTitle.
   ///
   /// In en, this message translates to:
@@ -4529,12 +4487,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Wallets'**
   String get walletsTitle;
-
-  /// No description provided for @walletsNew.
-  ///
-  /// In en, this message translates to:
-  /// **'New'**
-  String get walletsNew;
 
   /// No description provided for @walletsAddHint.
   ///
@@ -5940,35 +5892,11 @@ abstract class L10n {
   /// **'The coach couldn’t answer'**
   String get aiErrorTitle;
 
-  /// No description provided for @paywallTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Accountant Premium'**
-  String get paywallTitle;
-
-  /// No description provided for @paywallTagline.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything the app can do, for you.'**
-  String get paywallTagline;
-
-  /// No description provided for @paywallActiveTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Premium is active'**
-  String get paywallActiveTitle;
-
   /// No description provided for @paywallActiveTagline.
   ///
   /// In en, this message translates to:
   /// **'Thank you for your support!'**
   String get paywallActiveTagline;
-
-  /// No description provided for @paywallRestore.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore'**
-  String get paywallRestore;
 
   /// No description provided for @paywallProcessing.
   ///
@@ -6102,18 +6030,6 @@ abstract class L10n {
   /// **'once'**
   String get paywallOnce;
 
-  /// No description provided for @paywallBestValue.
-  ///
-  /// In en, this message translates to:
-  /// **'BEST VALUE'**
-  String get paywallBestValue;
-
-  /// No description provided for @paywallForever.
-  ///
-  /// In en, this message translates to:
-  /// **'FOREVER'**
-  String get paywallForever;
-
   /// No description provided for @paywallMonthlyDesc.
   ///
   /// In en, this message translates to:
@@ -6125,12 +6041,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Billed yearly'**
   String get paywallYearlyDesc;
-
-  /// No description provided for @paywallLifetimeDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Pay once, keep it forever'**
-  String get paywallLifetimeDesc;
 
   /// No description provided for @paywallTrial.
   ///
@@ -16196,6 +16106,90 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Preview of the theme on Today'**
   String get themeNetWorthPreview;
+
+  /// No description provided for @walkthroughWalletsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallets'**
+  String get walkthroughWalletsTitle;
+
+  /// No description provided for @walkthroughWalletsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every account and its balance, plus upcoming payments, goals and budgets.'**
+  String get walkthroughWalletsBody;
+
+  /// No description provided for @paywallHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'See where your money goes each month.'**
+  String get paywallHeadline;
+
+  /// No description provided for @paywallHeadlineMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium is yours.'**
+  String get paywallHeadlineMember;
+
+  /// No description provided for @paywallRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get paywallRestorePurchases;
+
+  /// No description provided for @paywallChoosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a plan'**
+  String get paywallChoosePlan;
+
+  /// No description provided for @paywallMonthlyEquivalent.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/mo billed yearly'**
+  String paywallMonthlyEquivalent(Object price);
+
+  /// No description provided for @paywallSavePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Save {percent}%'**
+  String paywallSavePercent(Object percent);
+
+  /// No description provided for @paywallWhatElse.
+  ///
+  /// In en, this message translates to:
+  /// **'What else is included?'**
+  String get paywallWhatElse;
+
+  /// No description provided for @paywallYourBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your benefits'**
+  String get paywallYourBenefits;
+
+  /// No description provided for @paywallFaqSaveQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How much does yearly save?'**
+  String get paywallFaqSaveQ;
+
+  /// No description provided for @paywallFaqSaveA.
+  ///
+  /// In en, this message translates to:
+  /// **'Twelve monthly payments come to {monthlyTotal}. The yearly plan is {yearly}, so you keep {saved} over a year.'**
+  String paywallFaqSaveA(Object monthlyTotal, Object saved, Object yearly);
+
+  /// No description provided for @paywallFaqCancelQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I cancel anytime?'**
+  String get paywallFaqCancelQ;
+
+  /// No description provided for @paywallFaqCancelA.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Turn off renewal in your app store’s subscription settings, and you keep access until the period you paid for ends. Lifetime access never renews.'**
+  String get paywallFaqCancelA;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

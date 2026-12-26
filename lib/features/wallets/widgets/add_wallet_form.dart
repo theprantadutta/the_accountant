@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:the_accountant/core/themes/app_colors.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:the_accountant/shared/widgets/neo_text_field.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
@@ -697,7 +698,6 @@ class _WalletPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.sunrise;
     final deep = Color.lerp(color, Colors.black, .35)!;
     return AnimatedContainer(
       duration: SunriseMotion.theme,
@@ -725,10 +725,10 @@ class _WalletPreview extends StatelessWidget {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: c.onFill.withValues(alpha: .2),
+              color: AppColors.onWallet.withValues(alpha: .2),
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Icon(icon, color: c.onFill, size: 28),
+            child: Icon(icon, color: AppColors.onWallet, size: 28),
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -740,21 +740,28 @@ class _WalletPreview extends StatelessWidget {
                   name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: SunriseType.section.copyWith(color: c.onFill),
+                  style: SunriseType.section.copyWith(
+                    color: AppColors.onWallet,
+                  ),
                 ),
                 Text(
                   subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: SunriseType.label.copyWith(
-                    color: c.onFill.withValues(alpha: .85),
+                    color: AppColors.onWallet.withValues(alpha: .85),
                   ),
                 ),
               ],
             ),
           ),
           if (isDefault)
-            Icon(Symbols.star_rounded, fill: 1, color: c.onFill, size: 22),
+            Icon(
+              Symbols.star_rounded,
+              fill: 1,
+              color: AppColors.onWallet,
+              size: 22,
+            ),
         ],
       ),
     );
@@ -796,7 +803,7 @@ class _IconGrid extends StatelessWidget {
               child: Icon(
                 entry.value,
                 size: 26,
-                color: entry.key == selectedIcon ? c.onFill : color,
+                color: entry.key == selectedIcon ? AppColors.onWallet : color,
               ),
             ),
           ),
@@ -841,7 +848,11 @@ class _ColorGrid extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: hex.toUpperCase() == selectedColor.toUpperCase()
-                    ? Icon(Symbols.check_rounded, color: c.onFill, size: 20)
+                    ? Icon(
+                        Symbols.check_rounded,
+                        color: AppColors.onWallet,
+                        size: 20,
+                      )
                     : null,
               ),
             ),

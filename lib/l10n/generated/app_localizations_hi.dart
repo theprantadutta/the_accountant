@@ -159,9 +159,6 @@ class L10nHi extends L10n {
       'पिछले तीस दिनों में हटाई गई चीज़ वापस लाएँ';
 
   @override
-  String get themePremiumHeading => 'Premium थीम';
-
-  @override
   String get actionRetry => 'फिर से कोशिश करें';
 
   @override
@@ -2287,16 +2284,7 @@ class L10nHi extends L10n {
   String get themeSunriseDark => 'सनराइज़ डार्क';
 
   @override
-  String get themeMatchSystem => 'सिस्टम के अनुसार';
-
-  @override
-  String get themeMatchSystemHint => 'फ़ोन के साथ लाइट और डार्क बदले';
-
-  @override
   String get themeUnlockAll => 'सभी थीम अनलॉक करें';
-
-  @override
-  String get themeProBadge => 'PRO';
 
   @override
   String get themeAccentSunrise => 'सनराइज़';
@@ -2346,13 +2334,6 @@ class L10nHi extends L10n {
   @override
   String get walkthroughAddBody =>
       'ख़र्च, आय या ट्रांसफ़र दर्ज करने के लिए \'जोड़ें\' दबाएँ।';
-
-  @override
-  String get walkthroughTransactionsTitle => 'आपके लेन-देन';
-
-  @override
-  String get walkthroughTransactionsBody =>
-      'हर लेन-देन, महीने-दर-महीने। कुछ भी ढूँढने के लिए खोजें और फ़िल्टर करें।';
 
   @override
   String get walkthroughStatsTitle => 'देखें पैसा कहाँ जाता है';
@@ -2436,11 +2417,6 @@ class L10nHi extends L10n {
       'अपना पहला लेन-देन दर्ज करने के लिए \'जोड़ें\' दबाएँ।';
 
   @override
-  String todayMoreWallets(int count) {
-    return '+$count और';
-  }
-
-  @override
   String get todayCoachTitle => 'अपने मनी कोच से पूछें';
 
   @override
@@ -2466,9 +2442,6 @@ class L10nHi extends L10n {
 
   @override
   String get walletsTitle => 'वॉलेट';
-
-  @override
-  String get walletsNew => 'नया';
 
   @override
   String get walletsAddHint => 'बैंक, नकद, बचत जोड़ें…';
@@ -3323,19 +3296,7 @@ class L10nHi extends L10n {
   String get aiErrorTitle => 'कोच जवाब नहीं दे सका';
 
   @override
-  String get paywallTitle => 'Accountant Premium';
-
-  @override
-  String get paywallTagline => 'ऐप जो कुछ कर सकता है, सब आपके लिए।';
-
-  @override
-  String get paywallActiveTitle => 'Premium सक्रिय है';
-
-  @override
   String get paywallActiveTagline => 'आपके साथ के लिए धन्यवाद!';
-
-  @override
-  String get paywallRestore => 'रिस्टोर करें';
 
   @override
   String get paywallProcessing => 'प्रोसेस हो रहा है…';
@@ -3408,19 +3369,10 @@ class L10nHi extends L10n {
   String get paywallOnce => 'एक बार';
 
   @override
-  String get paywallBestValue => 'सबसे फ़ायदेमंद';
-
-  @override
-  String get paywallForever => 'हमेशा के लिए';
-
-  @override
   String get paywallMonthlyDesc => 'हर महीने बिल';
 
   @override
   String get paywallYearlyDesc => 'हर साल बिल';
-
-  @override
-  String get paywallLifetimeDesc => 'एक बार चुकाएँ, हमेशा रखें';
 
   @override
   String paywallTrial(String trial, String rest) {
@@ -9826,4 +9778,54 @@ class L10nHi extends L10n {
 
   @override
   String get themeNetWorthPreview => 'आज स्क्रीन पर थीम का पूर्वावलोकन';
+
+  @override
+  String get walkthroughWalletsTitle => 'आपके वॉलेट';
+
+  @override
+  String get walkthroughWalletsBody =>
+      'हर खाता और उसका बैलेंस, साथ ही आने वाले भुगतान, लक्ष्य और बजट।';
+
+  @override
+  String get paywallHeadline => 'देखें हर महीने आपका पैसा कहाँ जाता है।';
+
+  @override
+  String get paywallHeadlineMember => 'प्रीमियम आपका है।';
+
+  @override
+  String get paywallRestorePurchases => 'ख़रीदारी बहाल करें';
+
+  @override
+  String get paywallChoosePlan => 'एक प्लान चुनें';
+
+  @override
+  String paywallMonthlyEquivalent(Object price) {
+    return '$price/माह, सालाना बिल';
+  }
+
+  @override
+  String paywallSavePercent(Object percent) {
+    return '$percent% बचत';
+  }
+
+  @override
+  String get paywallWhatElse => 'इसमें और क्या शामिल है?';
+
+  @override
+  String get paywallYourBenefits => 'आपके फ़ायदे';
+
+  @override
+  String get paywallFaqSaveQ => 'सालाना प्लान से कितनी बचत होती है?';
+
+  @override
+  String paywallFaqSaveA(Object monthlyTotal, Object saved, Object yearly) {
+    return 'बारह मासिक भुगतान $monthlyTotal होते हैं। सालाना प्लान $yearly का है, यानी साल में $saved की बचत।';
+  }
+
+  @override
+  String get paywallFaqCancelQ => 'क्या मैं कभी भी रद्द कर सकता/सकती हूँ?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'हाँ। अपने ऐप स्टोर की सब्सक्रिप्शन सेटिंग में नवीनीकरण बंद करें; भुगतान की गई अवधि ख़त्म होने तक एक्सेस बना रहेगा। लाइफ़टाइम कभी नवीनीकृत नहीं होता।';
 }

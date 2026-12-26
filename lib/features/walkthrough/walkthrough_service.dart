@@ -38,11 +38,11 @@ class WalkthroughService {
         description: l10n.walkthroughTodayBody,
       ),
       _WalkthroughStep(
-        key: keys['navTransactions']!,
+        key: keys['navWallets']!,
         align: ContentAlign.top,
-        icon: Symbols.receipt_long_rounded,
-        title: l10n.walkthroughTransactionsTitle,
-        description: l10n.walkthroughTransactionsBody,
+        icon: Symbols.account_balance_wallet_rounded,
+        title: l10n.walkthroughWalletsTitle,
+        description: l10n.walkthroughWalletsBody,
       ),
       _WalkthroughStep(
         key: keys['navStats']!,

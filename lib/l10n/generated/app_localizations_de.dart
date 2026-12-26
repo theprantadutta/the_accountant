@@ -159,9 +159,6 @@ class L10nDe extends L10n {
       'In den letzten dreißig Tagen Gelöschtes zurückholen';
 
   @override
-  String get themePremiumHeading => 'Premium-Designs';
-
-  @override
   String get actionRetry => 'Erneut versuchen';
 
   @override
@@ -2305,17 +2302,7 @@ class L10nDe extends L10n {
   String get themeSunriseDark => 'Sunrise Dunkel';
 
   @override
-  String get themeMatchSystem => 'Wie System';
-
-  @override
-  String get themeMatchSystemHint =>
-      'Mit deinem Handy zwischen hell und dunkel wechseln';
-
-  @override
   String get themeUnlockAll => 'Alle Designs freischalten';
-
-  @override
-  String get themeProBadge => 'PRO';
 
   @override
   String get themeAccentSunrise => 'Sonnenaufgang';
@@ -2365,13 +2352,6 @@ class L10nDe extends L10n {
   @override
   String get walkthroughAddBody =>
       'Tippe auf Neu, um eine Ausgabe, Einnahme oder Umbuchung zu erfassen.';
-
-  @override
-  String get walkthroughTransactionsTitle => 'Deine Buchungen';
-
-  @override
-  String get walkthroughTransactionsBody =>
-      'Jede Buchung, Monat für Monat. Suche und filtere, um alles zu finden.';
 
   @override
   String get walkthroughStatsTitle => 'Sieh, wohin es geht';
@@ -2454,11 +2434,6 @@ class L10nDe extends L10n {
   String get todayNothingYetBody => 'Tippe auf Neu, um die erste zu erfassen.';
 
   @override
-  String todayMoreWallets(int count) {
-    return '+$count weitere';
-  }
-
-  @override
   String get todayCoachTitle => 'Frag deinen Finanzcoach';
 
   @override
@@ -2485,9 +2460,6 @@ class L10nDe extends L10n {
 
   @override
   String get walletsTitle => 'Konten';
-
-  @override
-  String get walletsNew => 'Neu';
 
   @override
   String get walletsAddHint => 'Bank, Bargeld, Sparkonto hinzufügen…';
@@ -3346,19 +3318,7 @@ class L10nDe extends L10n {
   String get aiErrorTitle => 'Der Coach konnte nicht antworten';
 
   @override
-  String get paywallTitle => 'Accountant Premium';
-
-  @override
-  String get paywallTagline => 'Alles, was die App kann – für dich.';
-
-  @override
-  String get paywallActiveTitle => 'Premium ist aktiv';
-
-  @override
   String get paywallActiveTagline => 'Danke für deine Unterstützung!';
-
-  @override
-  String get paywallRestore => 'Wiederherstellen';
 
   @override
   String get paywallProcessing => 'Wird verarbeitet…';
@@ -3431,19 +3391,10 @@ class L10nDe extends L10n {
   String get paywallOnce => 'einmalig';
 
   @override
-  String get paywallBestValue => 'BESTER WERT';
-
-  @override
-  String get paywallForever => 'FÜR IMMER';
-
-  @override
   String get paywallMonthlyDesc => 'Monatliche Abrechnung';
 
   @override
   String get paywallYearlyDesc => 'Jährliche Abrechnung';
-
-  @override
-  String get paywallLifetimeDesc => 'Einmal zahlen, für immer behalten';
 
   @override
   String paywallTrial(String trial, String rest) {
@@ -9934,4 +9885,54 @@ class L10nDe extends L10n {
 
   @override
   String get themeNetWorthPreview => 'Vorschau des Themas auf Heute';
+
+  @override
+  String get walkthroughWalletsTitle => 'Deine Konten';
+
+  @override
+  String get walkthroughWalletsBody =>
+      'Alle Konten mit Kontostand, dazu anstehende Zahlungen, Ziele und Budgets.';
+
+  @override
+  String get paywallHeadline => 'Sieh, wohin dein Geld jeden Monat geht.';
+
+  @override
+  String get paywallHeadlineMember => 'Premium gehört dir.';
+
+  @override
+  String get paywallRestorePurchases => 'Käufe wiederherstellen';
+
+  @override
+  String get paywallChoosePlan => 'Wähle einen Tarif';
+
+  @override
+  String paywallMonthlyEquivalent(Object price) {
+    return '$price/Monat, jährlich abgerechnet';
+  }
+
+  @override
+  String paywallSavePercent(Object percent) {
+    return '$percent % sparen';
+  }
+
+  @override
+  String get paywallWhatElse => 'Was ist noch enthalten?';
+
+  @override
+  String get paywallYourBenefits => 'Deine Vorteile';
+
+  @override
+  String get paywallFaqSaveQ => 'Wie viel spart der Jahrestarif?';
+
+  @override
+  String paywallFaqSaveA(Object monthlyTotal, Object saved, Object yearly) {
+    return 'Zwölf Monatszahlungen ergeben $monthlyTotal. Der Jahrestarif kostet $yearly, du sparst also $saved im Jahr.';
+  }
+
+  @override
+  String get paywallFaqCancelQ => 'Kann ich jederzeit kündigen?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Ja. Schalte die Verlängerung in den Abo-Einstellungen deines App-Stores aus; der Zugang bleibt bis zum Ende des bezahlten Zeitraums. Lebenslanger Zugang verlängert sich nie.';
 }

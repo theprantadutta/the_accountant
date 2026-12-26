@@ -234,33 +234,10 @@ class _WalletManagementScreenState
     featured ??= wallets.where((w) => !w.isArchived).firstOrNull;
     final others = wallets.where((w) => w.id != featured?.id).toList();
 
-    final newButton = Pressable(
+    final newButton = SunriseIconButton(
+      icon: Symbols.add_rounded,
+      tooltip: l10n.walletAddAccount,
       onTap: _showAddWalletSheet,
-      haptic: true,
-      semanticLabel: l10n.walletAddAccount,
-      child: Container(
-        height: 40,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: BoxDecoration(
-          color: c.chipActiveBg,
-          borderRadius: BorderRadius.circular(SunriseRadius.chip),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Symbols.add_rounded, color: c.chipActiveFg, size: 20),
-            const SizedBox(width: 6),
-            Text(
-              l10n.walletsNew,
-              style: SunriseType.label.copyWith(
-                color: c.chipActiveFg,
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-      ),
     );
 
     final content = <Widget>[
@@ -412,22 +389,24 @@ class _FeaturedWalletCard extends ConsumerWidget {
                     wallet.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: SunriseType.section.copyWith(color: Colors.white),
+                    style: SunriseType.section.copyWith(
+                      color: context.sunrise.onHero,
+                    ),
                   ),
                 ),
                 if (wallet.isDefault)
                   SunrisePill(
                     label: l10n.payDefault,
-                    color: Colors.white,
-                    background: Colors.white.withValues(alpha: .24),
+                    color: context.sunrise.onHero,
+                    background: context.sunrise.onHero.withValues(alpha: .24),
                   ),
               ],
             ),
-            const Spacer(),
+            Spacer(),
             Text(
               isCard ? l10n.walletOutstanding : l10n.walletBalance,
               style: SunriseType.label.copyWith(
-                color: Colors.white.withValues(alpha: .85),
+                color: context.sunrise.onHero.withValues(alpha: .85),
                 fontSize: 14,
               ),
             ),
@@ -452,7 +431,7 @@ class _FeaturedWalletCard extends ConsumerWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: SunriseType.caption.copyWith(
-                  color: context.sunrise.onFill.withValues(alpha: .85),
+                  color: context.sunrise.onHero.withValues(alpha: .85),
                 ),
               ),
             ],
@@ -479,29 +458,49 @@ class _ReorderableWallets extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ReorderableListView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      buildDefaultDragHandles: false,
-      itemCount: wallets.length,
-      proxyDecorator: (child, _, _) =>
-          Material(type: MaterialType.transparency, child: child),
-      onReorderItem: (oldIndex, newIndex) {
-        final ids = wallets.map((w) => w.id).toList();
-        final moved = ids.removeAt(oldIndex);
-        ids.insert(newIndex, moved);
-        HapticFeedback.mediumImpact();
-        onReorder(ids);
-      },
-      itemBuilder: (context, i) => Padding(
-        key: ValueKey(wallets[i].id),
-        padding: EdgeInsets.only(top: i == 0 ? 0 : SunriseSpace.gap),
-        child: ReorderableDelayedDragStartListener(
+    return SunriseCard(
+      padding: const EdgeInsetsDirectional.fromSTEB(SunriseSpace.card, 2, 4, 2),
+      child: ReorderableListView.builder(
+        shrinkWrap: true,
+        padding: EdgeInsets.zero,
+        physics: const NeverScrollableScrollPhysics(),
+        buildDefaultDragHandles: false,
+        itemCount: wallets.length,
+        // The row being moved lifts off the card.
+        proxyDecorator: (child, _, animation) => AnimatedBuilder(
+          animation: animation,
+          builder: (context, child) => Transform.scale(
+            scale: 1 + .02 * Curves.easeOut.transform(animation.value),
+            child: Material(
+              color: context.sunrise.surface,
+              elevation: 8 * animation.value,
+              borderRadius: SunriseRadius.inputAll,
+              child: child,
+            ),
+          ),
+          child: child,
+        ),
+        onReorderItem: (oldIndex, newIndex) {
+          final ids = wallets.map((w) => w.id).toList();
+          final moved = ids.removeAt(oldIndex);
+          ids.insert(newIndex, moved);
+          HapticFeedback.mediumImpact();
+          onReorder(ids);
+        },
+        itemBuilder: (context, i) => ReorderableDelayedDragStartListener(
+          key: ValueKey(wallets[i].id),
           index: i,
-          child: _WalletRow(
-            wallet: wallets[i],
-            onTap: () => onOpen(wallets[i]),
-            onOptions: () => onOptions(wallets[i]),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              border: i == 0
+                  ? null
+                  : Border(top: BorderSide(color: context.sunrise.divider)),
+            ),
+            child: _WalletRow(
+              wallet: wallets[i],
+              onTap: () => onOpen(wallets[i]),
+              onOptions: () => onOptions(wallets[i]),
+            ),
           ),
         ),
       ),
@@ -536,79 +535,76 @@ class _WalletRow extends ConsumerWidget {
 
     return Opacity(
       opacity: wallet.isArchived ? .55 : 1,
-      child: SunriseCard(
+      child: Pressable(
         onTap: onTap,
-        padding: const EdgeInsets.fromLTRB(16, 14, 6, 14),
-        child: Row(
-          children: [
-            IconTile(
-              icon: WalletIcons.getIcon(wallet.iconName),
-              color: color,
-              size: 44,
-              radius: SunriseRadius.iconTileLg,
-            ),
-            const SizedBox(width: 14),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Two lines: account names are often long ("Standard
-                  // Chartered Bank"), and one line beside the balance cut
-                  // most of them off on a 360dp phone.
-                  Text(
-                    wallet.name,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: SunriseType.rowTitle.copyWith(
-                      color: c.ink,
-                      fontSize: 16,
+        scale: .985,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: Row(
+            children: [
+              IconTile(
+                icon: WalletIcons.getIcon(wallet.iconName),
+                color: color,
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Two lines: account names are often long ("Standard
+                    // Chartered Bank"), and one line beside the balance cut
+                    // most of them off on a 360dp phone.
+                    Text(
+                      wallet.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: SunriseType.rowTitle.copyWith(color: c.ink),
                     ),
-                  ),
-                  Text(
-                    subtitle,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: SunriseType.caption.copyWith(color: c.subtle),
-                  ),
-                ],
+                    Text(
+                      subtitle,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: SunriseType.caption.copyWith(color: c.muted),
+                    ),
+                  ],
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.sizeOf(context).width * .42,
-              ),
-              child: Sensitive(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Text(
-                    _walletAmount(ref, wallet, isCard ? -cents.abs() : cents),
-                    style: SunriseType.amount.copyWith(
-                      color: cents < 0 && !isCard ? c.negative : c.ink,
-                      fontSize: 16,
+              const SizedBox(width: 10),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: MediaQuery.sizeOf(context).width * .42,
+                ),
+                child: Sensitive(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Text(
+                      _walletAmount(ref, wallet, isCard ? -cents.abs() : cents),
+                      style: SunriseType.amount.copyWith(
+                        color: cents < 0 && !isCard ? c.negative : c.ink,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            const SizedBox(width: 2),
-            SizedBox(
-              width: 28,
-              height: 40,
-              child: IconButton(
-                tooltip: MaterialLocalizations.of(context).showMenuTooltip,
-                padding: EdgeInsets.zero,
-                visualDensity: VisualDensity.compact,
-                onPressed: onOptions,
-                icon: Icon(
-                  Symbols.more_vert_rounded,
-                  color: c.chevron,
-                  size: 20,
+              const SizedBox(width: 2),
+              SizedBox(
+                width: 28,
+                height: 40,
+                child: IconButton(
+                  tooltip: MaterialLocalizations.of(context).showMenuTooltip,
+                  padding: EdgeInsets.zero,
+                  visualDensity: VisualDensity.compact,
+                  onPressed: onOptions,
+                  icon: Icon(
+                    Symbols.more_vert_rounded,
+                    color: c.chevron,
+                    size: 20,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -700,7 +696,6 @@ class _PlanningGroup extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = L10n.of(context);
-    final c = context.sunrise;
     final currency = ref.watch(defaultCurrencyProvider);
     final nf = ref.watch(numberFormatSettingProvider);
     String money(int cents) => cents.abs().formatCurrency(
@@ -727,8 +722,6 @@ class _PlanningGroup extends ConsumerWidget {
       children: [
         SettingsRow(
           icon: Symbols.event_upcoming_rounded,
-          iconColor: const Color(0xFFD97706),
-          iconBackground: c.tintAmber,
           title: l10n.walletsUpcoming,
           subtitle: due.isEmpty
               ? l10n.walletsUpcomingNone
@@ -738,8 +731,6 @@ class _PlanningGroup extends ConsumerWidget {
         ),
         SettingsRow(
           icon: Symbols.handshake_rounded,
-          iconColor: c.negative,
-          iconBackground: c.tintRose,
           title: l10n.walletsLendBorrow,
           subtitle: net == 0
               ? l10n.walletsAllSettled
@@ -751,24 +742,18 @@ class _PlanningGroup extends ConsumerWidget {
         ),
         SettingsRow(
           icon: Symbols.flag_rounded,
-          iconColor: c.positive,
-          iconBackground: c.tintGreen,
           title: l10n.walletsGoals,
           subtitle: activeGoals == 0 ? null : l10n.walletsGoalsSub(activeGoals),
           onTap: () => onOpen(const ObjectivesListScreen()),
         ),
         SettingsRow(
           icon: Symbols.donut_large_rounded,
-          iconColor: const Color(0xFF0284C7),
-          iconBackground: c.tintSky,
           title: l10n.walletsBudgets,
           subtitle: budgets == 0 ? null : l10n.walletsGoalsSub(budgets),
           onTap: () => onOpen(const BudgetListScreen()),
         ),
         SettingsRow(
           icon: Symbols.autorenew_rounded,
-          iconColor: const Color(0xFF7C3AED),
-          iconBackground: c.tintViolet,
           title: l10n.walletsSubscriptions,
           subtitle: subs <= 0
               ? null
@@ -778,8 +763,6 @@ class _PlanningGroup extends ConsumerWidget {
         ),
         SettingsRow(
           icon: Symbols.sync_alt_rounded,
-          iconColor: c.accent,
-          iconBackground: c.tintOrange,
           title: l10n.walletsTransfer,
           onTap: () => showAddTransactionScreen(
             context,

@@ -102,7 +102,7 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
 
     final tint = ColorUtils.hexToColor(wallet.color);
     final deep = Color.lerp(tint, Colors.black, .28)!;
-    final onGlass = context.sunrise.onFill.withValues(alpha: .22);
+    final onGlass = AppColors.onWallet.withValues(alpha: .22);
 
     return SunrisePushPage(
       title: wallet.name,
@@ -128,14 +128,14 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
                 children: [
                   IconTile(
                     icon: WalletIcons.getIcon(wallet.iconName),
-                    color: context.sunrise.onFill,
+                    color: AppColors.onWallet,
                     background: onGlass,
                     size: 48,
                   ),
                   const Spacer(),
                   SunrisePill(
                     label: wallet.currency,
-                    color: context.sunrise.onFill,
+                    color: AppColors.onWallet,
                     background: onGlass,
                   ),
                 ],
@@ -144,7 +144,7 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
               Text(
                 L10n.of(context).entityAccount.toUpperCase(),
                 style: SunriseType.overline.copyWith(
-                  color: context.sunrise.onFill.withValues(alpha: .8),
+                  color: AppColors.onWallet.withValues(alpha: .8),
                 ),
               ),
               const SizedBox(height: 4),
@@ -157,7 +157,7 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
                         ? '−${money(-wallet.balance)}'
                         : money(wallet.balance),
                     style: SunriseType.amountHero.copyWith(
-                      color: context.sunrise.onFill,
+                      color: AppColors.onWallet,
                     ),
                   ),
                 ),
@@ -171,7 +171,7 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
                   label: wallet.isArchived
                       ? L10n.of(context).walletClosedPill
                       : L10n.of(context).walletExcludedPill,
-                  color: context.sunrise.onFill,
+                  color: AppColors.onWallet,
                   background: onGlass,
                 ),
               ],
@@ -453,8 +453,8 @@ class _CreditSummary extends StatelessWidget {
           child: LinearProgressIndicator(
             value: position.usage,
             minHeight: 6,
-            backgroundColor: context.sunrise.onFill.withValues(alpha: .25),
-            color: context.sunrise.onFill,
+            backgroundColor: AppColors.onWallet.withValues(alpha: .25),
+            color: AppColors.onWallet,
           ),
         ),
         AppSpacing.gapSm,
@@ -464,7 +464,7 @@ class _CreditSummary extends StatelessWidget {
               : L10n.of(context).walletCardOwed(first, available),
           amounts: [first, available],
           style: SunriseType.body.copyWith(
-            color: context.sunrise.onFill.withValues(alpha: .9),
+            color: AppColors.onWallet.withValues(alpha: .9),
           ),
         ),
       ],

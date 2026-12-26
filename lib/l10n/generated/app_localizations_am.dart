@@ -159,9 +159,6 @@ class L10nAm extends L10n {
       'ባለፉት ሠላሳ ቀናት የተሰረዘን ነገር መልሰው ያስቀምጡ';
 
   @override
-  String get themePremiumHeading => 'Premium ገጽታዎች';
-
-  @override
   String get actionRetry => 'እንደገና ሞክር';
 
   @override
@@ -2236,16 +2233,7 @@ class L10nAm extends L10n {
   String get themeSunriseDark => 'የንጋት ጨለማ';
 
   @override
-  String get themeMatchSystem => 'እንደ ሲስተሙ';
-
-  @override
-  String get themeMatchSystemHint => 'ከስልክዎ ጋር በብሩህ እና በጨለማ መካከል ይቀያየራል';
-
-  @override
   String get themeUnlockAll => 'ሁሉንም ገጽታዎች ክፈት';
-
-  @override
-  String get themeProBadge => 'PRO';
 
   @override
   String get themeAccentSunrise => 'ንጋት';
@@ -2293,13 +2281,6 @@ class L10nAm extends L10n {
 
   @override
   String get walkthroughAddBody => 'ወጪ፣ ገቢ ወይም ዝውውር ለመመዝገብ አክል የሚለውን ይንኩ።';
-
-  @override
-  String get walkthroughTransactionsTitle => 'ግብይቶችዎ';
-
-  @override
-  String get walkthroughTransactionsBody =>
-      'እያንዳንዱ ግብይት፣ በየወሩ። ማንኛውንም ለማግኘት ይፈልጉ እና ያጣሩ።';
 
   @override
   String get walkthroughStatsTitle => 'ገንዘብዎ የት እንደሚሄድ ይመልከቱ';
@@ -2380,11 +2361,6 @@ class L10nAm extends L10n {
   String get todayNothingYetBody => 'የመጀመሪያውን ለመመዝገብ አክል የሚለውን ይንኩ።';
 
   @override
-  String todayMoreWallets(int count) {
-    return '+$count ተጨማሪ';
-  }
-
-  @override
   String get todayCoachTitle => 'የገንዘብ አማካሪዎን ይጠይቁ';
 
   @override
@@ -2410,9 +2386,6 @@ class L10nAm extends L10n {
 
   @override
   String get walletsTitle => 'ቦርሳዎች';
-
-  @override
-  String get walletsNew => 'አዲስ';
 
   @override
   String get walletsAddHint => 'ባንክ፣ ጥሬ ገንዘብ፣ ቁጠባ ያክሉ…';
@@ -3256,19 +3229,7 @@ class L10nAm extends L10n {
   String get aiErrorTitle => 'አማካሪው መመለስ አልቻለም';
 
   @override
-  String get paywallTitle => 'Accountant Premium ዕቅድ';
-
-  @override
-  String get paywallTagline => 'መተግበሪያው የሚችለው ሁሉ፣ ለእርስዎ።';
-
-  @override
-  String get paywallActiveTitle => 'Premium ንቁ ነው';
-
-  @override
   String get paywallActiveTagline => 'ስለ ድጋፍዎ እናመሰግናለን!';
-
-  @override
-  String get paywallRestore => 'መልስ';
 
   @override
   String get paywallProcessing => 'በሂደት ላይ…';
@@ -3341,19 +3302,10 @@ class L10nAm extends L10n {
   String get paywallOnce => 'አንድ ጊዜ';
 
   @override
-  String get paywallBestValue => 'ምርጥ ዋጋ';
-
-  @override
-  String get paywallForever => 'ለዘላለም';
-
-  @override
   String get paywallMonthlyDesc => 'በየወሩ ይከፈላል';
 
   @override
   String get paywallYearlyDesc => 'በየዓመቱ ይከፈላል';
-
-  @override
-  String get paywallLifetimeDesc => 'አንድ ጊዜ ይክፈሉ፣ ለዘላለም ይጠቀሙ';
 
   @override
   String paywallTrial(String trial, String rest) {
@@ -9634,4 +9586,54 @@ class L10nAm extends L10n {
 
   @override
   String get themeNetWorthPreview => 'የገጽታው ቅድመ እይታ በዛሬ ገጽ';
+
+  @override
+  String get walkthroughWalletsTitle => 'የእርስዎ ዋሌቶች';
+
+  @override
+  String get walkthroughWalletsBody =>
+      'ሁሉም መለያዎች ከነሂሳባቸው፣ እንዲሁም መጪ ክፍያዎች፣ ግቦች እና በጀቶች።';
+
+  @override
+  String get paywallHeadline => 'ገንዘብዎ በየወሩ የት እንደሚሄድ ይመልከቱ።';
+
+  @override
+  String get paywallHeadlineMember => 'ፕሪሚየም የእርስዎ ነው።';
+
+  @override
+  String get paywallRestorePurchases => 'ግዢዎችን መልስ';
+
+  @override
+  String get paywallChoosePlan => 'ዕቅድ ይምረጡ';
+
+  @override
+  String paywallMonthlyEquivalent(Object price) {
+    return '$price/ወር፣ በዓመት የሚከፈል';
+  }
+
+  @override
+  String paywallSavePercent(Object percent) {
+    return '$percent% ይቆጥቡ';
+  }
+
+  @override
+  String get paywallWhatElse => 'ሌላ ምን ተካቷል?';
+
+  @override
+  String get paywallYourBenefits => 'የእርስዎ ጥቅሞች';
+
+  @override
+  String get paywallFaqSaveQ => 'ዓመታዊው ምን ያህል ይቆጥባል?';
+
+  @override
+  String paywallFaqSaveA(Object monthlyTotal, Object saved, Object yearly) {
+    return 'አሥራ ሁለት ወርሃዊ ክፍያዎች $monthlyTotal ይሆናሉ። ዓመታዊው ዕቅድ $yearly ስለሆነ በዓመት $saved ይቆጥባሉ።';
+  }
+
+  @override
+  String get paywallFaqCancelQ => 'በማንኛውም ጊዜ መሰረዝ እችላለሁ?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'አዎ። በመተግበሪያ መደብርዎ የደንበኝነት ቅንብሮች ውስጥ እድሳትን ያጥፉ፤ የከፈሉበት ጊዜ እስኪያበቃ ድረስ መዳረሻዎ ይቀጥላል። የዕድሜ ልክ መዳረሻ አይታደስም።';
 }

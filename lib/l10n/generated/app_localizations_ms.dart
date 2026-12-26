@@ -159,9 +159,6 @@ class L10nMs extends L10n {
       'Pulihkan item yang dipadam dalam tiga puluh hari lalu';
 
   @override
-  String get themePremiumHeading => 'Tema Premium';
-
-  @override
   String get actionRetry => 'Cuba lagi';
 
   @override
@@ -2301,17 +2298,7 @@ class L10nMs extends L10n {
   String get themeSunriseDark => 'Fajar Gelap';
 
   @override
-  String get themeMatchSystem => 'Ikut sistem';
-
-  @override
-  String get themeMatchSystemHint =>
-      'Tukar antara cerah dan gelap mengikut telefon anda';
-
-  @override
   String get themeUnlockAll => 'Buka semua tema';
-
-  @override
-  String get themeProBadge => 'PRO';
 
   @override
   String get themeAccentSunrise => 'Fajar';
@@ -2361,13 +2348,6 @@ class L10nMs extends L10n {
   @override
   String get walkthroughAddBody =>
       'Ketik Tambah untuk merekod perbelanjaan, pendapatan atau pindahan.';
-
-  @override
-  String get walkthroughTransactionsTitle => 'Transaksi anda';
-
-  @override
-  String get walkthroughTransactionsBody =>
-      'Setiap transaksi, bulan demi bulan. Cari dan tapis untuk menemui apa sahaja.';
 
   @override
   String get walkthroughStatsTitle => 'Lihat ke mana ia pergi';
@@ -2450,11 +2430,6 @@ class L10nMs extends L10n {
   String get todayNothingYetBody => 'Ketik Tambah untuk merekod yang pertama.';
 
   @override
-  String todayMoreWallets(int count) {
-    return '+$count lagi';
-  }
-
-  @override
   String get todayCoachTitle => 'Tanya jurulatih kewangan anda';
 
   @override
@@ -2481,9 +2456,6 @@ class L10nMs extends L10n {
 
   @override
   String get walletsTitle => 'Dompet';
-
-  @override
-  String get walletsNew => 'Baharu';
 
   @override
   String get walletsAddHint => 'Tambah bank, tunai, simpanan…';
@@ -3346,19 +3318,7 @@ class L10nMs extends L10n {
   String get aiErrorTitle => 'Jurulatih tidak dapat menjawab';
 
   @override
-  String get paywallTitle => 'Accountant Premium';
-
-  @override
-  String get paywallTagline => 'Semua yang aplikasi boleh lakukan, untuk anda.';
-
-  @override
-  String get paywallActiveTitle => 'Premium aktif';
-
-  @override
   String get paywallActiveTagline => 'Terima kasih atas sokongan anda!';
-
-  @override
-  String get paywallRestore => 'Pulihkan';
 
   @override
   String get paywallProcessing => 'Memproses…';
@@ -3431,19 +3391,10 @@ class L10nMs extends L10n {
   String get paywallOnce => 'sekali';
 
   @override
-  String get paywallBestValue => 'NILAI TERBAIK';
-
-  @override
-  String get paywallForever => 'SELAMANYA';
-
-  @override
   String get paywallMonthlyDesc => 'Dibil bulanan';
 
   @override
   String get paywallYearlyDesc => 'Dibil tahunan';
-
-  @override
-  String get paywallLifetimeDesc => 'Bayar sekali, milik selamanya';
 
   @override
   String paywallTrial(String trial, String rest) {
@@ -9893,4 +9844,54 @@ class L10nMs extends L10n {
 
   @override
   String get themeNetWorthPreview => 'Pratonton tema pada Hari ini';
+
+  @override
+  String get walkthroughWalletsTitle => 'Dompet anda';
+
+  @override
+  String get walkthroughWalletsBody =>
+      'Setiap akaun dan bakinya, serta bayaran akan datang, matlamat dan bajet.';
+
+  @override
+  String get paywallHeadline => 'Lihat ke mana wang anda pergi setiap bulan.';
+
+  @override
+  String get paywallHeadlineMember => 'Premium milik anda.';
+
+  @override
+  String get paywallRestorePurchases => 'Pulihkan pembelian';
+
+  @override
+  String get paywallChoosePlan => 'Pilih pelan';
+
+  @override
+  String paywallMonthlyEquivalent(Object price) {
+    return '$price/bulan, dibil tahunan';
+  }
+
+  @override
+  String paywallSavePercent(Object percent) {
+    return 'Jimat $percent%';
+  }
+
+  @override
+  String get paywallWhatElse => 'Apa lagi yang disertakan?';
+
+  @override
+  String get paywallYourBenefits => 'Manfaat anda';
+
+  @override
+  String get paywallFaqSaveQ => 'Berapa jimat dengan pelan tahunan?';
+
+  @override
+  String paywallFaqSaveA(Object monthlyTotal, Object saved, Object yearly) {
+    return 'Dua belas bayaran bulanan berjumlah $monthlyTotal. Pelan tahunan ialah $yearly, jadi anda jimat $saved setahun.';
+  }
+
+  @override
+  String get paywallFaqCancelQ => 'Boleh saya batalkan bila-bila masa?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Ya. Matikan pembaharuan dalam tetapan langganan gedung aplikasi anda; akses kekal sehingga tempoh yang dibayar tamat. Akses seumur hidup tidak pernah diperbaharui.';
 }

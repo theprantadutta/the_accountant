@@ -52,7 +52,6 @@
   "settingsExportData": "Export Data",
   "settingsRecentlyDeleted": "Recently deleted",
   "settingsRecentlyDeletedSubtitle": "Put back something removed in the last thirty days",
-  "themePremiumHeading": "Premium Themes",
   "actionRetry": "Retry",
   "dashCreditDebt": "Credit & Debt",
   "dashSubscriptions": "Subscriptions",
@@ -1003,10 +1002,7 @@
   "appearanceTitle": "Appearance",
   "themeSunriseLight": "Sunrise Light",
   "themeSunriseDark": "Sunrise Dark",
-  "themeMatchSystem": "Match system",
-  "themeMatchSystemHint": "Switch between light and dark with your phone",
   "themeUnlockAll": "Unlock all themes",
-  "themeProBadge": "PRO",
   "themeAccentSunrise": "Sunrise",
   "themeAccentSapphire": "Sapphire",
   "themeAccentEmerald": "Emerald",
@@ -1032,8 +1028,6 @@
   "walkthroughTodayBody": "Net worth, what you earned and spent, and today’s activity.",
   "walkthroughAddTitle": "Add in seconds",
   "walkthroughAddBody": "Tap Add to record an expense, income or transfer.",
-  "walkthroughTransactionsTitle": "Your transactions",
-  "walkthroughTransactionsBody": "Every transaction, month by month. Search and filter to find anything.",
   "walkthroughStatsTitle": "See where it goes",
   "walkthroughStatsBody": "Charts by week, month and year, by category.",
   "walkthroughBellTitle": "Stay informed",
@@ -1085,14 +1079,6 @@
   "todayAllActivity": "All activity",
   "todayNothingYet": "Nothing yet today",
   "todayNothingYetBody": "Tap Add to record your first one.",
-  "todayMoreWallets": "+{count} more",
-  "@todayMoreWallets": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "todayCoachTitle": "Ask your money coach",
   "todayCoachBody": "Answers and nudges from your own spending",
   "todayNotifications": "Notifications",
@@ -1102,7 +1088,6 @@
   "todayNetDebt": "Net debt",
   "todayMonthly": "Monthly",
   "walletsTitle": "Wallets",
-  "walletsNew": "New",
   "walletsAddHint": "Add bank, cash, savings…",
   "walletsPlanning": "Planning",
   "walletsUpcoming": "Upcoming",
@@ -1700,11 +1685,7 @@
   },
   "aiJustNow": "Just now",
   "aiErrorTitle": "The coach couldn’t answer",
-  "paywallTitle": "Accountant Premium",
-  "paywallTagline": "Everything the app can do, for you.",
-  "paywallActiveTitle": "Premium is active",
   "paywallActiveTagline": "Thank you for your support!",
-  "paywallRestore": "Restore",
   "paywallProcessing": "Processing…",
   "paywallTriggered": "{feature} is a Premium feature",
   "@paywallTriggered": {
@@ -1741,11 +1722,8 @@
   "paywallPerMonth": "/month",
   "paywallPerYear": "/year",
   "paywallOnce": "once",
-  "paywallBestValue": "BEST VALUE",
-  "paywallForever": "FOREVER",
   "paywallMonthlyDesc": "Billed monthly",
   "paywallYearlyDesc": "Billed yearly",
-  "paywallLifetimeDesc": "Pay once, keep it forever",
   "paywallTrial": "{trial} free, then {rest}",
   "@paywallTrial": {
     "placeholders": {
@@ -8765,5 +8743,19 @@
   "themeDefaultLabel": "Default",
   "themeReset": "Reset",
   "themeAllIncluded": "All themes included with Premium",
-  "themeNetWorthPreview": "Preview of the theme on Today"
+  "themeNetWorthPreview": "Preview of the theme on Today",
+  "walkthroughWalletsTitle": "Your wallets",
+  "walkthroughWalletsBody": "Every account and its balance, plus upcoming payments, goals and budgets.",
+  "paywallHeadline": "See where your money goes each month.",
+  "paywallHeadlineMember": "Premium is yours.",
+  "paywallRestorePurchases": "Restore purchases",
+  "paywallChoosePlan": "Choose a plan",
+  "paywallMonthlyEquivalent": "{price}/mo billed yearly",
+  "paywallSavePercent": "Save {percent}%",
+  "paywallWhatElse": "What else is included?",
+  "paywallYourBenefits": "Your benefits",
+  "paywallFaqSaveQ": "How much does yearly save?",
+  "paywallFaqSaveA": "Twelve monthly payments come to {monthlyTotal}. The yearly plan is {yearly}, so you keep {saved} over a year.",
+  "paywallFaqCancelQ": "Can I cancel anytime?",
+  "paywallFaqCancelA": "Yes. Turn off renewal in your app store’s subscription settings, and you keep access until the period you paid for ends. Lifetime access never renews."
 }

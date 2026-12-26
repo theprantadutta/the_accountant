@@ -160,9 +160,6 @@ class L10nSw extends L10n {
       'Rudisha kitu kilichofutwa ndani ya siku thelathini zilizopita';
 
   @override
-  String get themePremiumHeading => 'Mandhari za Premium';
-
-  @override
   String get actionRetry => 'Jaribu tena';
 
   @override
@@ -2304,17 +2301,7 @@ class L10nSw extends L10n {
   String get themeSunriseDark => 'Macheo Giza';
 
   @override
-  String get themeMatchSystem => 'Kama mfumo';
-
-  @override
-  String get themeMatchSystemHint =>
-      'Badilisha kati ya mwanga na giza pamoja na simu yako';
-
-  @override
   String get themeUnlockAll => 'Fungua mandhari zote';
-
-  @override
-  String get themeProBadge => 'PRO';
 
   @override
   String get themeAccentSunrise => 'Macheo';
@@ -2364,13 +2351,6 @@ class L10nSw extends L10n {
   @override
   String get walkthroughAddBody =>
       'Gusa Ongeza kurekodi matumizi, mapato au uhamisho.';
-
-  @override
-  String get walkthroughTransactionsTitle => 'Miamala yako';
-
-  @override
-  String get walkthroughTransactionsBody =>
-      'Kila muamala, mwezi kwa mwezi. Tafuta na chuja kupata chochote.';
 
   @override
   String get walkthroughStatsTitle => 'Ona pesa zinakoenda';
@@ -2453,11 +2433,6 @@ class L10nSw extends L10n {
   String get todayNothingYetBody => 'Gusa Ongeza kurekodi wa kwanza.';
 
   @override
-  String todayMoreWallets(int count) {
-    return '+$count zaidi';
-  }
-
-  @override
   String get todayCoachTitle => 'Muulize mshauri wako wa pesa';
 
   @override
@@ -2483,9 +2458,6 @@ class L10nSw extends L10n {
 
   @override
   String get walletsTitle => 'Pochi';
-
-  @override
-  String get walletsNew => 'Mpya';
 
   @override
   String get walletsAddHint => 'Ongeza benki, taslimu, akiba…';
@@ -3343,20 +3315,7 @@ class L10nSw extends L10n {
   String get aiErrorTitle => 'Mshauri ameshindwa kujibu';
 
   @override
-  String get paywallTitle => 'Accountant Premium';
-
-  @override
-  String get paywallTagline =>
-      'Kila kitu programu inachoweza kufanya, kwa ajili yako.';
-
-  @override
-  String get paywallActiveTitle => 'Premium inatumika';
-
-  @override
   String get paywallActiveTagline => 'Asante kwa msaada wako!';
-
-  @override
-  String get paywallRestore => 'Rejesha';
 
   @override
   String get paywallProcessing => 'Inashughulikia…';
@@ -3429,19 +3388,10 @@ class L10nSw extends L10n {
   String get paywallOnce => 'mara moja';
 
   @override
-  String get paywallBestValue => 'THAMANI BORA';
-
-  @override
-  String get paywallForever => 'MILELE';
-
-  @override
   String get paywallMonthlyDesc => 'Hulipwa kila mwezi';
 
   @override
   String get paywallYearlyDesc => 'Hulipwa kila mwaka';
-
-  @override
-  String get paywallLifetimeDesc => 'Lipa mara moja, miliki milele';
 
   @override
   String paywallTrial(String trial, String rest) {
@@ -9881,4 +9831,54 @@ class L10nSw extends L10n {
 
   @override
   String get themeNetWorthPreview => 'Onyesho la mandhari kwenye Leo';
+
+  @override
+  String get walkthroughWalletsTitle => 'Pochi zako';
+
+  @override
+  String get walkthroughWalletsBody =>
+      'Kila akaunti na salio lake, pamoja na malipo yajayo, malengo na bajeti.';
+
+  @override
+  String get paywallHeadline => 'Ona pesa zako zinaenda wapi kila mwezi.';
+
+  @override
+  String get paywallHeadlineMember => 'Premium ni yako.';
+
+  @override
+  String get paywallRestorePurchases => 'Rejesha ununuzi';
+
+  @override
+  String get paywallChoosePlan => 'Chagua mpango';
+
+  @override
+  String paywallMonthlyEquivalent(Object price) {
+    return '$price/mwezi, hulipwa kwa mwaka';
+  }
+
+  @override
+  String paywallSavePercent(Object percent) {
+    return 'Okoa $percent%';
+  }
+
+  @override
+  String get paywallWhatElse => 'Nini kingine kimejumuishwa?';
+
+  @override
+  String get paywallYourBenefits => 'Manufaa yako';
+
+  @override
+  String get paywallFaqSaveQ => 'Mpango wa mwaka unaokoa kiasi gani?';
+
+  @override
+  String paywallFaqSaveA(Object monthlyTotal, Object saved, Object yearly) {
+    return 'Malipo kumi na mawili ya mwezi ni $monthlyTotal. Mpango wa mwaka ni $yearly, hivyo unaokoa $saved kwa mwaka.';
+  }
+
+  @override
+  String get paywallFaqCancelQ => 'Naweza kughairi wakati wowote?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Ndiyo. Zima usasishaji kwenye mipangilio ya usajili ya duka lako la programu; utaendelea kuwa na ufikiaji hadi kipindi ulicholipia kiishe. Ufikiaji wa maisha hausasishwi kamwe.';
 }

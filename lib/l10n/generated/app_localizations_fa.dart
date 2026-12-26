@@ -159,9 +159,6 @@ class L10nFa extends L10n {
       'بازگرداندن چیزهایی که در سی روز گذشته حذف شده‌اند';
 
   @override
-  String get themePremiumHeading => 'تم‌های Premium';
-
-  @override
   String get actionRetry => 'تلاش دوباره';
 
   @override
@@ -2292,16 +2289,7 @@ class L10nFa extends L10n {
   String get themeSunriseDark => 'طلوع تیره';
 
   @override
-  String get themeMatchSystem => 'مطابق سیستم';
-
-  @override
-  String get themeMatchSystemHint => 'تغییر بین روشن و تیره همراه با گوشی';
-
-  @override
   String get themeUnlockAll => 'باز کردن همه تم‌ها';
-
-  @override
-  String get themeProBadge => 'حرفه‌ای';
 
   @override
   String get themeAccentSunrise => 'طلوع';
@@ -2351,13 +2339,6 @@ class L10nFa extends L10n {
   @override
   String get walkthroughAddBody =>
       'برای ثبت هزینه، درآمد یا انتقال روی «افزودن» بزنید.';
-
-  @override
-  String get walkthroughTransactionsTitle => 'تراکنش‌های شما';
-
-  @override
-  String get walkthroughTransactionsBody =>
-      'همه تراکنش‌ها، ماه به ماه. با جستجو و فیلتر هر چیزی را پیدا کنید.';
 
   @override
   String get walkthroughStatsTitle => 'ببینید پولتان کجا می‌رود';
@@ -2440,11 +2421,6 @@ class L10nFa extends L10n {
   String get todayNothingYetBody => 'برای ثبت اولین مورد روی «افزودن» بزنید.';
 
   @override
-  String todayMoreWallets(int count) {
-    return '+$count مورد دیگر';
-  }
-
-  @override
   String get todayCoachTitle => 'از مشاور مالی‌تان بپرسید';
 
   @override
@@ -2470,9 +2446,6 @@ class L10nFa extends L10n {
 
   @override
   String get walletsTitle => 'کیف پول‌ها';
-
-  @override
-  String get walletsNew => 'جدید';
 
   @override
   String get walletsAddHint => 'افزودن بانک، نقد، پس‌انداز…';
@@ -3327,19 +3300,7 @@ class L10nFa extends L10n {
   String get aiErrorTitle => 'مشاور نتوانست پاسخ دهد';
 
   @override
-  String get paywallTitle => 'Accountant Premium';
-
-  @override
-  String get paywallTagline => 'همه توانایی‌های برنامه، برای شما.';
-
-  @override
-  String get paywallActiveTitle => 'Premium فعال است';
-
-  @override
   String get paywallActiveTagline => 'از حمایت شما سپاسگزاریم!';
-
-  @override
-  String get paywallRestore => 'بازیابی';
 
   @override
   String get paywallProcessing => 'در حال پردازش…';
@@ -3412,19 +3373,10 @@ class L10nFa extends L10n {
   String get paywallOnce => 'یک‌بار';
 
   @override
-  String get paywallBestValue => 'بهترین ارزش';
-
-  @override
-  String get paywallForever => 'برای همیشه';
-
-  @override
   String get paywallMonthlyDesc => 'پرداخت ماهانه';
 
   @override
   String get paywallYearlyDesc => 'پرداخت سالانه';
-
-  @override
-  String get paywallLifetimeDesc => 'یک بار بپردازید، برای همیشه داشته باشید';
 
   @override
   String paywallTrial(String trial, String rest) {
@@ -9826,4 +9778,54 @@ class L10nFa extends L10n {
 
   @override
   String get themeNetWorthPreview => 'پیش‌نمایش تم در صفحه امروز';
+
+  @override
+  String get walkthroughWalletsTitle => 'کیف‌پول‌های شما';
+
+  @override
+  String get walkthroughWalletsBody =>
+      'همه حساب‌ها و موجودی‌شان، به‌همراه پرداخت‌های پیش رو، اهداف و بودجه‌ها.';
+
+  @override
+  String get paywallHeadline => 'ببینید پولتان هر ماه کجا می‌رود.';
+
+  @override
+  String get paywallHeadlineMember => 'پریمیوم مال شماست.';
+
+  @override
+  String get paywallRestorePurchases => 'بازیابی خریدها';
+
+  @override
+  String get paywallChoosePlan => 'یک طرح انتخاب کنید';
+
+  @override
+  String paywallMonthlyEquivalent(Object price) {
+    return '$price در ماه، پرداخت سالانه';
+  }
+
+  @override
+  String paywallSavePercent(Object percent) {
+    return '$percent٪ صرفه‌جویی';
+  }
+
+  @override
+  String get paywallWhatElse => 'دیگر چه چیزهایی دارد؟';
+
+  @override
+  String get paywallYourBenefits => 'مزایای شما';
+
+  @override
+  String get paywallFaqSaveQ => 'طرح سالانه چقدر صرفه‌جویی دارد؟';
+
+  @override
+  String paywallFaqSaveA(Object monthlyTotal, Object saved, Object yearly) {
+    return 'دوازده پرداخت ماهانه می‌شود $monthlyTotal. طرح سالانه $yearly است، پس در سال $saved صرفه‌جویی می‌کنید.';
+  }
+
+  @override
+  String get paywallFaqCancelQ => 'می‌توانم هر زمان لغو کنم؟';
+
+  @override
+  String get paywallFaqCancelA =>
+      'بله. تمدید را در تنظیمات اشتراک فروشگاه خاموش کنید؛ تا پایان دوره‌ای که پرداخته‌اید دسترسی دارید. دسترسی مادام‌العمر هرگز تمدید نمی‌شود.';
 }

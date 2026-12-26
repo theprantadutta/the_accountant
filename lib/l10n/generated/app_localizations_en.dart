@@ -160,9 +160,6 @@ class L10nEn extends L10n {
       'Put back something removed in the last thirty days';
 
   @override
-  String get themePremiumHeading => 'Premium Themes';
-
-  @override
   String get actionRetry => 'Retry';
 
   @override
@@ -2294,17 +2291,7 @@ class L10nEn extends L10n {
   String get themeSunriseDark => 'Sunrise Dark';
 
   @override
-  String get themeMatchSystem => 'Match system';
-
-  @override
-  String get themeMatchSystemHint =>
-      'Switch between light and dark with your phone';
-
-  @override
   String get themeUnlockAll => 'Unlock all themes';
-
-  @override
-  String get themeProBadge => 'PRO';
 
   @override
   String get themeAccentSunrise => 'Sunrise';
@@ -2354,13 +2341,6 @@ class L10nEn extends L10n {
   @override
   String get walkthroughAddBody =>
       'Tap Add to record an expense, income or transfer.';
-
-  @override
-  String get walkthroughTransactionsTitle => 'Your transactions';
-
-  @override
-  String get walkthroughTransactionsBody =>
-      'Every transaction, month by month. Search and filter to find anything.';
 
   @override
   String get walkthroughStatsTitle => 'See where it goes';
@@ -2443,11 +2423,6 @@ class L10nEn extends L10n {
   String get todayNothingYetBody => 'Tap Add to record your first one.';
 
   @override
-  String todayMoreWallets(int count) {
-    return '+$count more';
-  }
-
-  @override
   String get todayCoachTitle => 'Ask your money coach';
 
   @override
@@ -2473,9 +2448,6 @@ class L10nEn extends L10n {
 
   @override
   String get walletsTitle => 'Wallets';
-
-  @override
-  String get walletsNew => 'New';
 
   @override
   String get walletsAddHint => 'Add bank, cash, savings…';
@@ -3328,19 +3300,7 @@ class L10nEn extends L10n {
   String get aiErrorTitle => 'The coach couldn’t answer';
 
   @override
-  String get paywallTitle => 'Accountant Premium';
-
-  @override
-  String get paywallTagline => 'Everything the app can do, for you.';
-
-  @override
-  String get paywallActiveTitle => 'Premium is active';
-
-  @override
   String get paywallActiveTagline => 'Thank you for your support!';
-
-  @override
-  String get paywallRestore => 'Restore';
 
   @override
   String get paywallProcessing => 'Processing…';
@@ -3413,19 +3373,10 @@ class L10nEn extends L10n {
   String get paywallOnce => 'once';
 
   @override
-  String get paywallBestValue => 'BEST VALUE';
-
-  @override
-  String get paywallForever => 'FOREVER';
-
-  @override
   String get paywallMonthlyDesc => 'Billed monthly';
 
   @override
   String get paywallYearlyDesc => 'Billed yearly';
-
-  @override
-  String get paywallLifetimeDesc => 'Pay once, keep it forever';
 
   @override
   String paywallTrial(String trial, String rest) {
@@ -9825,4 +9776,54 @@ class L10nEn extends L10n {
 
   @override
   String get themeNetWorthPreview => 'Preview of the theme on Today';
+
+  @override
+  String get walkthroughWalletsTitle => 'Your wallets';
+
+  @override
+  String get walkthroughWalletsBody =>
+      'Every account and its balance, plus upcoming payments, goals and budgets.';
+
+  @override
+  String get paywallHeadline => 'See where your money goes each month.';
+
+  @override
+  String get paywallHeadlineMember => 'Premium is yours.';
+
+  @override
+  String get paywallRestorePurchases => 'Restore purchases';
+
+  @override
+  String get paywallChoosePlan => 'Choose a plan';
+
+  @override
+  String paywallMonthlyEquivalent(Object price) {
+    return '$price/mo billed yearly';
+  }
+
+  @override
+  String paywallSavePercent(Object percent) {
+    return 'Save $percent%';
+  }
+
+  @override
+  String get paywallWhatElse => 'What else is included?';
+
+  @override
+  String get paywallYourBenefits => 'Your benefits';
+
+  @override
+  String get paywallFaqSaveQ => 'How much does yearly save?';
+
+  @override
+  String paywallFaqSaveA(Object monthlyTotal, Object saved, Object yearly) {
+    return 'Twelve monthly payments come to $monthlyTotal. The yearly plan is $yearly, so you keep $saved over a year.';
+  }
+
+  @override
+  String get paywallFaqCancelQ => 'Can I cancel anytime?';
+
+  @override
+  String get paywallFaqCancelA =>
+      'Yes. Turn off renewal in your app store’s subscription settings, and you keep access until the period you paid for ends. Lifetime access never renews.';
 }
