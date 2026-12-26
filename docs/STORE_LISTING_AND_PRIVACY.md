@@ -4,7 +4,7 @@ Instructions for a future Claude Code session (usually on the Mac, where the
 iOS release is built). Read this before touching Google Play Console or
 App Store Connect.
 
-Last full update: Google Play **26 Dec 2026** (all 10 languages, new text and violet images, saved as a draft to go live with 6.0.0). App Store: **4 Nov 2026** (iOS 5.2.1 build 43 prepared; iOS live version was 4.2.0).
+Last full update: Google Play **26 Dec 2026** (all 10 languages, new text and violet images, going live with 6.0.0). App Store: **4 Nov 2026** (iOS 5.2.1 build 43 prepared; iOS live version was 4.2.0).
 
 ---
 
@@ -50,7 +50,8 @@ App: *The Accountant: Money Manager*. Developer id `7767660740826235740`, app id
 **Store listing:** Grow users → Store presence → Main store listing.
 1. Use the language chip at the top, or **Next language**, to switch locale.
 2. Paste the title, short and full text for each locale.
-3. Click **Save as draft**.
+3. Click **Save as draft** after each language.
+4. After the last one: **Next** → *AI asset declaration* → **Don't label assets** → **Save**. Only then do the changes reach *Publishing overview*.
 
 **Images:** each slot's **Open asset library** opens a side panel. A file put in
 that panel's file input attaches to the open slot at once.
@@ -58,7 +59,8 @@ that panel's file input attaches to the open slot at once.
 - Give files unique names (`v6-<locale>-phone-01-overview.jpg`). The library is shared by all languages.
 - Identical files are merged, so the tablet set can be sent to both tablet slots.
 - An upload can hang on "Processing…". Send the same file again.
-- Never label an asset as AI-generated. If asked, pick "Don't label".
+- Play calls Malay `ms-MY` and Persian `fa-IR`; the repo files are `ms` and `fa`.
+- Keep the tab in front while a script uploads. Chrome slows timers in a background tab.
 - Skip **Import a file** for the text. It runs the text through AI.
 
 **Keywords:** titles and short texts use phrases people really type. They come from
