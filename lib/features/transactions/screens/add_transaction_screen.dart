@@ -20,6 +20,8 @@ import 'package:the_accountant/data/models/wallet.dart' show WalletType;
 import 'package:the_accountant/data/models/transaction.dart'
     show TransactionSpecialType;
 import 'package:the_accountant/features/categories/providers/category_provider.dart';
+import 'package:the_accountant/core/domain/regional_preferences.dart';
+import 'package:the_accountant/core/utils/number_formatter.dart';
 import 'package:the_accountant/features/settings/providers/settings_provider.dart';
 import 'package:the_accountant/features/split/screens/split_bill_screen.dart';
 import 'package:the_accountant/features/transactions/providers/transaction_provider.dart'
@@ -1263,7 +1265,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _buildHeader(canTransfer, currencySymbol),
+                        _buildHeader(canTransfer, currentWallet),
                         sheet,
                       ],
                     ),
@@ -1348,7 +1350,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   }
 
   /// The type control and the big amount, on the page's own sky.
-  Widget _buildHeader(bool canTransfer, String currencySymbol) {
+  Widget _buildHeader(bool canTransfer, Wallet wallet) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         SunriseSpace.screenX,
@@ -1361,7 +1363,10 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         children: [
           _buildTypeSelector(canTransfer),
           const SizedBox(height: 18),
-          _buildAmountDisplay(currencySymbol),
+          _buildAmountDisplay(
+            CurrencyInfo.getSymbol(wallet.currency),
+            wallet.useDecimals,
+          ),
         ],
       ),
     );
@@ -1399,12 +1404,25 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
 
   /// The amount, large in the accent, decimals at half strength. Tapping
   /// opens the calculator keypad.
-  Widget _buildAmountDisplay(String currencySymbol) {
+  Widget _buildAmountDisplay(String currencySymbol, bool useDecimals) {
     final c = context.sunrise;
     final l10n = L10n.of(context);
     final hasAmount = _amount > 0;
-    final whole = _formatAmount(_amount.truncateToDouble());
-    final cents = ((_amount * 100).round() % 100).toString().padLeft(2, '0');
+    // Written the way the rest of the app writes money.
+    final format = ref.watch(numberFormatSettingProvider);
+    final total = (_amount * 100).round();
+    final whole = AppNumberFormatter.get(
+      format,
+      useDecimals: false,
+    ).format(total ~/ 100);
+    final cents = (total % 100).toString().padLeft(2, '0');
+    // A wallet without decimals still shows cents that were typed.
+    final showCents = useDecimals || total % 100 != 0;
+    // The digits always read left to right; which side of them the symbol is
+    // on turns with the reading direction.
+    final symbolLast =
+        (RegionalPreferences.symbolPosition == SymbolPosition.after) !=
+        (Directionality.of(context) == TextDirection.rtl);
     final ink = c.isDark ? const Color(0xFFEDEAFF) : c.accent;
     final big = SunriseType.amountHero.copyWith(color: ink, fontSize: 48);
 
@@ -1431,14 +1449,22 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.baseline,
                 textBaseline: TextBaseline.alphabetic,
+                textDirection: TextDirection.ltr,
                 children: [
-                  Text(currencySymbol, style: big),
-                  const SizedBox(width: 2),
+                  if (!symbolLast) ...[
+                    Text(currencySymbol, style: big),
+                    const SizedBox(width: 2),
+                  ],
                   Text(whole, style: big),
-                  Text(
-                    '.$cents',
-                    style: big.copyWith(color: ink.withValues(alpha: .5)),
-                  ),
+                  if (showCents)
+                    Text(
+                      '${AppNumberFormatter.decimalSeparator(format)}$cents',
+                      style: big.copyWith(color: ink.withValues(alpha: .5)),
+                    ),
+                  if (symbolLast) ...[
+                    const SizedBox(width: 10),
+                    Text(currencySymbol, style: big),
+                  ],
                 ],
               ),
             ),

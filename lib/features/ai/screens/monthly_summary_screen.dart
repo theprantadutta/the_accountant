@@ -16,6 +16,7 @@ import 'package:the_accountant/data/datasources/local/database_provider.dart';
 import 'package:the_accountant/features/ai/services/monthly_review_cache.dart';
 import 'package:the_accountant/features/ai_assistant/services/finance_context_builder.dart';
 import 'package:the_accountant/features/premium/utils/paywall_utils.dart';
+import 'package:the_accountant/features/settings/providers/settings_provider.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/shared/widgets/sensitive.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
@@ -151,16 +152,21 @@ class _MonthlySummaryScreenState extends ConsumerState<MonthlySummaryScreen> {
   }
 }
 
-String _money(num value, String currency) =>
-    ((value * 100).round()).formatCurrency(currency, useDecimals: true);
+/// [value] the way the rest of the app writes money.
+String _money(WidgetRef ref, num value, String currency) =>
+    ((value * 100).round()).formatCurrency(
+      currency,
+      useDecimals: ref.watch(defaultDecimalProvider),
+      numberFormat: ref.watch(numberFormatSettingProvider),
+    );
 
-class _Totals extends StatelessWidget {
+class _Totals extends ConsumerWidget {
   const _Totals({required this.snapshot});
 
   final Map<String, dynamic> snapshot;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = L10n.of(context);
     final c = context.sunrise;
     final currency = snapshot['currency'] as String;
@@ -188,7 +194,7 @@ class _Totals extends StatelessWidget {
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
               child: Text(
-                _money(spent, currency),
+                _money(ref, spent, currency),
                 style: SunriseType.balance.copyWith(color: c.onHero),
               ),
             ),
@@ -201,7 +207,7 @@ class _Totals extends StatelessWidget {
               Sensitive(
                 child: HeroTag(
                   icon: Symbols.south_west_rounded,
-                  label: l10n.summaryEarned(_money(income, currency)),
+                  label: l10n.summaryEarned(_money(ref, income, currency)),
                 ),
               ),
               if (percent != 0)
@@ -423,12 +429,12 @@ class _Goals extends ConsumerWidget {
                 iconColor: ColorUtils.hexToColor(goal.objective.color),
                 title: goal.name,
                 subtitle: l10n.goalOfTarget(
-                  _money(goal.targetAmount / 100, currency),
+                  _money(ref, goal.targetAmount / 100, currency),
                 ),
                 wrapSubtitle: (child) => Sensitive(child: child),
                 trailingWidget: Sensitive(
                   child: Text(
-                    _money(goal.currentAmount / 100, currency),
+                    _money(ref, goal.currentAmount / 100, currency),
                     style: SunriseType.amount.copyWith(color: c.ink),
                   ),
                 ),
@@ -446,7 +452,7 @@ class _Goals extends ConsumerWidget {
   }
 }
 
-class _CategoryRow extends StatelessWidget {
+class _CategoryRow extends ConsumerWidget {
   const _CategoryRow({
     required this.name,
     required this.amount,
@@ -464,7 +470,7 @@ class _CategoryRow extends StatelessWidget {
   final Color accent;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.sunrise;
     final diff = lastMonth <= 0 || (amount - lastMonth).abs() < .005
         ? null
@@ -483,7 +489,7 @@ class _CategoryRow extends StatelessWidget {
             ),
             Sensitive(
               child: Text(
-                _money(amount, currency),
+                _money(ref, amount, currency),
                 style: SunriseType.amount.copyWith(color: c.ink),
               ),
             ),
@@ -495,7 +501,7 @@ class _CategoryRow extends StatelessWidget {
           const SizedBox(height: 4),
           Sensitive(
             child: Text(
-              '${diff <= 0 ? '−' : '+'}${_money(diff.abs(), currency)} · ${_money(lastMonth, currency)}',
+              '${diff <= 0 ? '−' : '+'}${_money(ref, diff.abs(), currency)} · ${_money(ref, lastMonth, currency)}',
               style: SunriseType.caption.copyWith(
                 color: diff <= 0 ? c.positive : c.negative,
               ),

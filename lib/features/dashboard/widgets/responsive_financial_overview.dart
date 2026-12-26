@@ -248,6 +248,7 @@ class _ResponsiveFinancialOverviewState
     final l10n = L10n.of(context);
     final c = context.sunrise;
     final currency = ref.watch(defaultCurrencyProvider);
+    final decimals = ref.watch(defaultDecimalProvider);
     final nf = ref.watch(numberFormatSettingProvider);
     final net = ref.watch(creditDebtProvider).netBalance;
     final subs = ref.watch(subscriptionDashboardProvider).totalMonthlyCost;
@@ -262,6 +263,7 @@ class _ResponsiveFinancialOverviewState
             value: net.formatCurrencyWithSign(
               currency,
               isIncome: net >= 0,
+              useDecimals: decimals,
               numberFormat: nf,
             ),
             wrapValue: _sensitive,
@@ -279,7 +281,11 @@ class _ResponsiveFinancialOverviewState
             iconColor: c.accent,
             label: l10n.dashSubscriptions,
             // Already in cents (the provider normalises minor units).
-            value: subs.round().formatCurrency(currency, numberFormat: nf),
+            value: subs.round().formatCurrency(
+              currency,
+              useDecimals: decimals,
+              numberFormat: nf,
+            ),
             wrapValue: _sensitive,
             footer: Text(
               l10n.todayMonthly,

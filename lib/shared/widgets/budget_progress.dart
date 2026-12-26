@@ -106,11 +106,15 @@ class BudgetProgressCard extends ConsumerWidget {
               children: [
                 Expanded(
                   child: Sensitive(
-                    child: Text(
-                      '${money(progress.spent)} / ${money(progress.limit)}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: SunriseType.caption.copyWith(color: c.muted),
+                    // Shrunk rather than cut: half a figure is a wrong figure.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        '${money(progress.spent)} / ${money(progress.limit)}',
+                        maxLines: 1,
+                        style: SunriseType.caption.copyWith(color: c.muted),
+                      ),
                     ),
                   ),
                 ),

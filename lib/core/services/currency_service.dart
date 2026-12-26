@@ -569,6 +569,8 @@ class CurrencyInfo {
     'VND': '₫',
     'NGN': '₦',
     'KES': 'KSh',
+    'ETB': 'Br',
+    'IRR': '﷼',
     'GHS': 'GH₵',
     'COP': '\$',
     'ARS': '\$',
