@@ -254,12 +254,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     } else {
       _transactionType = widget.initialType;
       _initDefaults();
-      // Auto-focus title field only if title is empty
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (_titleController.text.isEmpty) {
-          _titleFocusNode.requestFocus();
-        }
-      });
+      // Nothing takes focus by itself: a keyboard over half the form pushed
+      // the type and the amount off the top before they had been seen.
     }
   }
 
@@ -1265,6 +1261,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         body: SunriseBackground(
           child: Column(
             children: [
+              // Stays put, so the form never scrolls behind the clock.
+              SunriseContentWidth(child: _buildTopBar()),
               Expanded(
                 child: SingleChildScrollView(
                   keyboardDismissBehavior:
@@ -1298,9 +1296,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     };
   }
 
-  /// The top of the form: close, title, scan (or delete), the type control
-  /// and the big amount, on the page's own sky.
-  Widget _buildHeader(bool canTransfer, String currencySymbol) {
+  /// Close, title, and describe / scan (or delete), clear of the status bar.
+  Widget _buildTopBar() {
     final c = context.sunrise;
     final l10n = L10n.of(context);
     final title = _isEditing
@@ -1318,47 +1315,58 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         SunriseSpace.screenX,
         8,
       ),
+      child: Row(
+        children: [
+          SunriseIconButton(
+            icon: Symbols.close_rounded,
+            tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+            onTap: () => Navigator.of(context).pop(),
+          ),
+          Expanded(
+            child: Text(
+              title,
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: SunriseType.section.copyWith(color: c.ink),
+            ),
+          ),
+          if (_isEditing)
+            SunriseIconButton(
+              icon: Symbols.delete_rounded,
+              tooltip: l10n.addDelete,
+              onTap: _deleteTransaction,
+            )
+          else ...[
+            SunriseIconButton(
+              icon: Symbols.auto_awesome_rounded,
+              tooltip: l10n.quickAddTitle,
+              onTap: _quickAdd,
+            ),
+            const SizedBox(width: 8),
+            SunriseIconButton(
+              icon: Symbols.document_scanner_rounded,
+              tooltip: l10n.addScanReceipt,
+              onTap: _scanReceipt,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// The type control and the big amount, on the page's own sky.
+  Widget _buildHeader(bool canTransfer, String currencySymbol) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        SunriseSpace.screenX,
+        8,
+        SunriseSpace.screenX,
+        8,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              SunriseIconButton(
-                icon: Symbols.close_rounded,
-                tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                onTap: () => Navigator.of(context).pop(),
-              ),
-              Expanded(
-                child: Text(
-                  title,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: SunriseType.section.copyWith(color: c.ink),
-                ),
-              ),
-              if (_isEditing)
-                SunriseIconButton(
-                  icon: Symbols.delete_rounded,
-                  tooltip: l10n.addDelete,
-                  onTap: _deleteTransaction,
-                )
-              else ...[
-                SunriseIconButton(
-                  icon: Symbols.auto_awesome_rounded,
-                  tooltip: l10n.quickAddTitle,
-                  onTap: _quickAdd,
-                ),
-                const SizedBox(width: 8),
-                SunriseIconButton(
-                  icon: Symbols.document_scanner_rounded,
-                  tooltip: l10n.addScanReceipt,
-                  onTap: _scanReceipt,
-                ),
-              ],
-            ],
-          ),
-          const SizedBox(height: 16),
           _buildTypeSelector(canTransfer),
           const SizedBox(height: 18),
           _buildAmountDisplay(currencySymbol),
