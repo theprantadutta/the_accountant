@@ -25,9 +25,13 @@ class AlpineScene extends StatelessWidget {
   Widget build(BuildContext context) {
     final scene = colors ?? context.sunrise.scene;
     return RepaintBoundary(
-      child: CustomPaint(
-        size: Size.infinite,
-        painter: _HeroScenePainter(scene, rise),
+      // The sun sits opposite the words, so it follows the reading direction.
+      child: Transform.flip(
+        flipX: Directionality.of(context) == TextDirection.rtl,
+        child: CustomPaint(
+          size: Size.infinite,
+          painter: _HeroScenePainter(scene, rise),
+        ),
       ),
     );
   }
