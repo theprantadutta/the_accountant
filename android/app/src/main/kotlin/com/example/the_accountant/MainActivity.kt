@@ -93,7 +93,7 @@ class MainActivity : FragmentActivity(), FlutterEngineConfigurator {
                 "remember" -> {
                     AlpineSplash.remember(
                         this,
-                        call.argument<Boolean>("night") ?: false,
+                        call.argument<Boolean>("night"),
                         call.argument<String>("language") ?: "en",
                     )
                     result.success(null)

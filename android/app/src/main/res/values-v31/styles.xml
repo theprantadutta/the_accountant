@@ -19,4 +19,20 @@
     <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowBackground">?android:colorBackground</item>
     </style>
+    <!-- Day, whatever the phone is set to: for an app with a mode of its
+         own. Handed to the system by AlpineSplash.kt. -->
+    <style name="LaunchThemeDay" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowSplashScreenBackground">#F1E2FB</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_mark_animated</item>
+        <item name="android:windowSplashScreenAnimationDuration">600</item>
+    </style>
+    <!-- Night, whatever the phone is set to: for an app with a mode of its
+         own. Handed to the system by AlpineSplash.kt. -->
+    <style name="LaunchThemeNight" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowSplashScreenBackground">#242A5A</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_mark_animated</item>
+        <item name="android:windowSplashScreenAnimationDuration">600</item>
+    </style>
 </resources>

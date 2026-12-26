@@ -27,9 +27,10 @@ abstract final class NativeSplash {
   }
 
   /// Keeps the app's own mode and language for the next launch: the splash
-  /// draws before any Dart runs, when only the phone's are known.
+  /// draws before any Dart runs, when only the phone's are known. A null
+  /// [night] follows the phone.
   static Future<void> remember({
-    required bool night,
+    required bool? night,
     required String language,
   }) async {
     if (kIsWeb || (night, language) == _remembered) return;
@@ -37,7 +38,7 @@ abstract final class NativeSplash {
     await _call('remember', {'night': night, 'language': language});
   }
 
-  static (bool, String)? _remembered;
+  static (bool?, String)? _remembered;
 
   static Future<void> _call(String method, [Object? arguments]) async {
     try {

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math' as math;
+import 'package:the_accountant/core/providers/theme_provider.dart';
 import 'package:the_accountant/core/services/native_splash.dart';
 import 'package:flutter/services.dart';
 import 'package:the_accountant/core/services/analytics_service.dart';
@@ -346,7 +347,10 @@ class _AuthWrapperState extends ConsumerState<AuthWrapper>
     final gate = _gate(authState, onboardingState);
 
     NativeSplash.remember(
-      night: Theme.of(context).brightness == Brightness.dark,
+      night: switch (ref.watch(themeProvider.select((t) => t.themeMode))) {
+        ThemeMode.system => null,
+        final mode => mode == ThemeMode.dark,
+      },
       language: Localizations.localeOf(context).languageCode,
     );
     // Sign-in, the terms, the lock: ready as soon as they have been laid out.

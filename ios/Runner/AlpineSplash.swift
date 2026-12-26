@@ -72,7 +72,12 @@ final class AlpineSplash: UIView {
       case "remember":
         // The app's own mode and language, for the next launch.
         let arguments = call.arguments as? [String: Any]
-        UserDefaults.standard.set(arguments?["night"] as? Bool ?? false, forKey: nightKey)
+        // No mode of its own means that the app follows the phone.
+        if let night = arguments?["night"] as? Bool {
+          UserDefaults.standard.set(night, forKey: nightKey)
+        } else {
+          UserDefaults.standard.removeObject(forKey: nightKey)
+        }
         UserDefaults.standard.set(arguments?["language"] as? String ?? "en", forKey: languageKey)
         result(nil)
       default:

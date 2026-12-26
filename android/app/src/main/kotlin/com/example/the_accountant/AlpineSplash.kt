@@ -3,6 +3,7 @@ package com.pranta.the_accountant
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.graphics.PixelFormat
 import android.graphics.PorterDuff
 import android.os.Build
@@ -42,12 +43,30 @@ internal class AlpineSplash private constructor(
         fun attach(activity: Activity, onMoving: () -> Unit): AlpineSplash =
             AlpineSplash(activity, onMoving).also { it.show() }
 
-        /** Remembers the app's own mode and language for the next launch. */
-        fun remember(context: Context, night: Boolean, language: String) {
-            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                .putBoolean("night", night)
-                .putString("language", language)
-                .apply()
+        /**
+         * Remembers the app's own mode and language for the next launch.
+         * [night] is null when the app follows the phone.
+         *
+         * From Android 12 the system draws the first screen itself, in the
+         * phone's mode, so it has to be told of the app's as well.
+         */
+        fun remember(activity: Activity, night: Boolean?, language: String) {
+            activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().run {
+                if (night == null) remove("night") else putBoolean("night", night)
+                putString("language", language)
+                val told = night != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+                putBoolean("systemTold", told)
+                apply()
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                activity.splashScreen.setSplashScreenTheme(
+                    when (night) {
+                        null -> Resources.ID_NULL
+                        true -> R.style.LaunchThemeNight
+                        false -> R.style.LaunchThemeDay
+                    }
+                )
+            }
         }
 
         // `splashTagline` in the ARB files.
@@ -66,9 +85,10 @@ internal class AlpineSplash private constructor(
     }
 
     private val main = Handler(Looper.getMainLooper())
-    private val groundNight = activity.resources.configuration.uiMode and
-        Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
     private val night: Boolean
+
+    /** The mode of the still screen before this one, which we start out as. */
+    private val groundNight: Boolean
     private val tagline: String
 
     /** Set in Developer options or by "Remove animations". */
@@ -87,7 +107,10 @@ internal class AlpineSplash private constructor(
 
     init {
         val prefs = activity.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        night = prefs.getBoolean("night", groundNight)
+        val phoneNight = activity.resources.configuration.uiMode and
+            Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+        night = prefs.getBoolean("night", phoneNight)
+        groundNight = if (prefs.getBoolean("systemTold", false)) night else phoneNight
         val language = prefs.getString("language", null) ?: Locale.getDefault().language
         tagline = TAGLINES[language] ?: TAGLINES.getValue("en")
     }
@@ -95,7 +118,14 @@ internal class AlpineSplash private constructor(
     private fun show() {
         val root = activity.window.decorView as ViewGroup
         // The first frame again, under the surface, until that has drawn one.
-        val first = View(activity).apply { setBackgroundResource(R.drawable.launch_background) }
+        val mode = Configuration(activity.resources.configuration).apply {
+            uiMode = uiMode and Configuration.UI_MODE_NIGHT_MASK.inv() or
+                if (groundNight) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+        }
+        val first = View(activity).apply {
+            background = activity.createConfigurationContext(mode)
+                .getDrawable(R.drawable.launch_background)
+        }
         backing = first
         val box = FrameLayout(activity).apply {
             isClickable = true
