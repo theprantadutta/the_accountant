@@ -4,7 +4,7 @@ Instructions for a future Claude Code session (usually on the Mac, where the
 iOS release is built). Read this before touching Google Play Console or
 App Store Connect.
 
-Last full update: **4 Nov 2026** (iOS 5.2.1 build 43 prepared; iOS live version was 4.2.0).
+Last full update: Google Play **26 Dec 2026** (all 10 languages, new text and violet images, saved as a draft to go live with 6.0.0). App Store: **4 Nov 2026** (iOS 5.2.1 build 43 prepared; iOS live version was 4.2.0).
 
 ---
 
@@ -51,6 +51,22 @@ App: *The Accountant: Money Manager*. Developer id `7767660740826235740`, app id
 1. Use the language chip at the top, or **Next language**, to switch locale.
 2. Paste the title, short and full text for each locale.
 3. Click **Save as draft**.
+
+**Images:** each slot's **Open asset library** opens a side panel. A file put in
+that panel's file input attaches to the open slot at once.
+- Add screenshots one at a time. Several at once land in random order.
+- Give files unique names (`v6-<locale>-phone-01-overview.jpg`). The library is shared by all languages.
+- Identical files are merged, so the tablet set can be sent to both tablet slots.
+- An upload can hang on "Processing…". Send the same file again.
+- Never label an asset as AI-generated. If asked, pick "Don't label".
+- Skip **Import a file** for the text. It runs the text through AI.
+
+**Keywords:** titles and short texts use phrases people really type. They come from
+Google Play's own search suggestions per country (Dec 2026): bn খরচের হিসাব / আয় ব্যয় হিসাব,
+hi खर्च डायरी / हिसाब-किताब, de Haushaltsbuch / Ausgaben-Manager, fr budget mensuel / dépenses
+quotidiennes, pt gastos diários / despesas mensais, ms bajet / perbelanjaan bulanan,
+fa حسابداری شخصی / هزینه‌های روزانه, sw bajeti yangu, am ወጪና ገቢ መዝገብ. On that date
+the app was in the listed results only for its own name, so compare against that later.
 
 When scripting the fields, set the values with the native value setter, fire
 `input` and `change` events, and check that the language chip shows the

@@ -4,27 +4,27 @@
     "keywords": "spending,planner,personal,finance,income,bill,saving,goal,loan,debt,wallet,receipt,net,worth,zakat"
   },
   "bn-BD": {
-    "subtitle": "খরচ ও বাজেট প্ল্যানার",
-    "keywords": "আয়,ব্যয়,সঞ্চয়,ধার,দেনা,ঋণ,বিল,রসিদ,ওয়ালেট,লেনদেন,expense,budget,tracker,money"
+    "subtitle": "আয় ব্যয় ও বাজেট খাতা",
+    "keywords": "হিসাবের,সঞ্চয়,ধার,দেনা,ঋণ,বিল,রসিদ,ওয়ালেট,লেনদেন,টাকা,hisab,khata,expense,budget,tracker,money"
   },
   "hi-IN": {
-    "subtitle": "खर्च ट्रैकर और बजट प्लानर",
-    "keywords": "हिसाब,किताब,खाता,बही,आय,व्यय,बचत,उधार,कर्ज,बिल,रसीद,वॉलेट,पैसा,expense,budget,tracker"
+    "subtitle": "हिसाब-किताब और बजट प्लानर",
+    "keywords": "खर्चा,बुक,खाता,बही,आय,व्यय,बचत,उधार,कर्ज,बिल,रसीद,पैसा,मनी,hisab,kharcha,expense,budget,tracker"
   },
   "de-DE": {
-    "subtitle": "Ausgaben & Budgetplaner",
-    "keywords": "finanzen,haushalt,kosten,einnahmen,sparen,kredit,schulden,konto,geld,kassenbuch,belege,abo,vermögen"
+    "subtitle": "Ausgaben-Manager & Budget",
+    "keywords": "budgetplaner,finanzen,kosten,einnahmen,sparen,kredit,schulden,konto,geld,kassenbuch,belege,abo"
   },
   "fr-FR": {
-    "subtitle": "Suivi dépenses et budget",
-    "keywords": "gestion,compte,argent,revenus,épargne,prêt,dette,portefeuille,reçu,objectif,patrimoine,factures"
+    "subtitle": "Gestion et dépenses, coach IA",
+    "keywords": "finances,compte,argent,revenus,épargne,prêt,dette,portefeuille,reçu,objectif,patrimoine,factures"
   },
   "pt-PT": {
-    "subtitle": "Controlo de gastos e orçamento",
-    "keywords": "despesas,finanças,pessoais,contas,receitas,poupança,empréstimo,dívida,carteira,recibo,metas,faturas"
+    "subtitle": "Despesas mensais e orçamento",
+    "keywords": "controlo,dinheiro,finanças,pessoais,contas,receitas,poupança,empréstimo,dívida,carteira,recibo"
   },
   "ms": {
-    "subtitle": "Penjejak Belanja & Bajet",
+    "subtitle": "Rekod Belanja & Wang",
     "keywords": "kewangan,perbelanjaan,simpanan,pinjaman,hutang,dompet,resit,pendapatan,akaun,duit,bil,expense,budget"
   }
 }
