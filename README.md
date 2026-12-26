@@ -1,26 +1,26 @@
 # The Accountant
 
-A modern, privacy-focused personal finance management app built with Flutter. Features the Sunrise design in light and dark, local-first data storage, and optional cloud sync.
+A modern, privacy-focused personal finance management app built with Flutter. Features the Alpine design in light and dark, local-first data storage, and optional cloud sync.
 
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/1_home_screen.png" width="160" alt="Today"/>
-  <img src="screenshots/2_ai_coach.png" width="160" alt="AI money coach"/>
-  <img src="screenshots/3_ai_monthly_summary.png" width="160" alt="AI monthly summary"/>
-  <img src="screenshots/4_stats.png" width="160" alt="Stats"/>
-  <img src="screenshots/5_activity.png" width="160" alt="Activity"/>
+  <img src="screenshots/01_home.png" width="160" alt="Today"/>
+  <img src="screenshots/02_coach.png" width="160" alt="AI money coach"/>
+  <img src="screenshots/03_summary.png" width="160" alt="AI monthly summary"/>
+  <img src="screenshots/04_stats.png" width="160" alt="Stats"/>
+  <img src="screenshots/05_activity.png" width="160" alt="Activity"/>
 </p>
 
 <p align="center">
-  <img src="screenshots/6_wallets.png" width="160" alt="Wallets"/>
-  <img src="screenshots/7_budgets.png" width="160" alt="Budgets"/>
-  <img src="screenshots/8_ai_describe_it.png" width="160" alt="Describe it"/>
-  <img src="screenshots/9_appearance.png" width="160" alt="Appearance"/>
-  <img src="screenshots/10_premium.png" width="160" alt="Premium"/>
+  <img src="screenshots/06_wallets.png" width="160" alt="Wallets"/>
+  <img src="screenshots/07_budgets.png" width="160" alt="Budgets"/>
+  <img src="screenshots/08_add.png" width="160" alt="Add an expense"/>
+  <img src="screenshots/09_themes.png" width="160" alt="Appearance"/>
+  <img src="screenshots/11_home_dark.png" width="160" alt="Dark mode"/>
 </p>
 
-Tablet screenshots are in [`tablet_screenshots/`](tablet_screenshots/).
+Tablet screenshots are in [`tablet_screenshots/`](tablet_screenshots/), and how all of them are made is in [`docs/SCREENSHOTS.md`](docs/SCREENSHOTS.md).
 
 ## Features
 
@@ -39,7 +39,7 @@ Tablet screenshots are in [`tablet_screenshots/`](tablet_screenshots/).
 - **Financial Chat Assistant** - Ask questions about your finances
 
 ### Design
-- **Dark Theme** - Modern glassmorphic design with neon accents
+- **Alpine Design** - Calm violet mountain scenes, in light and dark
 - **Smooth Animations** - Staggered animations and micro-interactions
 - **Responsive Layout** - Optimized for all screen sizes
 
