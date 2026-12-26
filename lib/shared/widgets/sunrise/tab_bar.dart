@@ -4,7 +4,6 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_colors.dart';
 import 'package:the_accountant/core/themes/sunrise/sunrise_tokens.dart';
 import 'package:the_accountant/shared/widgets/sunrise/pressable.dart';
-import 'package:the_accountant/shared/widgets/sunrise/sunrise_background.dart';
 
 /// One destination in the [SunriseTabBar].
 class SunriseTabItem {
@@ -25,7 +24,7 @@ class SunriseTabItem {
   final bool badge;
 }
 
-/// The frosted five-slot tab bar: two tabs, the Add button, two tabs.
+/// The five-slot tab bar: two tabs, the Add button, two tabs.
 class SunriseTabBar extends StatelessWidget {
   const SunriseTabBar({
     super.key,
@@ -48,9 +47,13 @@ class SunriseTabBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.sunrise;
     final bottom = MediaQuery.paddingOf(context).bottom;
-    return SunriseGlass(
-      color: c.tabBar,
-      border: Border(top: BorderSide(color: c.tabBarBorder)),
+    // Solid. Frosted, it blurred the page behind it on every frame of every
+    // scroll, for the twentieth of it that showed through.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: Color.alphaBlend(c.tabBar, c.base),
+        border: Border(top: BorderSide(color: c.tabBarBorder)),
+      ),
       child: Padding(
         padding: EdgeInsets.only(top: 8, bottom: bottom > 0 ? bottom : 10),
         child: SizedBox(
