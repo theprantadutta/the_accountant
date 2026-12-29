@@ -65,11 +65,9 @@ class NotificationTile extends StatelessWidget {
                           notification.title,
                           style: AppTypography.labelLarge.copyWith(
                             fontWeight: isRead
-                                ? FontWeight.normal
-                                : FontWeight.w600,
-                            color: isRead
-                                ? AppColors.textSecondary
-                                : AppColors.textPrimary,
+                                ? FontWeight.w500
+                                : FontWeight.w700,
+                            color: AppColors.textPrimary,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -91,9 +89,9 @@ class NotificationTile extends StatelessWidget {
                   Text(
                     notification.body,
                     style: AppTypography.bodySmall.copyWith(
-                      color: isRead
-                          ? AppColors.textMuted
-                          : AppColors.textSecondary,
+                      // Read is told by the missing dot and tint. Faded text
+                      // as well made it too faint to read again.
+                      color: AppColors.textSecondary,
                     ),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -102,7 +100,7 @@ class NotificationTile extends StatelessWidget {
                   Text(
                     _formatTimeAgo(context, notification.createdAt),
                     style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.textMuted,
+                      color: AppColors.textSecondary,
                     ),
                   ),
                 ],
