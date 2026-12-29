@@ -6866,7 +6866,7 @@ class L10nMs extends L10n {
 
   @override
   String get settingsFaq09Answer =>
-      'Boleh! Semasa menambah atau mengedit transaksi, anda boleh menaip dalam ruangan nota. Pengguna Premium juga boleh mengimbas resit dengan pengimbas resit AI, yang mengambil jumlah dan butiran peniaga secara automatik.';
+      'Ya! Semasa menambah atau menyunting transaksi, anda boleh menaip nota di ruang nota. Anda juga boleh mengimbas resit; jumlah, tarikh dan kedai akan diisi untuk anda semak.';
 
   @override
   String get settingsFaqSectionWalletsCurrencies => 'Dompet & Mata Wang';
@@ -6876,7 +6876,7 @@ class L10nMs extends L10n {
 
   @override
   String get settingsFaq10Answer =>
-      'Aplikasi ini menyokong empat jenis akaun: Tunai, Akaun bank, Kad kredit dan Langganan. Untuk menambah akaun baharu, pergi ke \"Akaun Anda\" di papan pemuka dan ketik \"Tambah Akaun\". Setiap akaun boleh ada nama, ikon, warna dan mata wangnya sendiri. Akaun pertama anda dijadikan akaun lalai secara automatik. Untuk kad kredit, anda juga boleh tetapkan had kredit dan hari kitaran bil supaya dapat menjejak baki kredit yang ada.';
+      'Buka Lagi > Dompet, atau ketik Dompet pada kad nilai bersih di Hari Ini. Tambah seberapa banyak yang anda mahu: tunai, akaun bank, kad kredit dan lain-lain. Setiap satu ada nama, ikon, warna dan mata wang sendiri. Kad kredit juga ada had dan hari bil, supaya anda tahu baki yang masih boleh digunakan.';
 
   @override
   String get settingsFaq11Question =>
@@ -6925,7 +6925,7 @@ class L10nMs extends L10n {
 
   @override
   String get settingsFaq16Answer =>
-      'Pergi ke tab Bajet dan ketik \"Bajet baharu\". Pilih nama, tetapkan had perbelanjaan, pilih tempoh (mingguan/bulanan) dan pilih kategori yang mahu dijejak. Aplikasi akan memberi amaran apabila anda menghampiri had.';
+      'Pergi ke Lagi > Bajet dan cipta satu. Pilih nama, tetapkan had, pilih tempoh (harian, mingguan, bulanan, tahunan atau sendiri) dan kategori. Anda diberi amaran apabila hampir mencapai had, dan sekali lagi jika melebihinya.';
 
   @override
   String get settingsFaq17Question => 'Apakah matlamat simpanan?';
@@ -6956,7 +6956,7 @@ class L10nMs extends L10n {
 
   @override
   String get settingsFaq20Answer =>
-      'Pergi ke Tetapan > Pengurusan Data > Eksport Data. Pilih julat tarikh, pilih CSV (untuk hamparan) atau PDF (untuk laporan berformat) dan ketik Eksport. Anda boleh memasukkan atau mengecualikan pecahan mengikut kategori dan dompet. Ini ciri Premium.';
+      'Pergi ke Lagi > Eksport Data. Pilih tarikh dan ketik Eksport. CSV untuk hamparan adalah percuma. Laporan PDF termasuk dalam Premium, atau buka satu dengan menonton iklan pendek.';
 
   @override
   String get settingsFaq21Question =>
@@ -6975,14 +6975,14 @@ class L10nMs extends L10n {
 
   @override
   String get settingsFaq22Answer =>
-      'Premium membuka: AI tanpa had (jurulatih, ringkasan bulanan, bacaan resit dan Terangkan) tanpa iklan, Segerak Awan, laporan PDF, Tema Premium, dan membuang had pada dompet, kategori, bajet, matlamat dan kaedah pembayaran. Anda juga mendapat sokongan keutamaan.';
+      'Premium memberi anda AI tanpa had (jurulatih, ringkasan bulanan, bacaan resit dan tambah dengan menerangkan), penyegerakan awan merentas peranti, laporan PDF dan semua tema premium, tanpa iklan.';
 
   @override
   String get settingsFaq23Question => 'Apakah had untuk pengguna percuma?';
 
   @override
   String get settingsFaq23Answer =>
-      'Pengguna percuma boleh mencipta sehingga 3 dompet, 10 kategori sendiri, 3 bajet aktif, 2 matlamat/pinjaman aktif dan 5 kaedah pembayaran. Naik taraf ke Premium membuang semua had ini.';
+      'Tiada had untuk dompet, kategori, bajet, matlamat atau kaedah pembayaran. Sandaran dan eksport CSV juga percuma. Versi percuma termasuk 10 permintaan AI sebulan, dan anda boleh dapat lagi dengan menonton iklan pendek.';
 
   @override
   String get settingsFaq24Question =>
@@ -7027,7 +7027,7 @@ class L10nMs extends L10n {
 
   @override
   String get settingsFaq29Answer =>
-      'Pembelian Premium diurus melalui Google Play. Pergi ke tetapan langganan Google Play anda untuk melihat atau mengurus pelan anda. Premium tersedia sebagai pembelian bulanan, tahunan atau sekali bayar seumur hidup.';
+      'Pelan anda dibil oleh gedung aplikasi tempat anda mendapatkan aplikasi ini. Buka tetapan langganan di situ untuk melihat, menukar atau membatalkannya. Premium boleh dibeli secara bulanan, tahunan atau sekali bayar seumur hidup.';
 
   @override
   String get settingsFaqSectionPrivacySecurity => 'Privasi & Keselamatan';

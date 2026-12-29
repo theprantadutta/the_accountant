@@ -123,7 +123,16 @@ void main() {
     expect(find.text('Recovery code'), findsWidgets);
   });
 
-  for (final locale in const [Locale('de'), Locale('fa'), Locale('bn')]) {
+  for (final locale in const [
+    Locale('de'),
+    Locale('fa'),
+    Locale('bn'),
+    Locale('es'),
+    Locale('it'),
+    Locale('id'),
+    Locale('ar'),
+    Locale('th'),
+  ]) {
     testWidgets('the explainer lays out in ${locale.languageCode}', (
       tester,
     ) async {

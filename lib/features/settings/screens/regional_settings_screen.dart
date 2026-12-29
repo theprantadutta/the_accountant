@@ -374,7 +374,7 @@ Future<T?> _pickOne<T>({
 }) {
   return showModalBottomSheet<T>(
     context: context,
-    // Eleven languages do not fit a default sheet on a short or wide screen;
+    // The language list does not fit a default sheet on a short or wide screen;
     // the last few were cut off and could not be chosen. The list scrolls.
     isScrollControlled: true,
     builder: (context) => SafeArea(

@@ -6872,7 +6872,7 @@ class L10nPt extends L10n {
 
   @override
   String get settingsFaq09Answer =>
-      'Sim! Ao adicionar ou editar uma transação, pode escrever no campo de notas. Os utilizadores Premium também podem digitalizar recibos com o leitor de recibos com IA, que extrai automaticamente o valor e o comerciante.';
+      'Sim! Ao adicionar ou editar uma transação, pode escrever no campo de notas. Também pode digitalizar um recibo: o valor, a data e a loja ficam preenchidos, basta confirmar.';
 
   @override
   String get settingsFaqSectionWalletsCurrencies => 'Carteiras e moedas';
@@ -6882,7 +6882,7 @@ class L10nPt extends L10n {
 
   @override
   String get settingsFaq10Answer =>
-      'A app tem quatro tipos de conta: Dinheiro, Conta bancária, Cartão de crédito e Subscrição. Para adicionar uma conta, vá a «As suas contas» no painel e toque em «Adicionar conta». Cada conta pode ter o seu nome, ícone, cor e moeda. A primeira conta passa automaticamente a ser a predefinida. Nos cartões de crédito também pode definir o limite de crédito e o dia de faturação, para acompanhar o crédito disponível.';
+      'Abra Mais > Carteiras, ou toque em Carteiras no cartão do património em Hoje. Adicione quantas quiser: dinheiro, contas bancárias, cartões de crédito e mais. Cada uma tem nome, ícone, cor e moeda próprios. Os cartões também têm limite e dia de faturação, para ver quanto ainda está disponível.';
 
   @override
   String get settingsFaq11Question => 'Posso usar várias moedas?';
@@ -6928,7 +6928,7 @@ class L10nPt extends L10n {
 
   @override
   String get settingsFaq16Answer =>
-      'Vá ao separador Orçamentos e toque em «Novo orçamento». Escolha um nome, defina o limite de gastos, escolha o período (semanal/mensal) e as categorias a acompanhar. A app avisa-o quando se aproximar do limite.';
+      'Vá a Mais > Orçamentos e crie um. Escolha o nome, o limite, o período (diário, semanal, mensal, anual ou à sua medida) e as categorias. Recebe um alerta ao aproximar-se do limite e outro se o ultrapassar.';
 
   @override
   String get settingsFaq17Question => 'O que são objetivos de poupança?';
@@ -6959,7 +6959,7 @@ class L10nPt extends L10n {
 
   @override
   String get settingsFaq20Answer =>
-      'Vá a Definições > Gestão de dados > Exportar dados. Escolha um intervalo de datas, selecione CSV (para folhas de cálculo) ou PDF (para um relatório formatado) e toque em Exportar. Pode incluir ou excluir os detalhes por categoria e por carteira. Esta é uma funcionalidade Premium.';
+      'Vá a Mais > Exportar dados. Escolha as datas e toque em Exportar. O CSV, para folhas de cálculo, é grátis. O relatório PDF faz parte do Premium, ou pode desbloquear um vendo um anúncio curto.';
 
   @override
   String get settingsFaq21Question =>
@@ -6978,7 +6978,7 @@ class L10nPt extends L10n {
 
   @override
   String get settingsFaq22Answer =>
-      'O Premium desbloqueia: IA ilimitada (o consultor, os resumos mensais, a leitura de recibos e o Descreva-a) sem anúncios, sincronização na nuvem, relatórios PDF, temas Premium, e remove os limites de carteiras, categorias, orçamentos, objetivos e métodos de pagamento. Também tem apoio prioritário.';
+      'O Premium inclui IA ilimitada (o coach, resumos mensais, leitura de recibos e adicionar por descrição), sincronização na nuvem entre dispositivos, relatórios PDF e todos os temas premium, sem anúncios.';
 
   @override
   String get settingsFaq23Question =>
@@ -6986,7 +6986,7 @@ class L10nPt extends L10n {
 
   @override
   String get settingsFaq23Answer =>
-      'Na versão gratuita pode criar até 3 carteiras, 10 categorias personalizadas, 3 orçamentos ativos, 2 objetivos/empréstimos ativos e 5 métodos de pagamento. Ao passar a Premium, todos estes limites desaparecem.';
+      'Não há limites de carteiras, categorias, orçamentos, objetivos ou métodos de pagamento. As cópias de segurança e a exportação CSV também são grátis. A versão gratuita inclui 10 pedidos de IA por mês, e pode ganhar mais vendo um anúncio curto.';
 
   @override
   String get settingsFaq24Question => 'O que pode fazer o assistente de IA?';
@@ -7031,7 +7031,7 @@ class L10nPt extends L10n {
 
   @override
   String get settingsFaq29Answer =>
-      'As compras Premium são geridas através do Google Play. Abra as definições de subscrições do Google Play para ver ou gerir o seu plano. O Premium está disponível como compra mensal, anual ou vitalícia única.';
+      'O seu plano é cobrado pela loja onde obteve a app. Abra aí as definições de subscrições para o ver, alterar ou cancelar. O Premium pode ser mensal, anual ou vitalício com um pagamento único.';
 
   @override
   String get settingsFaqSectionPrivacySecurity => 'Privacidade e segurança';

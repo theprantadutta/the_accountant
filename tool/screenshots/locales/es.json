@@ -1,0 +1,119 @@
+{
+  "app": "es",
+  "play": "es-ES",
+  "currency": "EUR",
+  "scale": 0.95,
+  "round": 0,
+  "decimals": true,
+  "numberFormat": "dot_comma",
+  "symbolAfter": true,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "Lucía",
+  "wallets": {
+    "bank": "Cuenta bancaria",
+    "savings": "Ahorros",
+    "cash": "Efectivo",
+    "card": "Tarjeta de crédito"
+  },
+  "titles": {
+    "rent": "Alquiler",
+    "salary": "Sueldo",
+    "freelance": "Diseño freelance",
+    "market": "Mercado del barrio",
+    "coffee": "Café",
+    "bus": "Billetes de bus",
+    "lunch": "Almuerzo con Marta",
+    "internet": "Internet de casa",
+    "taxi": "Taxi a casa",
+    "cinema": "Noche de cine",
+    "dinner": "Cena fuera",
+    "electricity": "Factura de la luz",
+    "pharmacy": "Farmacia",
+    "shoes": "Zapatillas para correr",
+    "books": "Libros",
+    "gift": "Regalo de cumpleaños",
+    "streaming": "Películas en streaming",
+    "music": "Suscripción de música",
+    "lent": "Préstamo a Pablo",
+    "cardPayment": "Pago de la tarjeta"
+  },
+  "goals": {
+    "holiday": "Vacaciones de verano",
+    "laptop": "Portátil nuevo",
+    "emergency": "Fondo de emergencia"
+  },
+  "add": {
+    "amount": 15.263157894736842,
+    "title": "Almuerzo con Marta"
+  },
+  "coach": {
+    "question": "¿Voy bien con mis presupuestos?",
+    "answer": "Sí, **los cuatro van bien** y quedan {days} días de mes.\n\n- **Comida:** {food} de {foodBudget}\n- **Supermercado:** {groceries} de {groceriesBudget}\n- **Compras:** {shopping} de {shoppingBudget}\n- **Transporte:** {transport} de {transportBudget}\n\nSupermercado es el más cercano a su límite. Te quedan **{groceriesLeft}**, así que con unos **{groceriesPerDay} al día** no te pasas.\n\n¿Quieres que te avise antes de superarlo?",
+    "before": {
+      "question": "¿Cuánto he gastado en comida?",
+      "answer": "Este mes has gastado **{food}** en comida. Te quedan **{foodLeft}** de tu presupuesto."
+    }
+  },
+  "review": "Ingresaste **{earned}** y gastaste **{spent}**, así que este mes te quedaron **{saved}**.\n\n- **Supermercado** sumó {groceries}, tu mayor gasto después del alquiler.\n- **Compras** está dentro del presupuesto, con {shoppingLeft} de margen.\n- En total gastaste menos que el mes pasado.\n\nPrueba esto: pasa hoy una parte a tu fondo de emergencia.",
+  "captions": {
+    "home": {
+      "top": "Tu dinero,",
+      "accent": "de un vistazo",
+      "sub": "Patrimonio, gastos y todas tus cuentas en una vista clara."
+    },
+    "coach": {
+      "top": "Pregunta a tu dinero",
+      "accent": "lo que quieras",
+      "sub": "Un coach de IA que conoce tus presupuestos y responde claro."
+    },
+    "add": {
+      "top": "Anótalo",
+      "accent": "en segundos",
+      "sub": "Escríbelo, díctalo o escanea un recibo. Listo."
+    },
+    "stats": {
+      "top": "Mira en qué",
+      "accent": "se va todo",
+      "sub": "Gráficos claros por semana, mes y año."
+    },
+    "budgets": {
+      "top": "Presupuestos que",
+      "accent": "marcan el ritmo",
+      "sub": "Sabes cuánto te queda y para cuántos días."
+    },
+    "wallets": {
+      "top": "Todas tus cuentas,",
+      "accent": "en un lugar",
+      "sub": "Banco, efectivo, tarjetas y ahorros, juntos."
+    },
+    "encryption": {
+      "top": "Tus datos,",
+      "accent": "cifrados",
+      "sub": "Con una frase de contraseña, ni nosotros podemos abrirlos."
+    },
+    "dark": {
+      "top": "Bonita,",
+      "accent": "de día y de noche",
+      "sub": "Clara y oscura, siempre agradable a la vista."
+    }
+  },
+  "feature": {
+    "top": "Tu dinero,",
+    "accent": "más claro.",
+    "sub": "Gastos, presupuestos y un coach de IA en una app serena."
+  },
+  "categories": {
+    "food_dining": "Comida",
+    "groceries": "Supermercado",
+    "shopping": "Compras",
+    "transportation": "Transporte",
+    "rent": "Alquiler",
+    "bills_utilities": "Facturas",
+    "entertainment": "Ocio",
+    "healthcare": "Salud",
+    "subscriptions": "Suscripciones",
+    "salary": "Sueldo",
+    "freelance": "Freelance",
+    "loan_expense": "Dinero prestado"
+  }
+}

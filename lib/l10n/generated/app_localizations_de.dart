@@ -6882,7 +6882,7 @@ class L10nDe extends L10n {
 
   @override
   String get settingsFaq09Answer =>
-      'Ja! Beim Hinzufügen oder Bearbeiten einer Buchung kannst du Notizen ins Notizfeld schreiben. Premium-Nutzer können außerdem Belege mit dem KI-Beleg-Scan erfassen, der Betrag und Händler automatisch ausliest.';
+      'Ja! Beim Hinzufügen oder Bearbeiten einer Buchung kannst du im Notizfeld Notizen eingeben. Du kannst auch einen Beleg scannen: Betrag, Datum und Geschäft werden ausgefüllt, du prüfst nur noch.';
 
   @override
   String get settingsFaqSectionWalletsCurrencies => 'Konten & Währungen';
@@ -6892,7 +6892,7 @@ class L10nDe extends L10n {
 
   @override
   String get settingsFaq10Answer =>
-      'Die App kennt vier Kontotypen: Bargeld, Bankkonto, Kreditkarte und Abo. Um ein neues Konto anzulegen, geh auf dem Dashboard zu „Deine Konten“ und tippe auf „Konto hinzufügen“. Jedes Konto kann einen eigenen Namen, ein Symbol, eine Farbe und eine Währung haben. Dein erstes Konto wird automatisch zum Standardkonto. Bei Kreditkarten kannst du außerdem ein Kreditlimit und den Abrechnungstag festlegen, damit du deinen verfügbaren Kredit im Blick hast.';
+      'Öffne Mehr > Konten oder tippe auf der Vermögenskarte unter „Heute“ auf Konten. Du kannst beliebig viele anlegen: Bargeld, Bankkonten, Kreditkarten und mehr, jeweils mit eigenem Namen, Symbol, Farbe und Währung. Kreditkarten haben zusätzlich Limit und Abrechnungstag, damit du siehst, was noch verfügbar ist.';
 
   @override
   String get settingsFaq11Question => 'Kann ich mehrere Währungen nutzen?';
@@ -6940,7 +6940,7 @@ class L10nDe extends L10n {
 
   @override
   String get settingsFaq16Answer =>
-      'Geh zum Tab Budgets und tippe auf „Neues Budget“. Gib einen Namen ein, lege dein Ausgabenlimit fest, wähle den Zeitraum (wöchentlich/monatlich) und wähle die Kategorien, die erfasst werden sollen. Die App warnt dich, wenn du dich deinem Limit näherst.';
+      'Gehe zu Mehr > Budgets und lege eines an. Wähle Namen, Limit, Zeitraum (täglich, wöchentlich, monatlich, jährlich oder eigener) und Kategorien. Du wirst gewarnt, wenn du dem Limit nahe kommst, und noch einmal, wenn du es überschreitest.';
 
   @override
   String get settingsFaq17Question => 'Was sind Sparziele?';
@@ -6971,7 +6971,7 @@ class L10nDe extends L10n {
 
   @override
   String get settingsFaq20Answer =>
-      'Geh zu Einstellungen > Datenverwaltung > Daten exportieren. Wähle einen Zeitraum, dann CSV (für Tabellen) oder PDF (für einen formatierten Bericht) und tippe auf Exportieren. Du kannst Aufschlüsselungen nach Kategorie und Konto ein- oder ausblenden. Das ist eine Premium-Funktion.';
+      'Gehe zu Mehr > Daten exportieren. Wähle den Zeitraum und tippe auf Exportieren. CSV für Tabellen ist kostenlos. Ein PDF-Bericht gehört zu Premium, oder du schaltest einen mit einer kurzen Werbung frei.';
 
   @override
   String get settingsFaq21Question =>
@@ -6989,7 +6989,7 @@ class L10nDe extends L10n {
 
   @override
   String get settingsFaq22Answer =>
-      'Premium schaltet frei: unbegrenzte KI (Coach, Monatsübersichten, Belege lesen und Beschreib es) ohne Werbung, Cloud-Sync, PDF-Berichte und Premium-Designs, und es hebt die Limits für Konten, Kategorien, Budgets, Ziele und Zahlungsmethoden auf. Außerdem bekommst du bevorzugten Support.';
+      'Premium bietet unbegrenzte KI (Coach, Monatsübersichten, Belege lesen und Beschreiben), Cloud-Sync auf allen Geräten, PDF-Berichte und alle Premium-Designs, ganz ohne Werbung.';
 
   @override
   String get settingsFaq23Question =>
@@ -6997,7 +6997,7 @@ class L10nDe extends L10n {
 
   @override
   String get settingsFaq23Answer =>
-      'Kostenlos kannst du bis zu 3 Konten, 10 eigene Kategorien, 3 aktive Budgets, 2 aktive Ziele/Darlehen und 5 Zahlungsmethoden anlegen. Mit Premium fallen all diese Limits weg.';
+      'Für Konten, Kategorien, Budgets, Ziele und Zahlungsmethoden gibt es keine Grenzen. Auch Backups und CSV-Export sind kostenlos. Die kostenlose Version enthält 10 KI-Anfragen im Monat; mit kurzer Werbung bekommst du mehr.';
 
   @override
   String get settingsFaq24Question => 'Was kann der KI-Assistent?';
@@ -7041,7 +7041,7 @@ class L10nDe extends L10n {
 
   @override
   String get settingsFaq29Answer =>
-      'Premium-Käufe werden über Google Play verwaltet. Öffne die Abo-Einstellungen in Google Play, um deinen Plan anzusehen oder zu verwalten. Premium gibt es monatlich, jährlich oder als einmaligen Kauf auf Lebenszeit.';
+      'Dein Abo wird über den Store abgerechnet, aus dem du die App hast. Öffne dort die Abo-Einstellungen, um es anzusehen, zu ändern oder zu kündigen. Premium gibt es monatlich, jährlich oder einmalig auf Lebenszeit.';
 
   @override
   String get settingsFaqSectionPrivacySecurity => 'Datenschutz & Sicherheit';

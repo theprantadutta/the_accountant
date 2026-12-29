@@ -6864,7 +6864,7 @@ class L10nSw extends L10n {
 
   @override
   String get settingsFaq09Answer =>
-      'Ndiyo! Unapoongeza au kuhariri muamala, unaweza kuandika maelezo kwenye sehemu ya maelezo. Watumiaji wa Premium pia wanaweza kuchanganua risiti kwa kichanganuzi cha risiti cha AI, kinachotoa kiasi na taarifa za mfanyabiashara chenyewe.';
+      'Ndiyo! Unapoongeza au kuhariri muamala, unaweza kuandika maelezo kwenye sehemu ya maelezo. Unaweza pia kuskani risiti; kiasi, tarehe na duka hujazwa ili ukague tu.';
 
   @override
   String get settingsFaqSectionWalletsCurrencies => 'Pochi na Sarafu';
@@ -6874,7 +6874,7 @@ class L10nSw extends L10n {
 
   @override
   String get settingsFaq10Answer =>
-      'Programu ina aina nne za akaunti: Taslimu, Akaunti ya benki, Kadi ya mkopo na Usajili. Ili kuongeza akaunti mpya, nenda \"Akaunti Zako\" kwenye dashibodi na uguse \"Ongeza Akaunti\". Kila akaunti inaweza kuwa na jina, ikoni, rangi na sarafu yake. Akaunti yako ya kwanza inawekwa kuwa chaguomsingi yenyewe. Kwa kadi za mkopo unaweza pia kuweka kikomo cha mkopo na siku ya bili ili kufuatilia mkopo uliobaki.';
+      'Fungua Zaidi > Pochi, au gusa Pochi kwenye kadi ya utajiri halisi katika Leo. Ongeza nyingi upendavyo: pesa taslimu, akaunti za benki, kadi za mkopo na zaidi. Kila moja ina jina, ikoni, rangi na sarafu yake. Kadi za mkopo pia zina kikomo na siku ya bili, ili uone kilichobaki.';
 
   @override
   String get settingsFaq11Question => 'Je, ninaweza kutumia sarafu kadhaa?';
@@ -6921,7 +6921,7 @@ class L10nSw extends L10n {
 
   @override
   String get settingsFaq16Answer =>
-      'Nenda kwenye kichupo cha Bajeti na uguse \"Bajeti mpya\". Chagua jina, weka kikomo cha matumizi, chagua kipindi (kila wiki/kila mwezi) na uchague makundi ya kufuatilia. Programu itakuarifu unapokaribia kikomo chako.';
+      'Nenda Zaidi > Bajeti na uunde moja. Chagua jina, weka kikomo, chagua kipindi (siku, wiki, mwezi, mwaka au chako mwenyewe) na kategoria. Utapata tahadhari ukikaribia kikomo, na nyingine ukikivuka.';
 
   @override
   String get settingsFaq17Question => 'Malengo ya akiba ni nini?';
@@ -6952,7 +6952,7 @@ class L10nSw extends L10n {
 
   @override
   String get settingsFaq20Answer =>
-      'Nenda Mipangilio > Usimamizi wa Data > Hamisha Data. Chagua kipindi cha tarehe, chagua CSV (kwa lahajedwali) au PDF (kwa ripoti iliyopangwa), kisha gusa Hamisha. Unaweza kujumuisha au kuacha mgawanyo kwa makundi na pochi. Hiki ni kipengele cha Premium.';
+      'Nenda Zaidi > Hamisha Data. Chagua tarehe kisha uguse Hamisha. CSV ya lahajedwali ni bure. Ripoti ya PDF ni sehemu ya Premium, au fungua moja kwa kutazama tangazo fupi.';
 
   @override
   String get settingsFaq21Question => 'Nini hutokea nikifuta data yangu?';
@@ -6970,14 +6970,14 @@ class L10nSw extends L10n {
 
   @override
   String get settingsFaq22Answer =>
-      'Premium inafungua: AI bila kikomo (mshauri, muhtasari wa kila mwezi, kusoma risiti na Ieleze) bila matangazo, Usawazishaji wa Wingu, ripoti za PDF, Mandhari za Premium, na inaondoa vikomo vya pochi, makundi, bajeti, malengo na njia za malipo. Pia unapata msaada wa kipaumbele.';
+      'Premium inakupa AI bila kikomo (kocha, muhtasari wa mwezi, kusoma risiti na kuongeza kwa kuelezea), usawazishaji wa wingu kwenye vifaa vyako, ripoti za PDF na mandhari yote ya premium, bila matangazo.';
 
   @override
   String get settingsFaq23Question => 'Vikomo vya toleo la bure ni vipi?';
 
   @override
   String get settingsFaq23Answer =>
-      'Watumiaji wa bure wanaweza kuunda hadi pochi 3, makundi 10 yao wenyewe, bajeti 3 zinazotumika, malengo/mikopo 2 inayotumika na njia 5 za malipo. Kupandisha hadi Premium kunaondoa vikomo hivi vyote.';
+      'Hakuna kikomo cha pochi, kategoria, bajeti, malengo au njia za malipo. Nakala rudufu na kuhamisha CSV pia ni bure. Toleo la bure lina maombi 10 ya AI kwa mwezi, na unaweza kupata zaidi kwa kutazama tangazo fupi.';
 
   @override
   String get settingsFaq24Question => 'Msaidizi wa AI anaweza kufanya nini?';
@@ -7021,7 +7021,7 @@ class L10nSw extends L10n {
 
   @override
   String get settingsFaq29Answer =>
-      'Ununuzi wa Premium unasimamiwa kupitia Google Play. Nenda kwenye mipangilio ya usajili ya Google Play ili kuona au kusimamia mpango wako. Premium inapatikana kwa malipo ya kila mwezi, kila mwaka, au ununuzi wa mara moja wa maisha yote.';
+      'Mpango wako hulipishwa na duka ulikopata programu. Fungua mipangilio ya usajili katika duka hilo ili kuuona, kuubadilisha au kuughairi. Premium hupatikana kwa mwezi, kwa mwaka au malipo ya mara moja ya maisha.';
 
   @override
   String get settingsFaqSectionPrivacySecurity => 'Faragha na Usalama';

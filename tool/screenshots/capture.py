@@ -26,7 +26,8 @@ OUT = ROOT / "build" / "screenshots"
 ANDROID_ID = "com.pranta.theaccountant.screenshots"
 IOS_ID = "com.pranta.theaccountant"
 PORT = 8917
-LANGUAGES = ["en", "bn", "hi", "de", "fr", "pt", "ms", "fa", "sw", "am"]
+LANGUAGES = ["en", "bn", "hi", "de", "fr", "pt", "ms", "fa", "sw", "am",
+             "ar", "es", "id", "it", "th"]
 # name: (scene, dark)
 SCENES = {
     "home": ("home", False),

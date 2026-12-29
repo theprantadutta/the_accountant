@@ -81,6 +81,11 @@ internal class AlpineSplash private constructor(
             "ms" to "Wang, lebih ceria.",
             "pt" to "Dinheiro, mais claro.",
             "sw" to "Pesa, kwa uwazi zaidi.",
+            "ar" to "أموالك أوضح.",
+            "es" to "Tu dinero, más claro.",
+            "id" to "Uang, lebih cerah.",
+            "it" to "I tuoi soldi, più chiari.",
+            "th" to "เรื่องเงิน สดใสขึ้น",
         )
     }
 

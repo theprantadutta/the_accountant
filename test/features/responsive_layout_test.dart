@@ -135,6 +135,11 @@ void main() {
           // The longest of the languages, and the one written right to left.
           (1.0, const Locale('de')),
           (1.0, const Locale('fa')),
+          (1.0, const Locale('es')),
+          (1.0, const Locale('it')),
+          (1.0, const Locale('id')),
+          (1.0, const Locale('ar')),
+          (1.0, const Locale('th')),
         ]) {
           testWidgets('${size.key}, text x$scale, ${locale.languageCode}: '
               'nothing overflows', (tester) async {

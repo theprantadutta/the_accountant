@@ -6,8 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// The languages the app ships translations for.
 ///
-/// English and Bangla to start with. Adding a third means an ARB file and an
-/// entry here; nothing else in the app has to know.
+/// Adding one means an ARB file, an entry in both lists here and its tagline
+/// in the two native splash screens (AlpineSplash.kt and AlpineSplash.swift).
 class AppLanguages {
   const AppLanguages._();
 
@@ -25,6 +25,11 @@ class AppLanguages {
     Locale('fa'),
     Locale('sw'),
     Locale('am'),
+    Locale('ar'),
+    Locale('es'),
+    Locale('id'),
+    Locale('it'),
+    Locale('th'),
   ];
 
   /// Each in its own language, so someone looking for theirs can read it.
@@ -39,6 +44,11 @@ class AppLanguages {
     'fa': 'فارسی',
     'sw': 'Kiswahili',
     'am': 'አማርኛ',
+    'ar': 'العربية',
+    'es': 'Español',
+    'id': 'Bahasa Indonesia',
+    'it': 'Italiano',
+    'th': 'ไทย',
   };
 
   static String labelFor(Locale? locale) =>

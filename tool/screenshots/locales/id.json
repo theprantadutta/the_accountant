@@ -1,0 +1,119 @@
+{
+  "app": "id",
+  "play": "id",
+  "currency": "IDR",
+  "scale": 2500,
+  "round": 1000,
+  "decimals": false,
+  "numberFormat": "dot_comma",
+  "symbolAfter": false,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "Putri",
+  "wallets": {
+    "bank": "Rekening bank",
+    "savings": "Tabungan",
+    "cash": "Tunai",
+    "card": "Kartu kredit"
+  },
+  "titles": {
+    "rent": "Sewa kos",
+    "salary": "Gaji",
+    "freelance": "Kerja lepas",
+    "market": "Belanja pasar",
+    "coffee": "Kopi",
+    "bus": "Ongkos bus",
+    "lunch": "Makan siang bareng Sari",
+    "internet": "Internet rumah",
+    "taxi": "Ojek pulang",
+    "cinema": "Nonton bioskop",
+    "dinner": "Makan malam di luar",
+    "electricity": "Tagihan listrik",
+    "pharmacy": "Apotek",
+    "shoes": "Sepatu lari",
+    "books": "Buku",
+    "gift": "Kado ulang tahun",
+    "streaming": "Streaming film",
+    "music": "Paket musik",
+    "lent": "Dipinjam Budi",
+    "cardPayment": "Bayar tagihan kartu"
+  },
+  "goals": {
+    "holiday": "Liburan ke Lombok",
+    "laptop": "Laptop baru",
+    "emergency": "Dana darurat"
+  },
+  "add": {
+    "amount": 14.5,
+    "title": "Makan siang bareng Sari"
+  },
+  "coach": {
+    "question": "Apakah anggaranku masih aman?",
+    "answer": "Ya, **keempatnya masih aman** dengan {days} hari tersisa.\n\n- **Makanan:** {food} dari {foodBudget}\n- **Belanja dapur:** {groceries} dari {groceriesBudget}\n- **Belanja:** {shopping} dari {shoppingBudget}\n- **Transportasi:** {transport} dari {transportBudget}\n\nBelanja dapur paling dekat dengan batasnya. Sisanya **{groceriesLeft}**, jadi sekitar **{groceriesPerDay} per hari** supaya tidak lewat.\n\nMau kuingatkan sebelum melewati batas?",
+    "before": {
+      "question": "Berapa pengeluaranku untuk makan?",
+      "answer": "Bulan ini kamu menghabiskan **{food}** untuk makan. Sisa anggaranmu **{foodLeft}**."
+    }
+  },
+  "review": "Pemasukanmu **{earned}** dan pengeluaranmu **{spent}**, jadi bulan ini tersisa **{saved}**.\n\n- **Belanja dapur** mencapai {groceries}, pengeluaran terbesar setelah sewa.\n- **Belanja** masih sesuai anggaran, sisa {shoppingLeft}.\n- Secara keseluruhan, pengeluaranmu lebih sedikit dari bulan lalu.\n\nCoba ini: pindahkan sebagian sisanya ke dana darurat hari ini.",
+  "captions": {
+    "home": {
+      "top": "Uangmu,",
+      "accent": "sekali lihat",
+      "sub": "Kekayaan bersih, pengeluaran, dan semua akun di satu layar."
+    },
+    "coach": {
+      "top": "Tanya uangmu",
+      "accent": "apa saja",
+      "sub": "Coach AI yang paham anggaranmu dan menjawab dengan jelas."
+    },
+    "add": {
+      "top": "Catat",
+      "accent": "dalam sekejap",
+      "sub": "Ketik, ucapkan, atau pindai struk. Selesai."
+    },
+    "stats": {
+      "top": "Lihat uangmu",
+      "accent": "pergi ke mana",
+      "sub": "Grafik jelas per minggu, bulan, dan tahun."
+    },
+    "budgets": {
+      "top": "Anggaran yang",
+      "accent": "menjaga lajumu",
+      "sub": "Tahu berapa sisanya, dan untuk berapa hari."
+    },
+    "wallets": {
+      "top": "Semua akun,",
+      "accent": "satu tempat",
+      "sub": "Bank, tunai, kartu, dan tabungan jadi satu."
+    },
+    "encryption": {
+      "top": "Datamu",
+      "accent": "terenkripsi",
+      "sub": "Tambahkan frasa sandi, kami pun tidak bisa membukanya."
+    },
+    "dark": {
+      "top": "Indah,",
+      "accent": "siang dan malam",
+      "sub": "Terang dan gelap, nyaman di mata."
+    }
+  },
+  "feature": {
+    "top": "Uang,",
+    "accent": "lebih cerah.",
+    "sub": "Pengeluaran, anggaran, dan coach keuangan AI di satu aplikasi yang tenang."
+  },
+  "categories": {
+    "food_dining": "Makanan",
+    "groceries": "Belanja dapur",
+    "shopping": "Belanja",
+    "transportation": "Transportasi",
+    "rent": "Sewa",
+    "bills_utilities": "Tagihan",
+    "entertainment": "Hiburan",
+    "healthcare": "Kesehatan",
+    "subscriptions": "Langganan",
+    "salary": "Gaji",
+    "freelance": "Kerja lepas",
+    "loan_expense": "Dipinjamkan"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "app": "it",
+  "play": "it-IT",
+  "currency": "EUR",
+  "scale": 0.95,
+  "round": 0,
+  "decimals": true,
+  "numberFormat": "dot_comma",
+  "symbolAfter": true,
+  "dateFormat": "dd/MM/yyyy",
+  "name": "Giulia",
+  "wallets": {
+    "bank": "Conto corrente",
+    "savings": "Risparmi",
+    "cash": "Contanti",
+    "card": "Carta di credito"
+  },
+  "titles": {
+    "rent": "Affitto",
+    "salary": "Stipendio",
+    "freelance": "Lavoro freelance",
+    "market": "Mercato rionale",
+    "coffee": "Caffè al bar",
+    "bus": "Biglietti autobus",
+    "lunch": "Pranzo con Marco",
+    "internet": "Internet di casa",
+    "taxi": "Taxi per casa",
+    "cinema": "Serata al cinema",
+    "dinner": "Cena in trattoria",
+    "electricity": "Bolletta della luce",
+    "pharmacy": "Farmacia",
+    "shoes": "Scarpe da corsa",
+    "books": "Libri",
+    "gift": "Regalo di compleanno",
+    "streaming": "Film in streaming",
+    "music": "Abbonamento musica",
+    "lent": "Prestato a Luca",
+    "cardPayment": "Pagamento carta"
+  },
+  "goals": {
+    "holiday": "Vacanze estive",
+    "laptop": "Nuovo portatile",
+    "emergency": "Fondo emergenze"
+  },
+  "add": {
+    "amount": 15.263157894736842,
+    "title": "Pranzo con Marco"
+  },
+  "coach": {
+    "question": "Sto rispettando i miei budget?",
+    "answer": "Sì, **tutti e quattro sono in regola** e mancano {days} giorni.\n\n- **Ristoranti:** {food} di {foodBudget}\n- **Spesa alimentare:** {groceries} di {groceriesBudget}\n- **Shopping:** {shopping} di {shoppingBudget}\n- **Trasporti:** {transport} di {transportBudget}\n\nLa spesa alimentare è la più vicina al limite. Ti restano **{groceriesLeft}**, quindi circa **{groceriesPerDay} al giorno**.\n\nVuoi che ti avvisi prima di superarlo?",
+    "before": {
+      "question": "Quanto ho speso al ristorante?",
+      "answer": "Questo mese hai speso **{food}** al ristorante. Ti restano **{foodLeft}** del budget."
+    }
+  },
+  "review": "Hai guadagnato **{earned}** e speso **{spent}**, quindi questo mese ti restano **{saved}**.\n\n- **La spesa alimentare** è costata {groceries}, la voce più alta dopo l’affitto.\n- **Lo shopping** è nel budget, con {shoppingLeft} ancora liberi.\n- In totale hai speso meno del mese scorso.\n\nProva così: sposta oggi una parte di ciò che resta nel tuo fondo emergenze.",
+  "captions": {
+    "home": {
+      "top": "I tuoi soldi,",
+      "accent": "a colpo d’occhio",
+      "sub": "Patrimonio, spese e tutti i conti in una vista chiara."
+    },
+    "coach": {
+      "top": "Chiedi ai tuoi soldi",
+      "accent": "qualsiasi cosa",
+      "sub": "Un coach AI che conosce i tuoi budget e risponde chiaro."
+    },
+    "add": {
+      "top": "Annota tutto",
+      "accent": "in pochi secondi",
+      "sub": "Scrivi, detta o scansiona uno scontrino. Fatto."
+    },
+    "stats": {
+      "top": "Scopri dove",
+      "accent": "vanno i soldi",
+      "sub": "Grafici chiari per settimana, mese e anno."
+    },
+    "budgets": {
+      "top": "Budget che ti",
+      "accent": "tengono in rotta",
+      "sub": "Sai quanto resta, e per quanti giorni."
+    },
+    "wallets": {
+      "top": "Tutti i conti,",
+      "accent": "un solo posto",
+      "sub": "Banca, contanti, carte e risparmi, insieme."
+    },
+    "encryption": {
+      "top": "I tuoi dati,",
+      "accent": "crittografati",
+      "sub": "Con una passphrase, nemmeno noi possiamo aprirli."
+    },
+    "dark": {
+      "top": "Bella,",
+      "accent": "di giorno e di notte",
+      "sub": "Chiara o scura, sempre riposante per gli occhi."
+    }
+  },
+  "feature": {
+    "top": "I tuoi soldi,",
+    "accent": "più chiari.",
+    "sub": "Spese, budget e un coach AI del denaro in un’app serena."
+  },
+  "categories": {
+    "food_dining": "Ristoranti",
+    "groceries": "Spesa alimentare",
+    "shopping": "Shopping",
+    "transportation": "Trasporti",
+    "rent": "Affitto",
+    "bills_utilities": "Bollette",
+    "entertainment": "Svago",
+    "healthcare": "Salute",
+    "subscriptions": "Abbonamenti",
+    "salary": "Stipendio",
+    "freelance": "Freelance",
+    "loan_expense": "Prestato"
+  }
+}

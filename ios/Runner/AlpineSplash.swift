@@ -36,6 +36,11 @@ final class AlpineSplash: UIView {
     "ms": "Wang, lebih ceria.",
     "pt": "Dinheiro, mais claro.",
     "sw": "Pesa, kwa uwazi zaidi.",
+    "ar": "أموالك أوضح.",
+    "es": "Tu dinero, más claro.",
+    "id": "Uang, lebih cerah.",
+    "it": "I tuoi soldi, più chiari.",
+    "th": "เรื่องเงิน สดใสขึ้น",
   ]
 
   private static let day: [UInt32] = [

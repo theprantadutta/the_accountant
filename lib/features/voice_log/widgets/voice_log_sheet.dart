@@ -134,13 +134,20 @@ class _VoiceLogSheetState extends ConsumerState<_VoiceLogSheet> {
     );
   }
 
-  /// Bengali when the app is in Bengali and the phone can hear it; otherwise
+  /// The app's language when the phone can hear it; otherwise, and for English,
   /// the phone's own language.
   Future<String?> _localeId() async {
-    if (FinanceContextBuilder.languageOf(ref.read) != 'bn') return null;
+    final language = FinanceContextBuilder.languageOf(ref.read);
+    if (language == 'en') return null;
+    // Android still calls Indonesian by its old code.
+    final codes = {language, if (language == 'id') 'in'};
     final locales = await _speech.locales();
     return locales
-        .where((l) => l.localeId.toLowerCase().startsWith('bn'))
+        .where(
+          (l) => codes.contains(
+            l.localeId.toLowerCase().split(RegExp('[-_]')).first,
+          ),
+        )
         .firstOrNull
         ?.localeId;
   }

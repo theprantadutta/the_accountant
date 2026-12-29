@@ -25,7 +25,8 @@ from PIL import Image
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 RAW = ROOT / "build" / "screenshots"
-LATIN = {"en", "de", "fr", "pt", "ms", "sw"}
+LATIN = {"en", "de", "fr", "pt", "ms", "sw", "es", "id", "it"}
+RTL = {"fa", "ar"}
 CHROME = next((c for c in [
     os.environ.get("CHROME"),
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -104,7 +105,7 @@ def pages(kind, language):
         yield dict(
             width=k["size"][0], height=k["size"][1], index=index, look=look,
             sun=sun, land=k["land"], latin=language in LATIN,
-            dir="rtl" if language == "fa" else "ltr",
+            dir="rtl" if language in RTL else "ltr",
             textTop=k["text"], headSize=k["head"], subSize=k["sub"],
             **content["captions"][caption],
             devices=[dict(
@@ -119,7 +120,7 @@ def pages(kind, language):
 def feature(language):
     content = json.loads((HERE / "locales" / f"{language}.json").read_text("utf8"))
     raw = RAW / "phone" / language
-    rtl = language == "fa"
+    rtl = language in RTL
     # Words where reading starts, phones where it ends.
     side = (lambda x, width: 100 - x - width) if rtl else (lambda x, width: x)
     tilt = -1 if rtl else 1

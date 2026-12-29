@@ -6823,7 +6823,7 @@ class L10nEn extends L10n {
 
   @override
   String get settingsFaq09Answer =>
-      'Yes! When adding or editing a transaction, you can type notes in the notes field. Premium users can also scan receipts using the AI-powered receipt scanner, which automatically extracts the amount and merchant details.';
+      'Yes! When adding or editing a transaction, you can type notes in the notes field. You can also scan a receipt, and the amount, date and shop are filled in for you to check.';
 
   @override
   String get settingsFaqSectionWalletsCurrencies => 'Wallets & Currencies';
@@ -6834,7 +6834,7 @@ class L10nEn extends L10n {
 
   @override
   String get settingsFaq10Answer =>
-      'The app supports four account types: Cash, Bank Account, Credit Card, and Subscription. To add a new account, go to \'Your Accounts\' on the dashboard and tap \'Add Account\'. Each account can have its own name, icon, color, and currency. Your first account is automatically set as the default. Credit card accounts also let you set a credit limit and billing cycle day so you can track available credit.';
+      'Open More > Wallets, or tap Wallets on the net worth card on Today. Add as many as you like: cash, bank accounts, credit cards and more. Each one has its own name, icon, color and currency. Credit cards also have a limit and a billing day, so you can see what is still available.';
 
   @override
   String get settingsFaq11Question => 'Can I use multiple currencies?';
@@ -6881,7 +6881,7 @@ class L10nEn extends L10n {
 
   @override
   String get settingsFaq16Answer =>
-      'Go to the Budgets tab and tap \"Create Budget\". Choose a name, set your spending limit, select the time period (weekly/monthly), and pick which categories to track. The app will alert you when you approach your limit.';
+      'Go to More > Budgets and create one. Choose a name, set your limit, pick the period (daily, weekly, monthly, yearly or your own) and the categories to track. You get an alert when you come close to the limit, and another if you pass it.';
 
   @override
   String get settingsFaq17Question => 'What are savings goals?';
@@ -6912,7 +6912,7 @@ class L10nEn extends L10n {
 
   @override
   String get settingsFaq20Answer =>
-      'Go to Settings > Data Management > Export Data. Choose a date range, select CSV (for spreadsheets) or PDF (for a formatted report), and tap Export. You can include or exclude category and wallet breakdowns. This is a Premium feature.';
+      'Go to More > Export Data. Choose the dates and tap Export. CSV, for spreadsheets, is free. A PDF report is part of Premium, or you can unlock one by watching a short ad.';
 
   @override
   String get settingsFaq21Question => 'What happens if I clear my data?';
@@ -6929,14 +6929,14 @@ class L10nEn extends L10n {
 
   @override
   String get settingsFaq22Answer =>
-      'Premium unlocks: unlimited AI (the coach, monthly summaries, receipt reading and Describe it) with no ads, Cloud Sync, PDF reports, Premium Themes, and removes limits on wallets, categories, budgets, goals, and payment methods. You also get priority support.';
+      'Premium gives you unlimited AI (the coach, monthly summaries, receipt reading and Describe it), Cloud Sync across your devices, PDF reports and all premium themes, with no ads.';
 
   @override
   String get settingsFaq23Question => 'What are the free tier limits?';
 
   @override
   String get settingsFaq23Answer =>
-      'Free users can create up to 3 wallets, 10 custom categories, 3 active budgets, 2 active goals/loans, and 5 payment methods. Upgrading to Premium removes all these limits.';
+      'There are no limits on wallets, categories, budgets, goals or payment methods. Backups and CSV export are free too. The free version includes 10 AI requests a month, and you can earn more by watching a short ad.';
 
   @override
   String get settingsFaq24Question => 'What can the AI Assistant do?';
@@ -6979,7 +6979,7 @@ class L10nEn extends L10n {
 
   @override
   String get settingsFaq29Answer =>
-      'Premium purchases are managed through Google Play. Go to your Google Play subscription settings to view or manage your plan. Premium is available as a monthly, yearly, or one-time lifetime purchase.';
+      'Your plan is billed by the store you got the app from. Open the subscription settings in that store to view, change or cancel it. Premium comes as a monthly, yearly or one-time lifetime purchase.';
 
   @override
   String get settingsFaqSectionPrivacySecurity => 'Privacy & Security';

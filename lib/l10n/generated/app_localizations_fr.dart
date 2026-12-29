@@ -6907,7 +6907,7 @@ class L10nFr extends L10n {
 
   @override
   String get settingsFaq09Answer =>
-      'Oui ! Lorsque vous ajoutez ou modifiez une opération, vous pouvez écrire dans le champ des notes. Les utilisateurs Premium peuvent aussi scanner leurs tickets avec le scanner de tickets à IA, qui extrait automatiquement le montant et le commerçant.';
+      'Oui ! En ajoutant ou en modifiant une transaction, vous pouvez écrire dans le champ des notes. Vous pouvez aussi scanner un reçu : montant, date et magasin sont remplis, il ne reste qu’à vérifier.';
 
   @override
   String get settingsFaqSectionWalletsCurrencies => 'Portefeuilles et devises';
@@ -6917,7 +6917,7 @@ class L10nFr extends L10n {
 
   @override
   String get settingsFaq10Answer =>
-      'L\'app propose quatre types de comptes : Espèces, Compte bancaire, Carte de crédit et Abonnement. Pour ajouter un compte, allez dans « Vos comptes » sur le tableau de bord et touchez « Ajouter un compte ». Chaque compte peut avoir son propre nom, son icône, sa couleur et sa devise. Votre premier compte devient automatiquement le compte par défaut. Pour les cartes de crédit, vous pouvez aussi définir un plafond de crédit et le jour de facturation pour suivre le crédit disponible.';
+      'Ouvrez Plus > Portefeuilles, ou touchez Portefeuilles sur la carte du patrimoine dans Aujourd’hui. Ajoutez-en autant que vous voulez : espèces, comptes bancaires, cartes de crédit et autres. Chacun a son nom, son icône, sa couleur et sa devise. Les cartes ont aussi un plafond et un jour de facturation, pour voir ce qui reste disponible.';
 
   @override
   String get settingsFaq11Question => 'Puis-je utiliser plusieurs devises ?';
@@ -6966,7 +6966,7 @@ class L10nFr extends L10n {
 
   @override
   String get settingsFaq16Answer =>
-      'Allez dans l\'onglet Budgets et touchez « Nouveau budget ». Choisissez un nom, fixez votre limite de dépenses, choisissez la période (hebdomadaire/mensuelle) et les catégories à suivre. L\'app vous prévient quand vous approchez de votre limite.';
+      'Allez dans Plus > Budgets et créez-en un. Choisissez un nom, un plafond, une période (jour, semaine, mois, année ou la vôtre) et les catégories à suivre. Vous êtes alerté en approchant du plafond, puis si vous le dépassez.';
 
   @override
   String get settingsFaq17Question => 'Que sont les objectifs d\'épargne ?';
@@ -6998,7 +6998,7 @@ class L10nFr extends L10n {
 
   @override
   String get settingsFaq20Answer =>
-      'Allez dans Paramètres > Gestion des données > Exporter les données. Choisissez une période, puis CSV (pour un tableur) ou PDF (pour un rapport mis en page), et touchez Exporter. Vous pouvez inclure ou non le détail par catégorie et par portefeuille. C\'est une fonction Premium.';
+      'Allez dans Plus > Exporter les données. Choisissez les dates et touchez Exporter. Le CSV, pour les tableurs, est gratuit. Le rapport PDF fait partie de Premium, ou se débloque en regardant une courte publicité.';
 
   @override
   String get settingsFaq21Question =>
@@ -7016,7 +7016,7 @@ class L10nFr extends L10n {
 
   @override
   String get settingsFaq22Answer =>
-      'Premium débloque : l\'IA illimitée (le coach, les bilans mensuels, la lecture des tickets et Décrivez-la) sans pub, la synchronisation cloud, les rapports PDF, les thèmes Premium, et supprime les limites sur les portefeuilles, catégories, budgets, objectifs et moyens de paiement. Vous bénéficiez aussi d\'une assistance prioritaire.';
+      'Premium offre l’IA illimitée (coach, bilans mensuels, lecture des reçus et saisie par description), la synchronisation cloud entre vos appareils, les rapports PDF et tous les thèmes premium, sans publicité.';
 
   @override
   String get settingsFaq23Question =>
@@ -7024,7 +7024,7 @@ class L10nFr extends L10n {
 
   @override
   String get settingsFaq23Answer =>
-      'En version gratuite, vous pouvez créer jusqu\'à 3 portefeuilles, 10 catégories personnalisées, 3 budgets actifs, 2 objectifs/prêts actifs et 5 moyens de paiement. Passer à Premium supprime toutes ces limites.';
+      'Aucune limite sur les portefeuilles, catégories, budgets, objectifs ou moyens de paiement. Les sauvegardes et l’export CSV sont gratuits aussi. La version gratuite inclut 10 requêtes IA par mois, et une courte publicité en donne d’autres.';
 
   @override
   String get settingsFaq24Question => 'Que peut faire l\'assistant IA ?';
@@ -7069,7 +7069,7 @@ class L10nFr extends L10n {
 
   @override
   String get settingsFaq29Answer =>
-      'Les achats Premium sont gérés via Google Play. Ouvrez les paramètres d\'abonnement de Google Play pour voir ou gérer votre formule. Premium est disponible en abonnement mensuel, annuel ou en achat unique à vie.';
+      'Votre offre est facturée par la boutique où vous avez obtenu l’application. Ouvrez-y les réglages d’abonnement pour la voir, la modifier ou la résilier. Premium existe en version mensuelle, annuelle ou à vie en un seul achat.';
 
   @override
   String get settingsFaqSectionPrivacySecurity => 'Confidentialité et sécurité';

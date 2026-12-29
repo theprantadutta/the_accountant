@@ -4611,7 +4611,7 @@
   "@settingsFaq09Question": {
     "description": "Help screen FAQ question (Transactions)."
   },
-  "settingsFaq09Answer": "Yes! When adding or editing a transaction, you can type notes in the notes field. Premium users can also scan receipts using the AI-powered receipt scanner, which automatically extracts the amount and merchant details.",
+  "settingsFaq09Answer": "Yes! When adding or editing a transaction, you can type notes in the notes field. You can also scan a receipt, and the amount, date and shop are filled in for you to check.",
   "@settingsFaq09Answer": {
     "description": "Help screen FAQ answer to: Can I add notes or receipts to transactions?"
   },
@@ -4623,7 +4623,7 @@
   "@settingsFaq10Question": {
     "description": "Help screen FAQ question (Wallets & Currencies)."
   },
-  "settingsFaq10Answer": "The app supports four account types: Cash, Bank Account, Credit Card, and Subscription. To add a new account, go to 'Your Accounts' on the dashboard and tap 'Add Account'. Each account can have its own name, icon, color, and currency. Your first account is automatically set as the default. Credit card accounts also let you set a credit limit and billing cycle day so you can track available credit.",
+  "settingsFaq10Answer": "Open More > Wallets, or tap Wallets on the net worth card on Today. Add as many as you like: cash, bank accounts, credit cards and more. Each one has its own name, icon, color and currency. Credit cards also have a limit and a billing day, so you can see what is still available.",
   "@settingsFaq10Answer": {
     "description": "Help screen FAQ answer to: How do I manage multiple wallet accounts?"
   },
@@ -4675,7 +4675,7 @@
   "@settingsFaq16Question": {
     "description": "Help screen FAQ question (Budgets & Goals)."
   },
-  "settingsFaq16Answer": "Go to the Budgets tab and tap \"Create Budget\". Choose a name, set your spending limit, select the time period (weekly/monthly), and pick which categories to track. The app will alert you when you approach your limit.",
+  "settingsFaq16Answer": "Go to More > Budgets and create one. Choose a name, set your limit, pick the period (daily, weekly, monthly, yearly or your own) and the categories to track. You get an alert when you come close to the limit, and another if you pass it.",
   "@settingsFaq16Answer": {
     "description": "Help screen FAQ answer to: How do I set up a budget?"
   },
@@ -4711,7 +4711,7 @@
   "@settingsFaq20Question": {
     "description": "Help screen FAQ question (Data & Sync)."
   },
-  "settingsFaq20Answer": "Go to Settings > Data Management > Export Data. Choose a date range, select CSV (for spreadsheets) or PDF (for a formatted report), and tap Export. You can include or exclude category and wallet breakdowns. This is a Premium feature.",
+  "settingsFaq20Answer": "Go to More > Export Data. Choose the dates and tap Export. CSV, for spreadsheets, is free. A PDF report is part of Premium, or you can unlock one by watching a short ad.",
   "@settingsFaq20Answer": {
     "description": "Help screen FAQ answer to: How do I export my data?"
   },
@@ -4731,7 +4731,7 @@
   "@settingsFaq22Question": {
     "description": "Help screen FAQ question (Premium & AI Features)."
   },
-  "settingsFaq22Answer": "Premium unlocks: unlimited AI (the coach, monthly summaries, receipt reading and Describe it) with no ads, Cloud Sync, PDF reports, Premium Themes, and removes limits on wallets, categories, budgets, goals, and payment methods. You also get priority support.",
+  "settingsFaq22Answer": "Premium gives you unlimited AI (the coach, monthly summaries, receipt reading and Describe it), Cloud Sync across your devices, PDF reports and all premium themes, with no ads.",
   "@settingsFaq22Answer": {
     "description": "Help screen FAQ answer to: What features are included in Premium?"
   },
@@ -4739,7 +4739,7 @@
   "@settingsFaq23Question": {
     "description": "Help screen FAQ question (Premium & AI Features)."
   },
-  "settingsFaq23Answer": "Free users can create up to 3 wallets, 10 custom categories, 3 active budgets, 2 active goals/loans, and 5 payment methods. Upgrading to Premium removes all these limits.",
+  "settingsFaq23Answer": "There are no limits on wallets, categories, budgets, goals or payment methods. Backups and CSV export are free too. The free version includes 10 AI requests a month, and you can earn more by watching a short ad.",
   "@settingsFaq23Answer": {
     "description": "Help screen FAQ answer to: What are the free tier limits?"
   },
@@ -4787,7 +4787,7 @@
   "@settingsFaq29Question": {
     "description": "Help screen FAQ question (Premium & AI Features)."
   },
-  "settingsFaq29Answer": "Premium purchases are managed through Google Play. Go to your Google Play subscription settings to view or manage your plan. Premium is available as a monthly, yearly, or one-time lifetime purchase.",
+  "settingsFaq29Answer": "Your plan is billed by the store you got the app from. Open the subscription settings in that store to view, change or cancel it. Premium comes as a monthly, yearly or one-time lifetime purchase.",
   "@settingsFaq29Answer": {
     "description": "Help screen FAQ answer to: How do I manage my Premium purchase?"
   },

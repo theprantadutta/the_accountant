@@ -6,15 +6,20 @@ import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_am.dart';
+import 'app_localizations_ar.dart';
 import 'app_localizations_bn.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
 import 'app_localizations_fa.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
 import 'app_localizations_ms.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_sw.dart';
+import 'app_localizations_th.dart';
 
 // ignore_for_file: type=lint
 
@@ -99,15 +104,20 @@ abstract class L10n {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('am'),
+    Locale('ar'),
     Locale('bn'),
     Locale('de'),
     Locale('en'),
+    Locale('es'),
     Locale('fa'),
     Locale('fr'),
     Locale('hi'),
+    Locale('id'),
+    Locale('it'),
     Locale('ms'),
     Locale('pt'),
     Locale('sw'),
+    Locale('th'),
   ];
 
   /// No description provided for @actionCancel.
@@ -11762,7 +11772,7 @@ abstract class L10n {
   /// Help screen FAQ answer to: Can I add notes or receipts to transactions?
   ///
   /// In en, this message translates to:
-  /// **'Yes! When adding or editing a transaction, you can type notes in the notes field. Premium users can also scan receipts using the AI-powered receipt scanner, which automatically extracts the amount and merchant details.'**
+  /// **'Yes! When adding or editing a transaction, you can type notes in the notes field. You can also scan a receipt, and the amount, date and shop are filled in for you to check.'**
   String get settingsFaq09Answer;
 
   /// Help screen FAQ section heading.
@@ -11780,7 +11790,7 @@ abstract class L10n {
   /// Help screen FAQ answer to: How do I manage multiple wallet accounts?
   ///
   /// In en, this message translates to:
-  /// **'The app supports four account types: Cash, Bank Account, Credit Card, and Subscription. To add a new account, go to \'Your Accounts\' on the dashboard and tap \'Add Account\'. Each account can have its own name, icon, color, and currency. Your first account is automatically set as the default. Credit card accounts also let you set a credit limit and billing cycle day so you can track available credit.'**
+  /// **'Open More > Wallets, or tap Wallets on the net worth card on Today. Add as many as you like: cash, bank accounts, credit cards and more. Each one has its own name, icon, color and currency. Credit cards also have a limit and a billing day, so you can see what is still available.'**
   String get settingsFaq10Answer;
 
   /// Help screen FAQ question (Wallets & Currencies).
@@ -11858,7 +11868,7 @@ abstract class L10n {
   /// Help screen FAQ answer to: How do I set up a budget?
   ///
   /// In en, this message translates to:
-  /// **'Go to the Budgets tab and tap \"Create Budget\". Choose a name, set your spending limit, select the time period (weekly/monthly), and pick which categories to track. The app will alert you when you approach your limit.'**
+  /// **'Go to More > Budgets and create one. Choose a name, set your limit, pick the period (daily, weekly, monthly, yearly or your own) and the categories to track. You get an alert when you come close to the limit, and another if you pass it.'**
   String get settingsFaq16Answer;
 
   /// Help screen FAQ question (Budgets & Goals).
@@ -11912,7 +11922,7 @@ abstract class L10n {
   /// Help screen FAQ answer to: How do I export my data?
   ///
   /// In en, this message translates to:
-  /// **'Go to Settings > Data Management > Export Data. Choose a date range, select CSV (for spreadsheets) or PDF (for a formatted report), and tap Export. You can include or exclude category and wallet breakdowns. This is a Premium feature.'**
+  /// **'Go to More > Export Data. Choose the dates and tap Export. CSV, for spreadsheets, is free. A PDF report is part of Premium, or you can unlock one by watching a short ad.'**
   String get settingsFaq20Answer;
 
   /// Help screen FAQ question (Data & Sync).
@@ -11942,7 +11952,7 @@ abstract class L10n {
   /// Help screen FAQ answer to: What features are included in Premium?
   ///
   /// In en, this message translates to:
-  /// **'Premium unlocks: unlimited AI (the coach, monthly summaries, receipt reading and Describe it) with no ads, Cloud Sync, PDF reports, Premium Themes, and removes limits on wallets, categories, budgets, goals, and payment methods. You also get priority support.'**
+  /// **'Premium gives you unlimited AI (the coach, monthly summaries, receipt reading and Describe it), Cloud Sync across your devices, PDF reports and all premium themes, with no ads.'**
   String get settingsFaq22Answer;
 
   /// Help screen FAQ question (Premium & AI Features).
@@ -11954,7 +11964,7 @@ abstract class L10n {
   /// Help screen FAQ answer to: What are the free tier limits?
   ///
   /// In en, this message translates to:
-  /// **'Free users can create up to 3 wallets, 10 custom categories, 3 active budgets, 2 active goals/loans, and 5 payment methods. Upgrading to Premium removes all these limits.'**
+  /// **'There are no limits on wallets, categories, budgets, goals or payment methods. Backups and CSV export are free too. The free version includes 10 AI requests a month, and you can earn more by watching a short ad.'**
   String get settingsFaq23Answer;
 
   /// Help screen FAQ question (Premium & AI Features).
@@ -12026,7 +12036,7 @@ abstract class L10n {
   /// Help screen FAQ answer to: How do I manage my Premium purchase?
   ///
   /// In en, this message translates to:
-  /// **'Premium purchases are managed through Google Play. Go to your Google Play subscription settings to view or manage your plan. Premium is available as a monthly, yearly, or one-time lifetime purchase.'**
+  /// **'Your plan is billed by the store you got the app from. Open the subscription settings in that store to view, change or cancel it. Premium comes as a monthly, yearly or one-time lifetime purchase.'**
   String get settingsFaq29Answer;
 
   /// Help screen FAQ section heading.
@@ -16167,15 +16177,20 @@ class _L10nDelegate extends LocalizationsDelegate<L10n> {
   @override
   bool isSupported(Locale locale) => <String>[
     'am',
+    'ar',
     'bn',
     'de',
     'en',
+    'es',
     'fa',
     'fr',
     'hi',
+    'id',
+    'it',
     'ms',
     'pt',
     'sw',
+    'th',
   ].contains(locale.languageCode);
 
   @override
@@ -16187,24 +16202,34 @@ L10n lookupL10n(Locale locale) {
   switch (locale.languageCode) {
     case 'am':
       return L10nAm();
+    case 'ar':
+      return L10nAr();
     case 'bn':
       return L10nBn();
     case 'de':
       return L10nDe();
     case 'en':
       return L10nEn();
+    case 'es':
+      return L10nEs();
     case 'fa':
       return L10nFa();
     case 'fr':
       return L10nFr();
     case 'hi':
       return L10nHi();
+    case 'id':
+      return L10nId();
+    case 'it':
+      return L10nIt();
     case 'ms':
       return L10nMs();
     case 'pt':
       return L10nPt();
     case 'sw':
       return L10nSw();
+    case 'th':
+      return L10nTh();
   }
 
   throw FlutterError(

@@ -13,6 +13,24 @@
 		</array>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>CFBundleLocalizations</key>
+		<array>
+			<string>en</string>
+			<string>am</string>
+			<string>ar</string>
+			<string>bn</string>
+			<string>de</string>
+			<string>es</string>
+			<string>fa</string>
+			<string>fr</string>
+			<string>hi</string>
+			<string>id</string>
+			<string>it</string>
+			<string>ms</string>
+			<string>pt</string>
+			<string>sw</string>
+			<string>th</string>
+		</array>
 		<key>CFBundleDisplayName</key>
 		<string>The Accountant</string>
 		<key>CFBundleExecutable</key>

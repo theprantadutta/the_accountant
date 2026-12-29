@@ -23,6 +23,7 @@ import 'package:the_accountant/features/subscriptions/providers/subscription_das
     show SubscriptionItem;
 import 'package:the_accountant/features/transactions/providers/upcoming_provider.dart';
 import 'package:the_accountant/features/wallets/providers/wallet_provider.dart';
+import 'package:the_accountant/l10n/generated/app_localizations.dart';
 
 /// Reads a provider; both [Ref.read] and [WidgetRef.read] fit.
 typedef ProviderReader = T Function<T>(ProviderListenable<T> provider);
@@ -43,11 +44,13 @@ class FinanceContextBuilder {
   static const _recentDays = 60;
   static const _historyMonths = 6;
 
-  /// The app's language for AI replies: "bn" when Bangla, else "en".
+  /// The language the app is showing, which AI replies should be in.
   static String languageOf(ProviderReader read) {
-    final chosen = read(localeProvider)?.languageCode;
-    final code = chosen ?? PlatformDispatcher.instance.locale.languageCode;
-    return code == 'bn' ? 'bn' : 'en';
+    final chosen = read(localeProvider);
+    return AppLanguages.resolve(
+      chosen == null ? PlatformDispatcher.instance.locales : [chosen],
+      L10n.supportedLocales,
+    ).languageCode;
   }
 
   Future<Map<String, dynamic>> build() async {
