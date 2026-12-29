@@ -132,7 +132,11 @@ Before editing the Google Play listing, Play Data safety, App Store Connect
 or App Privacy, read `docs/STORE_LISTING_AND_PRIVACY.md`. The store text for
 every language lives in `docs/store_listing/*.json`.
 
-**On a Mac, for the iOS release:** start at `docs/IOS_RELEASE_6.1.0.md`.
+**On a Mac, for the iOS release:** follow `docs/MAC_AUTOPILOT.md` from top to
+bottom; `docs/IOS_RELEASE_6.1.0.md` has what is special about this version.
+
+**Keywords:** `tool/store/keywords.py` and `docs/store_listing/KEYWORDS.md`.
+**Adding a language:** `tool/l10n/README.md`.
 
 ## Store Screenshots
 All store images (Play, App Store, every language) are generated. Read

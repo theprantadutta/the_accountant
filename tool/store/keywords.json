@@ -1,0 +1,438 @@
+{
+ "suggest": {
+  "en-US": [
+   "expense tracker",
+   "budget app",
+   "budget planner",
+   "money manager",
+   "spending tracker",
+   "daily expense",
+   "debt tracker",
+   "net worth",
+   "finance tracker",
+   "bill tracker",
+   "free budget",
+   "expense offline",
+   "savings goal"
+  ],
+  "en-IN": [
+   "expense manager",
+   "daily expense",
+   "money manager",
+   "budget app",
+   "udhar",
+   "khata",
+   "loan tracker",
+   "expense offline"
+  ],
+  "en-NG": [
+   "expense",
+   "budget",
+   "money manager",
+   "daily income"
+  ],
+  "bn-BD": [
+   "হিসাব",
+   "খরচ",
+   "আয় ব্যয়",
+   "দৈনিক হিসাব",
+   "টাকার হিসাব",
+   "বাকির হিসাব",
+   "ধার",
+   "বাজেট",
+   "মাসিক",
+   "hisab",
+   "expense",
+   "খাতা",
+   "সঞ্চয়",
+   "বাংলা হিসাব"
+  ],
+  "hi-IN": [
+   "खर्च",
+   "हिसाब",
+   "हिसाब किताब",
+   "बजट",
+   "पैसे",
+   "उधार",
+   "रोज का",
+   "घर का खर्च",
+   "डायरी",
+   "खाता",
+   "hisab",
+   "kharcha",
+   "बचत"
+  ],
+  "de-DE": [
+   "haushaltsbuch",
+   "haushaltsbuch kostenlos",
+   "ausgaben",
+   "finanzen",
+   "budget",
+   "geld",
+   "einnahmen",
+   "sparen",
+   "schulden",
+   "vermögen"
+  ],
+  "fr-FR": [
+   "budget",
+   "gestion budget",
+   "dépenses",
+   "suivi",
+   "compte",
+   "épargne",
+   "gestion argent",
+   "finances",
+   "dette",
+   "budget gratuit"
+  ],
+  "pt-PT": [
+   "despesas",
+   "gastos",
+   "controlo",
+   "orçamento",
+   "finanças",
+   "gestão",
+   "poupança",
+   "dívidas",
+   "dinheiro",
+   "controle financeiro"
+  ],
+  "pt-BR": [
+   "despesas",
+   "gastos",
+   "controle",
+   "orçamento",
+   "finanças",
+   "controle financeiro",
+   "dívidas",
+   "gerenciador"
+  ],
+  "ms-MY": [
+   "belanja",
+   "bajet",
+   "kewangan",
+   "duit",
+   "perbelanjaan",
+   "rekod",
+   "simpan",
+   "hutang",
+   "buku tunai",
+   "expense",
+   "budget",
+   "kira duit"
+  ],
+  "fa-IR": [
+   "حسابداری",
+   "حسابداری شخصی",
+   "هزینه",
+   "مدیریت مالی",
+   "بودجه",
+   "پول",
+   "دخل و خرج",
+   "قرض",
+   "پس انداز",
+   "حساب کتاب",
+   "قسط"
+  ],
+  "sw-KE": [
+   "pesa",
+   "matumizi",
+   "bajeti",
+   "akiba",
+   "mikopo",
+   "deni",
+   "expense",
+   "budget",
+   "money manager"
+  ],
+  "sw-TZ": [
+   "pesa",
+   "matumizi",
+   "bajeti",
+   "akiba",
+   "madeni",
+   "fedha",
+   "expense",
+   "budget"
+  ],
+  "am-ET": [
+   "ገንዘብ",
+   "ወጪ",
+   "በጀት",
+   "ሂሳብ",
+   "ገቢ",
+   "ብድር",
+   "expense",
+   "budget",
+   "money manager"
+  ],
+  "es-ES": [
+   "gastos",
+   "control de gastos",
+   "presupuesto",
+   "finanzas",
+   "ahorro",
+   "deudas",
+   "dinero",
+   "contabilidad"
+  ],
+  "es-MX": [
+   "gastos",
+   "control de gastos",
+   "presupuesto",
+   "finanzas",
+   "ahorro",
+   "deudas",
+   "ingresos"
+  ],
+  "id-ID": [
+   "keuangan",
+   "catatan keuangan",
+   "pengeluaran",
+   "catat",
+   "anggaran",
+   "hutang",
+   "tabungan",
+   "atur uang"
+  ],
+  "ar-EG": [
+   "مصاريف",
+   "المصروفات",
+   "ميزانية",
+   "ادارة المال",
+   "ديون",
+   "حسابات",
+   "ادخار",
+   "دفتر"
+  ],
+  "ar-SA": [
+   "مصاريف",
+   "مصروفات",
+   "ميزانية",
+   "حسابات",
+   "ديون",
+   "ادارة الاموال"
+  ],
+  "tr-TR": [
+   "gelir gider",
+   "harcama",
+   "bütçe",
+   "para",
+   "borç",
+   "gider takip",
+   "muhasebe",
+   "birikim"
+  ],
+  "ru-RU": [
+   "расходы",
+   "учет расходов",
+   "бюджет",
+   "финансы",
+   "деньги",
+   "долги",
+   "домашняя бухгалтерия",
+   "накопления"
+  ],
+  "vi-VN": [
+   "chi tiêu",
+   "quản lý chi tiêu",
+   "thu chi",
+   "ngân sách",
+   "tài chính",
+   "sổ",
+   "tiết kiệm",
+   "nợ"
+  ],
+  "ur-PK": [
+   "خرچ",
+   "حساب",
+   "بجٹ",
+   "expense",
+   "hisab",
+   "khata",
+   "kharcha",
+   "money manager"
+  ],
+  "it-IT": [
+   "spese",
+   "budget",
+   "bilancio",
+   "finanze",
+   "risparmio",
+   "gestione"
+  ],
+  "fil-PH": [
+   "gastos",
+   "ipon",
+   "budget",
+   "expense",
+   "utang",
+   "pera"
+  ],
+  "th-TH": [
+   "รายรับรายจ่าย",
+   "บันทึกรายจ่าย",
+   "งบ",
+   "เงิน",
+   "หนี้"
+  ],
+  "ne-NP": [
+   "खर्च",
+   "हिसाब",
+   "expense",
+   "khata"
+  ],
+  "ta-IN": [
+   "செலவு",
+   "கணக்கு",
+   "வரவு செலவு",
+   "பட்ஜெட்"
+  ]
+ },
+ "rank": {
+  "en-US": [
+   "expense tracker",
+   "budget planner",
+   "money manager",
+   "expense tracker offline",
+   "debt tracker",
+   "net worth tracker",
+   "daily expense tracker"
+  ],
+  "en-IN": [
+   "daily expense manager",
+   "income expense offline"
+  ],
+  "bn-BD": [
+   "হিসাবের খাতা",
+   "আয় ব্যয় হিসাব",
+   "খরচের হিসাব",
+   "দৈনিক হিসাব",
+   "টাকার হিসাব রাখার অ্যাপ",
+   "মাসিক বাজেট"
+  ],
+  "hi-IN": [
+   "खर्च डायरी",
+   "हिसाब किताब ऐप",
+   "खर्चा लिखने वाला एप्स",
+   "उधार खाता",
+   "रोज का हिसाब"
+  ],
+  "de-DE": [
+   "haushaltsbuch",
+   "haushaltsbuch kostenlos deutsch",
+   "ausgaben manager",
+   "budgetplaner",
+   "einnahmen ausgaben app",
+   "schulden manager"
+  ],
+  "fr-FR": [
+   "budget mensuel gratuit",
+   "gestion budget gratuit en français",
+   "dépenses quotidiennes",
+   "finances personnelles",
+   "gestion budget familial"
+  ],
+  "pt-PT": [
+   "gastos diários",
+   "despesas mensais",
+   "finanças pessoais",
+   "despesas pessoais"
+  ],
+  "pt-BR": [
+   "controle financeiro pessoal",
+   "gastos mensais"
+  ],
+  "ms-MY": [
+   "bajet gaji bulanan",
+   "bajet",
+   "perbelanjaan bulanan",
+   "hutang catatan",
+   "simpan duit",
+   "kewangan harian"
+  ],
+  "fa-IR": [
+   "حسابداری شخصی",
+   "هزینه های روزانه",
+   "دخل و خرج",
+   "حساب کتاب شخصی",
+   "مدیریت مالی شخصی",
+   "بودجه بندی"
+  ],
+  "sw-KE": [
+   "pesa yangu",
+   "bajeti yangu",
+   "bajeti app",
+   "matumizi"
+  ],
+  "am-ET": [
+   "ወጪና ገቢ መዝገብ",
+   "ወጪ እና ገቢ",
+   "ገቢና ወጪ",
+   "በጀት",
+   "ሂሳብ አያያዝ"
+  ],
+  "es-ES": [
+   "control de gastos",
+   "gastos diarios",
+   "finanzas personales",
+   "presupuesto personal",
+   "contabilidad domestica"
+  ],
+  "es-MX": [
+   "control de gastos e ingresos",
+   "ingresos y gastos"
+  ],
+  "id-ID": [
+   "catatan keuangan harian",
+   "keuangan pribadi",
+   "atur uang",
+   "pengeluaran dan pemasukan uang",
+   "catatan keuangan offline",
+   "anggaran bulanan"
+  ],
+  "ar-EG": [
+   "المصروفات اليومية",
+   "مصاريفي",
+   "ميزانية المنزل",
+   "ادارة المال",
+   "دفتر الديون"
+  ],
+  "tr-TR": [
+   "gelir gider takip",
+   "harcama takip",
+   "bütçe takip",
+   "borç takip",
+   "birikim hedefi"
+  ],
+  "ru-RU": [
+   "учет расходов и доходов",
+   "домашняя бухгалтерия",
+   "расходы и доходы",
+   "накопления на цель"
+  ],
+  "vi-VN": [
+   "quản lý chi tiêu cá nhân",
+   "thu chi hàng ngày",
+   "sổ thu chi",
+   "chi tiêu hàng ngày"
+  ],
+  "it-IT": [
+   "spese giornaliere",
+   "bilancio familiare",
+   "finanze personali",
+   "gestione spese"
+  ],
+  "ta-IN": [
+   "வரவு செலவு கணக்கு ஆப்"
+  ],
+  "ur-PK": [
+   "hisab kitab app",
+   "kharcha app"
+  ],
+  "th-TH": [
+   "รายรับรายจ่าย"
+  ]
+ }
+}

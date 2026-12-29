@@ -7,13 +7,27 @@ A suggestion shows that people type something, not how many do. No free tool gav
 volumes.
 
 ## How to check again
-- **Google Play itself** (used here): the suggestions of the web store's search
-  box, per language and country. Works for every country.
+- **Google Play itself** (used here): `python tool/store/keywords.py suggest`
+  asks for the suggestions of the store's search box, per language and country,
+  and `rank` shows where we come up. The words to try are in
+  `tool/store/keywords.json`.
 - **AppTweak Keyword Suggest** (apptweak.com, free tools): the same suggestions
   with a page to click. Wait 30 s between searches. It has no Bangladesh, Iran or
   Ethiopia.
 - Look at the top apps for a word as well: if they are not money apps, the word
   is wrong. Swahili "matumizi" alone fails this.
+
+## How to choose
+1. Try short everyday words first; the suggestions give the longer phrases people
+   really type.
+2. Open the top apps for a phrase (`rank` prints them). Keep it only if they are
+   personal money apps. Drop phrases that bring people looking for a loan, a bank
+   or business accounting.
+3. The strongest phrase that fits goes in the name, the next two or three in the
+   short description, the rest in normal sentences in the full one.
+4. iPhone: the subtitle takes the next phrases, and the 100-character keyword
+   field single words not already in the name or subtitle.
+5. Change the text, note the date and our ranks here, and leave it four weeks.
 
 ## Words used
 | Listing | In the name | In the descriptions |

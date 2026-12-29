@@ -1,0 +1,128 @@
+# Mac session on autopilot
+
+How a session on the Mac does a whole iOS release by itself. The owner says
+something like "do the iOS release"; follow this from top to bottom.
+What is special about the next version is in [`IOS_RELEASE_6.1.0.md`](IOS_RELEASE_6.1.0.md).
+
+## How to work
+
+- **Keep going.** Do every step back to back and report once at the end. Do not
+  stop to ask about things this guide answers.
+- **Never idle on a slow step.** Run builds and captures in the background and do
+  the next independent thing (store text, notes) meanwhile.
+- **Fix and carry on.** The iOS half of the scripts was written on Windows, so
+  expect small repairs. Commit each fix by itself, push to master, no pull
+  requests. No co-author lines and no AI names in commit messages.
+- **Prove it.** Look at the pictures yourself. Say what you did not check.
+- Write what you learn into these guides in the same commit.
+- If the owner says stop: stop everything you started, then answer.
+
+### Stop and ask only for these
+
+| When | Why |
+|---|---|
+| Signing in, passwords, two-factor codes, certificates that need a login | The owner types these |
+| New Apple agreements or tax forms | Only the owner can accept |
+| Saving text or images on the live App Store listing | Show them first, then one yes covers the whole list |
+| "Submit for Review" | Unless they asked for it in this session |
+| A price, a product or a privacy answer would change | It is a business decision |
+
+If one of these blocks you, finish everything that does not depend on it first,
+then ask for all of them in one message.
+
+## The run
+
+### 1. Get ready
+```bash
+git pull && git status          # must be clean
+flutter --version && xcodebuild -version && xcrun simctl list devices available
+ls .env                         # missing? ask the owner, it is not in git
+flutter pub get && dart run build_runner build
+(cd ios && pod install --repo-update)
+python3 -m pip install pillow
+```
+
+### 2. Test
+```bash
+flutter analyze
+flutter test test/features/localization_test.dart   # also builds the test assets, once
+for i in 0 1 2; do flutter test -j 4 --no-pub --total-shards 3 --shard-index $i > build/test$i.txt 2>&1 & done; wait
+tail -n 2 build/test?.txt
+```
+Skip that first single test and three runs at once spoil each other's assets:
+failures about `ink_sparkle.frag` mean exactly that. Delete
+`build/unit_test_assets` and start again.
+
+### 3. Seeded app and screenshots
+No account, server or real data is needed: the staged app fills itself.
+```bash
+tools/simulator_mode.sh on      # Apple Silicon only
+python3 tool/screenshots/capture.py build ios
+python3 tool/screenshots/capture.py shoot iphone --device "iPhone 17 Pro" --languages en
+```
+Look at `build/screenshots/iphone/en/` before spending time on the rest. Then
+follow "iPhone and iPad" in [`SCREENSHOTS.md`](SCREENSHOTS.md) for all twelve
+languages, `render.py`, and removing the old orange set.
+
+**How the seeding works**
+- `tool/screenshots/app/main.dart` is the real app over an empty database in
+  memory. `app/seed.dart` puts one believable month in it.
+- `tool/screenshots/locales/<language>.json` gives that month its names, shops,
+  currency and price level, and the words on the picture.
+- The script talks to the app on port 8917: `POST /seed` fills it, `GET
+  /show?scene=home&dark=0` opens a screen. The scenes are in `SCENES` in
+  `capture.py`.
+- The same app is good for **looking at any screen in any language**, light or
+  dark, by hand:
+  ```bash
+  curl --data-binary @tool/screenshots/locales/ar.json localhost:8917/seed
+  curl "localhost:8917/show?scene=stats&dark=1"
+  xcrun simctl io booted screenshot build/look.png
+  ```
+- Best between the 20th and 28th, in the daytime, so the month looks lived in.
+
+Look at every language, not a sample: cut-off words, English left behind, wrong
+currency, Arabic mirrored, Thai marks not clipped.
+
+### 4. The rest of the checks
+"Check on iPhone and iPad" in the release notes file. Use the staged app for
+looks, and the normal app (`flutter run`) for the splash, sign-in and
+notifications.
+
+### 5. Keywords
+```bash
+python3 tool/store/keywords.py rank       # where we come up now
+python3 tool/store/keywords.py suggest    # what people type
+```
+Works on any computer. Compare with [`store_listing/KEYWORDS.md`](store_listing/KEYWORDS.md)
+and follow "How to choose" there. This is Google Play's data. For Apple, type the
+words in the App Store's own search box and read what it offers; where the two
+differ, prefer Apple's for `ios_keywords.json`. Do not redo the wording on every
+release: give new text at least four weeks first.
+
+### 6. Build and upload
+```bash
+tools/simulator_mode.sh off && git status   # clean, or the build has no receipt scanning
+flutter build ipa --release
+```
+Upload with Xcode Organizer or Transporter. Processing takes a while; do step 7.
+
+### 7. App Store Connect
+"App Store Connect" in the release notes file. Use the browser; reload and read
+each field back after saving. Close the tab when you are done.
+
+### 8. Finish
+- Update "Last full update" in [`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md).
+- `git status` clean and pushed; simulator mode off; shut down the simulators you started.
+- Report: the version and build, what is uploaded, what you checked and did not,
+  and what is left for the owner.
+
+## Related
+
+| For | Read |
+|---|---|
+| Android and iOS store pictures | [`SCREENSHOTS.md`](SCREENSHOTS.md) |
+| Promo video | [`store_listing/video/README.md`](store_listing/video/README.md) |
+| Store text rules, privacy forms | [`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md) |
+| Another language | [`../tool/l10n/README.md`](../tool/l10n/README.md) |
+| Ads on iOS | [`AD_MEDIATION.md`](AD_MEDIATION.md) |

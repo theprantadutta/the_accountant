@@ -3,6 +3,9 @@
 Written on Windows on 2026-12-29. **None of the iOS work since 5.2.1 (build 43)
 has been built or run on a Mac**, so test before trusting it.
 
+**To do the whole release without help, follow [`MAC_AUTOPILOT.md`](MAC_AUTOPILOT.md)**
+and use this page for what is special about 6.1.0.
+
 - Version: `6.1.0+51` in `pubspec.yaml`. iOS takes both numbers from there. If
   App Store Connect already has build 51, raise only the number after `+`.
 - App: `com.pranta.theaccountant`, App Store id 6794265000.
