@@ -208,7 +208,7 @@ void main() {
       await seedTransaction(
         phone,
         walletId: wallet,
-        title: 'Tea',
+        title: 'Tea at the corner',
         amount: 2000,
       );
 
@@ -219,7 +219,7 @@ void main() {
       ).syncAll();
       expect(
         jsonEncode(server.recordsIn(userId, 'transactions').toList()),
-        contains('Tea'),
+        contains('Tea at the corner'),
       );
 
       // 5.0: the first sync seals it all, without the user touching a thing.
@@ -234,7 +234,7 @@ void main() {
         ...server.recordsIn(userId, 'wallets'),
         ...server.recordsIn(userId, 'categories'),
       ]);
-      expect(onServer, isNot(contains('Tea')));
+      expect(onServer, isNot(contains('Tea at the corner')));
       expect(onServer, isNot(contains('Cash in hand')));
       for (final row in server.recordsIn(userId, 'transactions')) {
         expect(row['EncryptedData'], isA<String>());

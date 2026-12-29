@@ -265,17 +265,23 @@ class _TransactionDetailScreenState
                     size: 48,
                     fill: 1,
                   ),
-                  Spacer(),
-                  HeroTag(
-                    label: settled ? kind : state,
-
-                    icon: !settled
-                        ? Symbols.schedule_rounded
-                        : isTransfer
-                        ? Symbols.sync_alt_rounded
-                        : row.isIncome
-                        ? Symbols.south_west_rounded
-                        : Symbols.north_east_rounded,
+                  const SizedBox(width: 12),
+                  // Shrinks rather than spills over when the words are long.
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: HeroTag(
+                        label: settled ? kind : state,
+                        icon: !settled
+                            ? Symbols.schedule_rounded
+                            : isTransfer
+                            ? Symbols.sync_alt_rounded
+                            : row.isIncome
+                            ? Symbols.south_west_rounded
+                            : Symbols.north_east_rounded,
+                      ),
+                    ),
                   ),
                 ],
               ),
