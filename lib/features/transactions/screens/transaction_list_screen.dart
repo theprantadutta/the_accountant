@@ -1333,11 +1333,13 @@ class _MonthSummary extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: SunriseType.label.copyWith(color: c.muted),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: SunriseType.label.copyWith(color: c.muted),
+                  ),
                 ),
                 const SizedBox(height: 2),
                 FittedBox(

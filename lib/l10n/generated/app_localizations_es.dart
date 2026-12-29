@@ -2587,7 +2587,7 @@ class L10nEs extends L10n {
 
   @override
   String walletsGoalsSub(int count) {
-    return 'Activas: $count';
+    return 'En curso: $count';
   }
 
   @override

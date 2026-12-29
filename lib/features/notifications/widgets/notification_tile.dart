@@ -4,16 +4,21 @@ import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/core/themes/app_colors.dart';
 import 'package:the_accountant/core/themes/app_spacing.dart';
 import 'package:the_accountant/core/themes/app_typography.dart';
+import 'package:the_accountant/core/utils/date_utils.dart';
 import 'package:the_accountant/features/notifications/models/notification_item.dart';
 
 class NotificationTile extends StatelessWidget {
   final NotificationItem notification;
   final VoidCallback onTap;
 
+  /// How the user writes dates, for one older than a week.
+  final String dateFormat;
+
   const NotificationTile({
     super.key,
     required this.notification,
     required this.onTap,
+    required this.dateFormat,
   });
 
   @override
@@ -126,7 +131,7 @@ class NotificationTile extends StatelessWidget {
     } else if (difference.inDays < 7) {
       return l10n.notifDaysAgo(difference.inDays);
     } else {
-      return '${dateTime.day}/${dateTime.month}/${dateTime.year}';
+      return CustomDateUtils.formatShortDate(dateTime, dateFormat: dateFormat);
     }
   }
 }

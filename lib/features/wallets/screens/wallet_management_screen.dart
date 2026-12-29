@@ -308,7 +308,7 @@ String _walletAmount(WidgetRef ref, Wallet w, int cents, {bool? decimals}) {
     numberFormat: ref.watch(numberFormatSettingProvider),
   );
   // The sign goes before the symbol: −$499.12, not $−499.12.
-  return cents < 0 ? '−$text' : text;
+  return cents < 0 ? '$signMark−$text' : text;
 }
 
 String _typeLabel(L10n l10n, WalletType type) => switch (type) {

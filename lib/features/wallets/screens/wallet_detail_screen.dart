@@ -148,7 +148,7 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
                   alignment: Alignment.centerLeft,
                   child: Text(
                     wallet.balance < 0
-                        ? '−${money(-wallet.balance)}'
+                        ? '$signMark−${money(-wallet.balance)}'
                         : money(wallet.balance),
                     style: SunriseType.amountHero.copyWith(
                       color: AppColors.onWallet,

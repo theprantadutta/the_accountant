@@ -121,7 +121,7 @@ class CoachActionCard extends StatelessWidget {
         action.currency,
       ),
       _ =>
-        '${action.isIncome ? '+' : '−'}${action.amount.formatCurrency(action.currency)}',
+        '$signMark${action.isIncome ? '+' : '−'}${action.amount.formatCurrency(action.currency)}',
     };
 
     String field(String key) => switch (key) {

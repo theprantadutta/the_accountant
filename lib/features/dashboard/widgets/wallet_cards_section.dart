@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -471,7 +472,7 @@ class _WalletCardState extends ConsumerState<_WalletCard>
     final displayAmount = useDecimals ? amount.abs() : amount.abs().round();
     final formatted = formatter.format(displayAmount);
     final sign = amount < 0 ? '-' : '';
-    return '$sign$symbol$formatted';
+    return '$signMark$sign$symbol$formatted';
   }
 }
 

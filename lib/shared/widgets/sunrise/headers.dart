@@ -146,12 +146,24 @@ class PushHeader extends StatelessWidget {
       children: [
         Semantics(
           header: true,
-          child: Text(
-            title,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            textAlign: centerTitle ? TextAlign.center : TextAlign.start,
-            style: SunriseType.pushTitle.copyWith(color: c.ink),
+          // Beside several buttons a long title shrinks. A very long one, such
+          // as a name the user typed, still ends in dots.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: centerTitle
+                ? Alignment.center
+                : AlignmentDirectional.centerStart,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxWidth: MediaQuery.sizeOf(context).width * .8,
+              ),
+              child: Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: SunriseType.pushTitle.copyWith(color: c.ink),
+              ),
+            ),
           ),
         ),
         if (subtitle != null)

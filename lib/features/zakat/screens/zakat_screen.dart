@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
+import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/features/investments/screens/investment_trade_screen.dart'
     show askAmount;
 import 'package:the_accountant/features/plans/widgets/plan_labels.dart';
@@ -563,7 +564,7 @@ class _LineRow extends ConsumerWidget {
                 ),
                 Sensitive(
                   child: Text(
-                    '${line.deduct ? '−' : ''}${f.money(line.amount, currency)}'
+                    '$signMark${line.deduct ? '−' : ''}${f.money(line.amount, currency)}'
                     '${converted ? ' · ${f.money(line.original, line.currency)}' : ''}',
                     style: SunriseType.caption.copyWith(color: c.subtle),
                   ),

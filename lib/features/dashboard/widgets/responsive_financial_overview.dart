@@ -562,7 +562,7 @@ class _NetWorthCard extends ConsumerWidget {
               fit: BoxFit.scaleDown,
               alignment: AlignmentDirectional.centerStart,
               child: Text(
-                '${total < 0 ? '−' : ''}${total.abs().formatCurrency(currency, useDecimals: decimals && total.abs() < 10000000, numberFormat: nf)}',
+                '$signMark${total < 0 ? '−' : ''}${total.abs().formatCurrency(currency, useDecimals: decimals && total.abs() < 10000000, numberFormat: nf)}',
                 maxLines: 1,
                 style: SunriseType.balance.copyWith(color: c.onHero),
               ),

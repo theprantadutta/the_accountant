@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:the_accountant/core/domain/regional_preferences.dart';
 import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/core/utils/time_formatter.dart';
+import 'package:the_accountant/l10n/app_l10n.dart';
 
 /// The three regional settings that had no home.
 ///
@@ -12,6 +13,21 @@ import 'package:the_accountant/core/utils/time_formatter.dart';
 /// replace those assumptions.
 void main() {
   tearDown(RegionalPreferences.reset);
+
+  test('a sign stays in front of its number where lines run right to left', () {
+    addTearDown(() => AppL10n.update(const Locale('en')));
+    String spent() => 161000.formatCurrencyWithSign('SAR', isIncome: false);
+
+    AppL10n.update(const Locale('en'));
+    expect(spent(), startsWith('-'));
+
+    for (final code in ['ar', 'fa']) {
+      AppL10n.update(Locale(code));
+      expect(spent(), startsWith('\u200E-'), reason: code);
+      expect((-161000).formatCurrency('SAR'), startsWith('\u200E'));
+      expect(161000.formatCurrency('SAR'), isNot(contains('\u200E')));
+    }
+  });
 
   group('where the currency symbol goes', () {
     test('in front, which is what it always used to do', () {

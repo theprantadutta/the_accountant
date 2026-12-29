@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/data/models/investment.dart';
 import 'package:the_accountant/features/plans/widgets/plan_labels.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
@@ -61,8 +62,8 @@ class GainLine extends ConsumerWidget {
     final sign = gain > 0 ? '+' : (gain < 0 ? '−' : '');
     final percent = putIn == 0
         ? ''
-        : ' ($sign${(gain.abs() / putIn * 100).toStringAsFixed(1)}%)';
-    final amount = '$sign${f.money(gain.abs(), currency)}';
+        : ' ($signMark$sign${(gain.abs() / putIn * 100).toStringAsFixed(1)}%)';
+    final amount = '$signMark$sign${f.money(gain.abs(), currency)}';
     final text = '$amount$percent';
     // The percentage says how it is going without saying how much is in it.
     return SensitiveText(

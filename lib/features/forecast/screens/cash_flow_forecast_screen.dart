@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/core/providers/privacy_provider.dart';
 import 'package:the_accountant/features/forecast/providers/forecast_provider.dart';
 import 'package:the_accountant/features/forecast/services/cash_flow_forecast_service.dart';
@@ -556,7 +557,7 @@ class _EventRow extends ConsumerWidget {
             ),
             const SizedBox(width: 8),
             Text(
-              '${event.isIncome ? '+' : '-'}${f.money(event.amount, currency)}',
+              '$signMark${event.isIncome ? '+' : '-'}${f.money(event.amount, currency)}',
               style: SunriseType.amount.copyWith(
                 color: color,
                 fontSize: 15,
@@ -669,7 +670,7 @@ class _EventSheet extends ConsumerWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            '${event.isIncome ? '+' : '-'}${f.money(event.amount, currency)}',
+            '$signMark${event.isIncome ? '+' : '-'}${f.money(event.amount, currency)}',
             style: SunriseType.amount.copyWith(color: color, fontSize: 24),
           ),
           const SizedBox(height: 10),

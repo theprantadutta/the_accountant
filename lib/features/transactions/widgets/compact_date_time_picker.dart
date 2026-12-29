@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:the_accountant/core/utils/date_formatter.dart';
 import 'package:the_accountant/core/utils/time_formatter.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
@@ -187,6 +187,8 @@ class CompactDateTimePicker extends StatelessWidget {
                   key: const Key('time_button'),
                   onTap: () => _pickTime(context),
                   child: Row(
+                    // A clock reads hours first in every language.
+                    textDirection: TextDirection.ltr,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       _TimePart(

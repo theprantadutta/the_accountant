@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/core/providers/data_reload.dart';
 import 'package:the_accountant/data/models/plan.dart';
 import 'package:the_accountant/features/investments/providers/investments_provider.dart';
@@ -421,7 +422,7 @@ class _TradeRow extends StatelessWidget {
               ),
             ),
             Text(
-              '${t.isIn ? '+' : '−'}${money(t.row.amount)}',
+              '$signMark${t.isIn ? '+' : '−'}${money(t.row.amount)}',
               style: SunriseType.label.copyWith(
                 color: c.ink,
                 fontSize: 14,

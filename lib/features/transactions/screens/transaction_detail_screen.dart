@@ -227,7 +227,7 @@ class _TransactionDetailScreenState
         : l10n.txnNotYetPaid;
     final amount = isTransfer
         ? money(row.amount)
-        : '${row.isIncome ? '+' : '−'}${money(row.amount)}';
+        : '$signMark${row.isIncome ? '+' : '−'}${money(row.amount)}';
     final onGlass = c.onHero.withValues(alpha: .22);
     final categoryEmoji = isTransfer
         ? null

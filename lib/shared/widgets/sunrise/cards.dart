@@ -348,13 +348,16 @@ class SunriseStatCard extends StatelessWidget {
               ),
               const SizedBox(width: 7),
               Expanded(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: SunriseType.label.copyWith(
-                    color: c.body,
-                    fontSize: 13.5,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: SunriseType.label.copyWith(
+                      color: c.body,
+                      fontSize: 13.5,
+                    ),
                   ),
                 ),
               ),

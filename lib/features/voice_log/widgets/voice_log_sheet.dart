@@ -1183,7 +1183,7 @@ class _DraftCard extends ConsumerWidget {
                               children: [
                                 if (amount != null)
                                   Text(
-                                    '${isIncome ? '+' : '−'}$amount',
+                                    '$signMark${isIncome ? '+' : '−'}$amount',
                                     style: SunriseType.amount.copyWith(
                                       color: isIncome ? c.positive : c.ink,
                                       fontSize: 17,

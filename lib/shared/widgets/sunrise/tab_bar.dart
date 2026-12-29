@@ -244,7 +244,7 @@ class SunriseTabBar extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
+                padding: const EdgeInsets.symmetric(horizontal: 6),
                 // Shrinks rather than cuts: some languages' words are long.
                 child: FittedBox(
                   fit: BoxFit.scaleDown,

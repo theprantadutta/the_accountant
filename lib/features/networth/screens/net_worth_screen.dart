@@ -4,6 +4,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/core/providers/data_reload.dart';
 import 'package:the_accountant/core/providers/privacy_provider.dart';
 import 'package:the_accountant/features/investments/screens/investment_trade_screen.dart';
@@ -21,7 +22,7 @@ import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 /// Signed money, with a true minus sign.
 String _signed(PlanFormat f, int cents, String currency, {bool plus = false}) {
   final sign = cents < 0 ? '−' : (plus && cents > 0 ? '+' : '');
-  return '$sign${f.money(cents.abs(), currency)}';
+  return '$signMark$sign${f.money(cents.abs(), currency)}';
 }
 
 /// What the user is worth, what it is made of, how it has moved, and the
@@ -467,7 +468,7 @@ class _AssetCard extends ConsumerWidget {
     final percent = a.changePercent;
     final changeText =
         '${_signed(f, change, a.currency, plus: true)}'
-        '${percent == null ? '' : ' (${percent >= 0 ? '+' : '−'}${percent.abs().toStringAsFixed(1)}%)'}';
+        '${percent == null ? '' : ' ($signMark${percent >= 0 ? '+' : '−'}${percent.abs().toStringAsFixed(1)}%)'}';
     return SunriseCard(
       key: Key('asset_${a.id}'),
       padding: const EdgeInsets.all(14),

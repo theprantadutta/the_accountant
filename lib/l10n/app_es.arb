@@ -766,7 +766,7 @@
   "walletsYouOwe": "Debes {amount}",
   "walletsAllSettled": "Todo saldado",
   "walletsGoals": "Metas",
-  "walletsGoalsSub": "Activas: {count}",
+  "walletsGoalsSub": "En curso: {count}",
   "walletsBudgets": "Presupuestos",
   "walletsSubscriptions": "Suscripciones",
   "walletsTransfer": "Transferir entre cuentas",

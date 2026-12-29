@@ -6,6 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:the_accountant/core/themes/app_colors.dart';
 import 'package:the_accountant/core/themes/app_spacing.dart';
 import 'package:the_accountant/core/themes/app_typography.dart';
+import 'package:the_accountant/core/utils/date_utils.dart';
+import 'package:the_accountant/core/utils/time_formatter.dart';
+import 'package:the_accountant/features/settings/providers/settings_provider.dart';
 import 'package:the_accountant/features/notifications/models/notification_item.dart';
 import 'package:the_accountant/features/notifications/providers/notification_history_provider.dart';
 import 'package:the_accountant/features/notifications/widgets/notification_tile.dart';
@@ -182,6 +185,7 @@ class _NotificationInboxScreenState
               vertical: AppSpacing.xs,
             ),
             child: NotificationTile(
+              dateFormat: ref.watch(settingsProvider).dateFormat,
               notification: item,
               onTap: () => _onNotificationTap(item),
             ),
@@ -333,14 +337,15 @@ class _NotificationInboxScreenState
     } else if (notificationDate == yesterday) {
       dateStr = l10n.dateYesterday;
     } else {
-      dateStr = '${dateTime.day}/${dateTime.month}/${dateTime.year}';
+      dateStr = CustomDateUtils.formatShortDate(
+        dateTime,
+        dateFormat: ref.read(settingsProvider).dateFormat,
+      );
     }
 
-    final hour = dateTime.hour;
-    final minute = dateTime.minute.toString().padLeft(2, '0');
-    final period = hour >= 12 ? 'PM' : 'AM';
-    final hour12 = hour > 12 ? hour - 12 : (hour == 0 ? 12 : hour);
-
-    return l10n.notifDateAtTime(dateStr, '$hour12:$minute $period');
+    return l10n.notifDateAtTime(
+      dateStr,
+      AppTimeFormatter.of(context, dateTime),
+    );
   }
 }

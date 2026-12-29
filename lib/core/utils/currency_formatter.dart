@@ -1,6 +1,15 @@
 import 'package:the_accountant/core/domain/regional_preferences.dart';
 import 'package:the_accountant/core/services/currency_service.dart';
 import 'package:the_accountant/core/utils/number_formatter.dart';
+import 'package:the_accountant/l10n/app_l10n.dart';
+
+/// Goes in front of a plus or minus sign that starts an amount.
+///
+/// Arabic and Persian lines run right to left, which carries a leading sign to
+/// the far side of its number ("1,610−"). This invisible mark keeps it in front.
+/// Empty in every other language.
+String get signMark =>
+    const {'ar', 'fa'}.contains(appL10n.localeName) ? '\u200E' : '';
 
 /// Put the symbol where the user wants it.
 ///
@@ -8,9 +17,10 @@ import 'package:the_accountant/core/utils/number_formatter.dart';
 /// between the number and its currency is worse than no space at all.
 String _place(String symbol, String amount, SymbolPosition? position) {
   final where = position ?? RegionalPreferences.symbolPosition;
+  final mark = amount.startsWith('-') ? signMark : '';
   return switch (where) {
-    SymbolPosition.before => '$symbol$amount',
-    SymbolPosition.after => '$amount\u00A0$symbol',
+    SymbolPosition.before => '$mark$symbol$amount',
+    SymbolPosition.after => '$mark$amount\u00A0$symbol',
   };
 }
 
@@ -53,7 +63,7 @@ extension CentsCurrencyFormatting on int {
       numberFormat: numberFormat,
       symbolPosition: symbolPosition,
     );
-    return isIncome ? '+$formatted' : '-$formatted';
+    return '$signMark${isIncome ? '+' : '-'}$formatted';
   }
 
   /// Format compact: $1.2K, $1.5M
@@ -106,7 +116,7 @@ extension CentsCurrencyFormatting on int {
       numberFormat: numberFormat,
       symbolPosition: symbolPosition,
     );
-    return isIncome ? '+$formatted' : '-$formatted';
+    return '$signMark${isIncome ? '+' : '-'}$formatted';
   }
 }
 

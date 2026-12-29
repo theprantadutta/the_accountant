@@ -264,10 +264,19 @@ class _SunriseSegmentedState<T> extends State<SunriseSegmented<T>>
                                     const SizedBox(width: 6),
                                   ],
                                   Flexible(
-                                    child: Text(
-                                      options[i].label,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                    // Shrinks: some languages' words are
+                                    // twice as long.
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 4,
+                                      ),
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          options[i].label,
+                                          maxLines: 1,
+                                        ),
+                                      ),
                                     ),
                                   ),
                                   if (options[i].locked) ...[

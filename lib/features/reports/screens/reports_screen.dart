@@ -183,7 +183,7 @@ String _money(WidgetRef ref, double major, {bool decimals = false}) {
     useDecimals: decimals,
     numberFormat: ref.watch(numberFormatSettingProvider),
   );
-  return cents < 0 ? '−$text' : text;
+  return cents < 0 ? '$signMark−$text' : text;
 }
 
 /// Spent vs earned headline over the period's bars.
@@ -733,7 +733,7 @@ class _SummaryRow extends ConsumerWidget {
     final growth = data.monthlyGrowthPercentage;
     final net = data.monthlyIncome - data.monthlyExpenses;
     final change =
-        '${growth >= 0 ? '+' : '−'}${growth.abs().toStringAsFixed(1)}%';
+        '$signMark${growth >= 0 ? '+' : '−'}${growth.abs().toStringAsFixed(1)}%';
 
     Widget tile(String label, String value, Color color) => Expanded(
       child: SunriseCard(
@@ -808,7 +808,7 @@ class _HeatmapCard extends ConsumerWidget {
         currency,
         numberFormat: numberFormat,
       );
-      return cents < 0 ? '−$text' : text;
+      return cents < 0 ? '$signMark−$text' : text;
     }
 
     return Column(

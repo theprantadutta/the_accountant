@@ -501,7 +501,7 @@ class _CategoryRow extends ConsumerWidget {
           const SizedBox(height: 4),
           Sensitive(
             child: Text(
-              '${diff <= 0 ? '−' : '+'}${_money(ref, diff.abs(), currency)} · ${_money(ref, lastMonth, currency)}',
+              '$signMark${diff <= 0 ? '−' : '+'}${_money(ref, diff.abs(), currency)} · ${_money(ref, lastMonth, currency)}',
               style: SunriseType.caption.copyWith(
                 color: diff <= 0 ? c.positive : c.negative,
               ),
