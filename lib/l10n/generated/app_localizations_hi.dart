@@ -923,9 +923,6 @@ class L10nHi extends L10n {
   String get settingsWhatIsDueAndWhat => 'क्या देय है, और क्या छूट गया';
 
   @override
-  String get settingsAccounts => 'खाते';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'अपने खाते जोड़ें, क्रम बदलें और संपादित करें';
 
@@ -2135,7 +2132,7 @@ class L10nHi extends L10n {
   String get creditYouOwe => 'आप पर बकाया';
 
   @override
-  String get creditCollected => 'वसूला गया';
+  String get creditMarkCollected => 'वसूला हुआ मानें';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2316,13 +2313,6 @@ class L10nHi extends L10n {
   String get navMore => 'और';
 
   @override
-  String get walkthroughTodayTitle => 'आपका दिन एक नज़र में';
-
-  @override
-  String get walkthroughTodayBody =>
-      'नेट वर्थ, आपने क्या कमाया और ख़र्च किया, और आज की गतिविधि।';
-
-  @override
   String get walkthroughAddTitle => 'सेकंडों में जोड़ें';
 
   @override
@@ -2337,18 +2327,18 @@ class L10nHi extends L10n {
       'हफ़्ते, महीने और साल के चार्ट, श्रेणी के अनुसार।';
 
   @override
-  String get walkthroughBellTitle => 'जानकारी में रहें';
+  String get walkthroughMoreTitle => 'बाकी सब ‘और’ में है';
 
   @override
-  String get walkthroughBellBody =>
-      'बजट अलर्ट और रिमाइंडर यहाँ दिखते हैं। आप तैयार हैं!';
+  String get walkthroughMoreBody =>
+      'बजट, लक्ष्य, उधार, सब्सक्रिप्शन, आपका मनी कोच और सेटिंग्स। आप तैयार हैं!';
 
   @override
-  String get walkthroughBalanceTitle => 'आपकी नेट वर्थ';
+  String get walkthroughBalanceTitle => 'नेट वर्थ और वॉलेट';
 
   @override
   String get walkthroughBalanceBody =>
-      'हर वॉलेट यहाँ जुड़ता है, साथ में एक बार दिखाता है कि कैसे बँटा है।';
+      'पूरी तस्वीर के लिए कार्ड दबाएँ, या हर खाता और उसका बैलेंस देखने के लिए वॉलेट दबाएँ।';
 
   @override
   String get txTransfer => 'ट्रांसफ़र';
@@ -9092,9 +9082,6 @@ class L10nHi extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'आपका ज़कात साल $date को पूरा होगा। देय राशि देखने के लिए टैप करें।';
   }
-
-  @override
-  String get budgetCheckFailed => 'बजट जाँचे नहीं जा सके';
 
   @override
   String get budgetLoadFailed => 'बजट लोड नहीं हो सके';

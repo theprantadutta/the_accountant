@@ -935,9 +935,6 @@ class L10nFr extends L10n {
       'Ce qui est dû, et ce qui a été manqué';
 
   @override
-  String get settingsAccounts => 'Comptes';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'Ajoutez, réorganisez et modifiez vos comptes';
 
@@ -2160,7 +2157,7 @@ class L10nFr extends L10n {
   String get creditYouOwe => 'Vous devez';
 
   @override
-  String get creditCollected => 'Encaissé';
+  String get creditMarkCollected => 'Marquer encaissé';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2343,13 +2340,6 @@ class L10nFr extends L10n {
   String get navMore => 'Plus';
 
   @override
-  String get walkthroughTodayTitle => 'Votre journée en un coup d\'œil';
-
-  @override
-  String get walkthroughTodayBody =>
-      'Patrimoine, ce que vous avez gagné et dépensé, et l\'activité du jour.';
-
-  @override
   String get walkthroughAddTitle => 'Ajoutez en quelques secondes';
 
   @override
@@ -2364,18 +2354,18 @@ class L10nFr extends L10n {
       'Graphiques par semaine, mois et année, par catégorie.';
 
   @override
-  String get walkthroughBellTitle => 'Restez informé';
+  String get walkthroughMoreTitle => 'Le reste est dans Plus';
 
   @override
-  String get walkthroughBellBody =>
-      'Les alertes budget et les rappels apparaissent ici. Tout est prêt !';
+  String get walkthroughMoreBody =>
+      'Budgets, objectifs, prêts, abonnements, votre coach et les réglages. Tout est prêt !';
 
   @override
-  String get walkthroughBalanceTitle => 'Votre patrimoine';
+  String get walkthroughBalanceTitle => 'Patrimoine et portefeuilles';
 
   @override
   String get walkthroughBalanceBody =>
-      'Tous vos portefeuilles s\'additionnent ici, avec une barre qui montre leur répartition.';
+      'Touchez la carte pour la vue complète, ou Portefeuilles pour chaque compte et son solde.';
 
   @override
   String get txTransfer => 'Virement';
@@ -9230,9 +9220,6 @@ class L10nFr extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'Votre année de zakat se termine le $date. Touchez pour voir ce qui est dû.';
   }
-
-  @override
-  String get budgetCheckFailed => 'Impossible de vérifier les budgets';
 
   @override
   String get budgetLoadFailed => 'Impossible de charger les budgets';

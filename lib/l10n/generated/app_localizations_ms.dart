@@ -928,9 +928,6 @@ class L10nMs extends L10n {
       'Apa yang perlu dibayar, dan apa yang terlepas';
 
   @override
-  String get settingsAccounts => 'Akaun';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'Tambah, susun semula dan sunting akaun anda';
 
@@ -2148,7 +2145,7 @@ class L10nMs extends L10n {
   String get creditYouOwe => 'Anda berhutang';
 
   @override
-  String get creditCollected => 'Dikutip';
+  String get creditMarkCollected => 'Tandakan sudah dikutip';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2330,13 +2327,6 @@ class L10nMs extends L10n {
   String get navMore => 'Lagi';
 
   @override
-  String get walkthroughTodayTitle => 'Hari anda sepintas lalu';
-
-  @override
-  String get walkthroughTodayBody =>
-      'Nilai bersih, pendapatan dan perbelanjaan anda, serta aktiviti hari ini.';
-
-  @override
   String get walkthroughAddTitle => 'Tambah dalam beberapa saat';
 
   @override
@@ -2351,18 +2341,18 @@ class L10nMs extends L10n {
       'Carta mingguan, bulanan dan tahunan, mengikut kategori.';
 
   @override
-  String get walkthroughBellTitle => 'Sentiasa dimaklumkan';
+  String get walkthroughMoreTitle => 'Yang lain ada di Lagi';
 
   @override
-  String get walkthroughBellBody =>
-      'Amaran bajet dan peringatan muncul di sini. Anda sudah bersedia!';
+  String get walkthroughMoreBody =>
+      'Bajet, matlamat, pinjaman, langganan, jurulatih wang dan tetapan. Anda sudah bersedia!';
 
   @override
-  String get walkthroughBalanceTitle => 'Nilai bersih anda';
+  String get walkthroughBalanceTitle => 'Nilai bersih dan dompet';
 
   @override
   String get walkthroughBalanceBody =>
-      'Setiap dompet dijumlahkan di sini, dengan bar yang menunjukkan pembahagiannya.';
+      'Ketik kad untuk gambaran penuh, atau Dompet untuk setiap akaun dan bakinya.';
 
   @override
   String get txTransfer => 'Pindahan';
@@ -9158,9 +9148,6 @@ class L10nMs extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'Tahun zakat anda lengkap pada $date. Ketik untuk melihat jumlah yang perlu dibayar.';
   }
-
-  @override
-  String get budgetCheckFailed => 'Gagal menyemak bajet';
 
   @override
   String get budgetLoadFailed => 'Gagal memuatkan bajet';

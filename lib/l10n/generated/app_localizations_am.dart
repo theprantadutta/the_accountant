@@ -912,9 +912,6 @@ class L10nAm extends L10n {
   String get settingsWhatIsDueAndWhat => 'የሚከፈለው ምንድን ነው፣ ያመለጠውስ';
 
   @override
-  String get settingsAccounts => 'ሂሳቦች';
-
-  @override
   String get settingsAddReorderAndEditYour => 'ሂሳቦችዎን ያክሉ፣ ያደራጁ እና ያርትዑ';
 
   @override
@@ -2089,7 +2086,7 @@ class L10nAm extends L10n {
   String get creditYouOwe => 'እርስዎ አለብዎት';
 
   @override
-  String get creditCollected => 'የተሰበሰበ';
+  String get creditMarkCollected => 'እንደተሰበሰበ ምልክት አድርግ';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2265,12 +2262,6 @@ class L10nAm extends L10n {
   String get navMore => 'ተጨማሪ';
 
   @override
-  String get walkthroughTodayTitle => 'ቀንዎ በአንድ እይታ';
-
-  @override
-  String get walkthroughTodayBody => 'የተጣራ ሀብት፣ ያገኙት እና ያወጡት፣ እና የዛሬ እንቅስቃሴ።';
-
-  @override
   String get walkthroughAddTitle => 'በሰከንዶች ውስጥ ያክሉ';
 
   @override
@@ -2283,17 +2274,18 @@ class L10nAm extends L10n {
   String get walkthroughStatsBody => 'በሳምንት፣ በወር እና በዓመት፣ በምድብ የተዘጋጁ ገበታዎች።';
 
   @override
-  String get walkthroughBellTitle => 'መረጃ ያግኙ';
+  String get walkthroughMoreTitle => 'ቀሪው በ‘ተጨማሪ’ ውስጥ ነው';
 
   @override
-  String get walkthroughBellBody => 'የበጀት ማንቂያዎች እና አስታዋሾች እዚህ ይታያሉ። ዝግጁ ነዎት!';
+  String get walkthroughMoreBody =>
+      'በጀቶች፣ ግቦች፣ ብድሮች፣ ምዝገባዎች፣ የገንዘብ አሰልጣኝዎ እና ቅንብሮች። ዝግጁ ነዎት!';
 
   @override
-  String get walkthroughBalanceTitle => 'የተጣራ ሀብትዎ';
+  String get walkthroughBalanceTitle => 'የተጣራ ሀብት እና ቦርሳዎች';
 
   @override
   String get walkthroughBalanceBody =>
-      'ሁሉም ቦርሳዎች እዚህ ይደመራሉ፤ አከፋፈሉን የሚያሳይ አሞሌም አለ።';
+      'ሙሉውን ለማየት ካርዱን ይንኩ፣ ወይም እያንዳንዱን መለያ ከነሂሳቡ ለማየት ቦርሳዎችን ይንኩ።';
 
   @override
   String get txTransfer => 'ዝውውር';
@@ -8910,9 +8902,6 @@ class L10nAm extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'የዘካ ዓመትዎ በ$date ይጠናቀቃል። የሚከፈለውን ለማየት ይንኩ።';
   }
-
-  @override
-  String get budgetCheckFailed => 'በጀቶችን መፈተሽ አልተሳካም';
 
   @override
   String get budgetLoadFailed => 'በጀቶችን መጫን አልተሳካም';

@@ -359,7 +359,6 @@
   "settingsSetLimitsAndSeeHow": "Set limits and see how the period is going",
   "settingsUpcomingAndOverdue": "Upcoming and overdue",
   "settingsWhatIsDueAndWhat": "What is due, and what was missed",
-  "settingsAccounts": "Accounts",
   "settingsAddReorderAndEditYour": "Add, reorder, and edit your accounts",
   "settingsTheCardsAndAccountsYou": "The cards and accounts you pay with",
   "settingsWhereSomethingGoesBasedOn": "Where something goes, based on what it is called",
@@ -938,7 +937,7 @@
   "creditMoneyBorrowed": "Money borrowed",
   "creditTheyOweYou": "They owe you",
   "creditYouOwe": "You owe",
-  "creditCollected": "Collected",
+  "creditMarkCollected": "Mark collected",
   "creditPaidOf": "Paid {paid} of {total}",
   "@creditPaidOf": {
     "placeholders": {
@@ -1022,16 +1021,14 @@
   "navAdd": "Add",
   "navStats": "Stats",
   "navMore": "More",
-  "walkthroughTodayTitle": "Your day at a glance",
-  "walkthroughTodayBody": "Net worth, what you earned and spent, and today’s activity.",
   "walkthroughAddTitle": "Add in seconds",
   "walkthroughAddBody": "Tap Add to record an expense, income or transfer.",
   "walkthroughStatsTitle": "See where it goes",
   "walkthroughStatsBody": "Charts by week, month and year, by category.",
-  "walkthroughBellTitle": "Stay informed",
-  "walkthroughBellBody": "Budget alerts and reminders appear here. You’re all set!",
-  "walkthroughBalanceTitle": "Your net worth",
-  "walkthroughBalanceBody": "Every wallet adds up here, with a bar showing how it splits.",
+  "walkthroughMoreTitle": "The rest is under More",
+  "walkthroughMoreBody": "Budgets, goals, loans, subscriptions, your money coach and settings. You’re all set!",
+  "walkthroughBalanceTitle": "Net worth and wallets",
+  "walkthroughBalanceBody": "Tap the card for the full picture, or Wallets for every account and its balance.",
   "txTransfer": "Transfer",
   "txUncategorized": "Uncategorized",
   "todayGoodMorning": "Good morning, {name}",
@@ -7843,10 +7840,6 @@
         "type": "String"
       }
     }
-  },
-  "budgetCheckFailed": "Failed to check budgets",
-  "@budgetCheckFailed": {
-    "description": "Error state when checking budgets for alerts failed."
   },
   "budgetLoadFailed": "Failed to load budgets",
   "@budgetLoadFailed": {

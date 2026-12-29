@@ -921,9 +921,6 @@ class L10nBn extends L10n {
   String get settingsWhatIsDueAndWhat => 'কী বাকি আছে, আর কী বাদ পড়েছে';
 
   @override
-  String get settingsAccounts => 'অ্যাকাউন্ট';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'আপনার অ্যাকাউন্ট যোগ করুন, সাজান ও সম্পাদনা করুন';
 
@@ -2132,7 +2129,7 @@ class L10nBn extends L10n {
   String get creditYouOwe => 'আপনি দেবেন';
 
   @override
-  String get creditCollected => 'পাওয়া গেছে';
+  String get creditMarkCollected => 'পাওয়া গেছে চিহ্নিত করুন';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2304,12 +2301,6 @@ class L10nBn extends L10n {
   String get navMore => 'আরও';
 
   @override
-  String get walkthroughTodayTitle => 'এক নজরে আপনার দিন';
-
-  @override
-  String get walkthroughTodayBody => 'নেট সম্পদ, আয়-ব্যয় আর আজকের লেনদেন।';
-
-  @override
   String get walkthroughAddTitle => 'সেকেন্ডে যোগ করুন';
 
   @override
@@ -2323,18 +2314,18 @@ class L10nBn extends L10n {
       'সপ্তাহ, মাস ও বছর অনুযায়ী ক্যাটাগরি চার্ট।';
 
   @override
-  String get walkthroughBellTitle => 'খবর রাখুন';
+  String get walkthroughMoreTitle => 'বাকি সব ‘আরও’-তে';
 
   @override
-  String get walkthroughBellBody =>
-      'বাজেট সতর্কতা ও রিমাইন্ডার এখানে আসবে। সব প্রস্তুত!';
+  String get walkthroughMoreBody =>
+      'বাজেট, লক্ষ্য, ধার-দেনা, সাবস্ক্রিপশন, মানি কোচ ও সেটিংস। সব প্রস্তুত!';
 
   @override
-  String get walkthroughBalanceTitle => 'আপনার নেট সম্পদ';
+  String get walkthroughBalanceTitle => 'নেট সম্পদ ও ওয়ালেট';
 
   @override
   String get walkthroughBalanceBody =>
-      'সব ওয়ালেটের মোট এখানে, ভাগটা দেখায় বারে।';
+      'পুরো হিসাব দেখতে কার্ডে চাপুন, আর সব অ্যাকাউন্ট ও ব্যালেন্স দেখতে ওয়ালেট চাপুন।';
 
   @override
   String get txTransfer => 'ট্রান্সফার';
@@ -9043,9 +9034,6 @@ class L10nBn extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'আপনার যাকাত বছর পূর্ণ হবে $date-এ। কত দিতে হবে দেখতে ট্যাপ করুন।';
   }
-
-  @override
-  String get budgetCheckFailed => 'বাজেট যাচাই করা যায়নি';
 
   @override
   String get budgetLoadFailed => 'বাজেট লোড করা যায়নি';

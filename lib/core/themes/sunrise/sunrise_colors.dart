@@ -133,6 +133,13 @@ class SunriseColors extends ThemeExtension<SunriseColors> {
 
   bool get isDark => brightness == Brightness.dark;
 
+  /// Money the user owes. In the dark theme a soft amber: owing is a fact, not
+  /// an alarm, and red there glared. Red stays for what is overdue.
+  Color get owed => isDark ? const Color(0xFFF2C48A) : negative;
+
+  /// The fill behind [owed].
+  Color get tintOwed => isDark ? const Color(0xFF362B1F) : tintRose;
+
   /// Text on a negative (danger) fill, which keeps its contrast in both themes.
   Color get onNegative =>
       isDark ? const Color(0xFF2A0A12) : const Color(0xFFFFFFFF);

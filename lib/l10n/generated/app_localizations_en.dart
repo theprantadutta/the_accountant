@@ -926,9 +926,6 @@ class L10nEn extends L10n {
   String get settingsWhatIsDueAndWhat => 'What is due, and what was missed';
 
   @override
-  String get settingsAccounts => 'Accounts';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'Add, reorder, and edit your accounts';
 
@@ -2141,7 +2138,7 @@ class L10nEn extends L10n {
   String get creditYouOwe => 'You owe';
 
   @override
-  String get creditCollected => 'Collected';
+  String get creditMarkCollected => 'Mark collected';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2323,13 +2320,6 @@ class L10nEn extends L10n {
   String get navMore => 'More';
 
   @override
-  String get walkthroughTodayTitle => 'Your day at a glance';
-
-  @override
-  String get walkthroughTodayBody =>
-      'Net worth, what you earned and spent, and today’s activity.';
-
-  @override
   String get walkthroughAddTitle => 'Add in seconds';
 
   @override
@@ -2344,18 +2334,18 @@ class L10nEn extends L10n {
       'Charts by week, month and year, by category.';
 
   @override
-  String get walkthroughBellTitle => 'Stay informed';
+  String get walkthroughMoreTitle => 'The rest is under More';
 
   @override
-  String get walkthroughBellBody =>
-      'Budget alerts and reminders appear here. You’re all set!';
+  String get walkthroughMoreBody =>
+      'Budgets, goals, loans, subscriptions, your money coach and settings. You’re all set!';
 
   @override
-  String get walkthroughBalanceTitle => 'Your net worth';
+  String get walkthroughBalanceTitle => 'Net worth and wallets';
 
   @override
   String get walkthroughBalanceBody =>
-      'Every wallet adds up here, with a bar showing how it splits.';
+      'Tap the card for the full picture, or Wallets for every account and its balance.';
 
   @override
   String get txTransfer => 'Transfer';
@@ -9094,9 +9084,6 @@ class L10nEn extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'Your zakat year completes on $date. Tap to see what is due.';
   }
-
-  @override
-  String get budgetCheckFailed => 'Failed to check budgets';
 
   @override
   String get budgetLoadFailed => 'Failed to load budgets';

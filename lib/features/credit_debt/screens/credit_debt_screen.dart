@@ -515,7 +515,7 @@ class _Summary extends ConsumerWidget {
     final (String side, Color color, Color tint) = switch (net) {
       0 => (l10n.creditAllSettled, c.muted, c.surface),
       > 0 => (l10n.creditOthersOweYou, c.positive, c.tintGreen),
-      _ => (l10n.creditYouOweOthers, c.negative, c.tintRose),
+      _ => (l10n.creditYouOweOthers, c.owed, c.tintOwed),
     };
 
     return SunriseCard(
@@ -576,8 +576,8 @@ class _Summary extends ConsumerWidget {
                   icon: Symbols.south_west_rounded,
                   label: l10n.creditYouOwe,
                   amount: _money(ref, state.unpaidDebt, currency),
-                  color: c.negative,
-                  tint: c.tintRose,
+                  color: c.owed,
+                  tint: c.tintOwed,
                 ),
               ),
             ],
@@ -673,7 +673,7 @@ class _LoanCard extends ConsumerWidget {
     final settled = TransactionPolicy.isSettled(loan);
     final overdue = TransactionPolicy.isOverdue(loan);
     final partly = TransactionPolicy.hasPartialPayment(loan);
-    final color = lent ? c.positive : c.negative;
+    final color = lent ? c.positive : c.owed;
     final title = loan.title.isNotEmpty
         ? loan.title
         : (lent ? l10n.creditMoneyLent : l10n.creditMoneyBorrowed);
@@ -834,10 +834,10 @@ class _LoanCard extends ConsumerWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: _LoanAction(
-                    label: lent ? l10n.creditCollected : l10n.creditSettled,
+                    label: lent ? l10n.creditMarkCollected : l10n.txMarkAsPaid,
                     icon: Symbols.check_circle_rounded,
                     color: color,
-                    background: lent ? c.tintGreen : c.tintRose,
+                    background: lent ? c.tintGreen : c.tintOwed,
                     onTap: () {
                       HapticFeedback.mediumImpact();
                       onSettle!();

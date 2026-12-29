@@ -925,9 +925,6 @@ class L10nFa extends L10n {
       'چه چیزی سررسید است و چه چیزی جا مانده';
 
   @override
-  String get settingsAccounts => 'حساب‌ها';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'افزودن، مرتب‌سازی و ویرایش حساب‌ها';
 
@@ -2140,7 +2137,7 @@ class L10nFa extends L10n {
   String get creditYouOwe => 'شما بدهکارید';
 
   @override
-  String get creditCollected => 'دریافت‌شده';
+  String get creditMarkCollected => 'علامت‌گذاری دریافت‌شده';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2321,13 +2318,6 @@ class L10nFa extends L10n {
   String get navMore => 'بیشتر';
 
   @override
-  String get walkthroughTodayTitle => 'روزتان در یک نگاه';
-
-  @override
-  String get walkthroughTodayBody =>
-      'دارایی خالص، درآمد و هزینه‌تان و فعالیت‌های امروز.';
-
-  @override
   String get walkthroughAddTitle => 'ثبت در چند ثانیه';
 
   @override
@@ -2342,18 +2332,18 @@ class L10nFa extends L10n {
       'نمودارهای هفتگی، ماهانه و سالانه، بر اساس دسته.';
 
   @override
-  String get walkthroughBellTitle => 'در جریان باشید';
+  String get walkthroughMoreTitle => 'بقیه در «بیشتر» است';
 
   @override
-  String get walkthroughBellBody =>
-      'هشدارهای بودجه و یادآوری‌ها اینجا نمایش داده می‌شوند. همه چیز آماده است!';
+  String get walkthroughMoreBody =>
+      'بودجه‌ها، اهداف، قرض‌ها، اشتراک‌ها، مربی مالی و تنظیمات. همه چیز آماده است!';
 
   @override
-  String get walkthroughBalanceTitle => 'دارایی خالص شما';
+  String get walkthroughBalanceTitle => 'دارایی خالص و کیف پول‌ها';
 
   @override
   String get walkthroughBalanceBody =>
-      'همه کیف پول‌ها اینجا جمع می‌شوند، با نواری که سهم هر کدام را نشان می‌دهد.';
+      'برای نمای کامل روی کارت بزنید، یا برای دیدن همه حساب‌ها و موجودی‌شان روی «کیف پول‌ها» بزنید.';
 
   @override
   String get txTransfer => 'انتقال';
@@ -9095,9 +9085,6 @@ class L10nFa extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'سال زکات شما در $date کامل می‌شود. برای دیدن مبلغ لازم ضربه بزنید.';
   }
-
-  @override
-  String get budgetCheckFailed => 'بررسی بودجه‌ها ناموفق بود';
 
   @override
   String get budgetLoadFailed => 'بارگیری بودجه‌ها ناموفق بود';

@@ -929,9 +929,6 @@ class L10nPt extends L10n {
   String get settingsWhatIsDueAndWhat => 'O que vence e o que ficou por pagar';
 
   @override
-  String get settingsAccounts => 'Contas';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'Adicione, reordene e edite as suas contas';
 
@@ -2155,7 +2152,7 @@ class L10nPt extends L10n {
   String get creditYouOwe => 'Deve';
 
   @override
-  String get creditCollected => 'Recebido';
+  String get creditMarkCollected => 'Marcar como recebido';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2337,13 +2334,6 @@ class L10nPt extends L10n {
   String get navMore => 'Mais';
 
   @override
-  String get walkthroughTodayTitle => 'O seu dia num relance';
-
-  @override
-  String get walkthroughTodayBody =>
-      'Património, o que ganhou e gastou e a atividade de hoje.';
-
-  @override
   String get walkthroughAddTitle => 'Adicione em segundos';
 
   @override
@@ -2358,18 +2348,18 @@ class L10nPt extends L10n {
       'Gráficos por semana, mês e ano, por categoria.';
 
   @override
-  String get walkthroughBellTitle => 'Fique a par';
+  String get walkthroughMoreTitle => 'O resto está em Mais';
 
   @override
-  String get walkthroughBellBody =>
-      'Os alertas de orçamento e lembretes aparecem aqui. Está tudo pronto!';
+  String get walkthroughMoreBody =>
+      'Orçamentos, objetivos, empréstimos, subscrições, o seu coach e as definições. Está tudo pronto!';
 
   @override
-  String get walkthroughBalanceTitle => 'O seu património';
+  String get walkthroughBalanceTitle => 'Património e carteiras';
 
   @override
   String get walkthroughBalanceBody =>
-      'Todas as carteiras somam aqui, com uma barra que mostra a divisão.';
+      'Toque no cartão para ver tudo, ou em Carteiras para cada conta e o seu saldo.';
 
   @override
   String get txTransfer => 'Transferência';
@@ -9179,9 +9169,6 @@ class L10nPt extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'O seu ano de zakat termina a $date. Toque para ver o que é devido.';
   }
-
-  @override
-  String get budgetCheckFailed => 'Não foi possível verificar os orçamentos';
 
   @override
   String get budgetLoadFailed => 'Não foi possível carregar os orçamentos';

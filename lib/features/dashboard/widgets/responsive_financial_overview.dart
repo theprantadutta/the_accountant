@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+import 'package:the_accountant/features/wallets/screens/wallet_management_screen.dart';
 import 'package:the_accountant/features/voice_log/providers/voice_fab_provider.dart';
 import 'package:the_accountant/core/providers/currency_provider.dart';
 import 'package:the_accountant/core/utils/currency_formatter.dart';
@@ -185,6 +186,7 @@ class _ResponsiveFinancialOverviewState
       key: widget.balanceKey,
       monthDelta: income - expenses,
       onTap: () => _push(const NetWorthScreen()),
+      onWallets: () => _push(const WalletManagementScreen()),
     ),
     HomeSection.quickStats => _quickStats(income, expenses),
     HomeSection.quickLinks => _quickLinks(),
@@ -258,7 +260,7 @@ class _ResponsiveFinancialOverviewState
         Expanded(
           child: SunriseStatCard(
             icon: Symbols.handshake_rounded,
-            iconColor: c.negative,
+            iconColor: net >= 0 ? c.positive : c.owed,
             label: l10n.dashCreditDebt,
             value: net.formatCurrencyWithSign(
               currency,
@@ -496,10 +498,16 @@ class _Header extends ConsumerWidget {
 /// The net-worth hero: the figure over the theme's mountains, and how this
 /// month has moved it.
 class _NetWorthCard extends ConsumerWidget {
-  const _NetWorthCard({super.key, required this.monthDelta, this.onTap});
+  const _NetWorthCard({
+    super.key,
+    required this.monthDelta,
+    required this.onWallets,
+    this.onTap,
+  });
 
   /// This month's income minus expenses, in major units.
   final double monthDelta;
+  final VoidCallback onWallets;
   final VoidCallback? onTap;
 
   @override
@@ -560,14 +568,36 @@ class _NetWorthCard extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(height: 9),
-          Sensitive(
-            child: HeroTag(
-              icon: deltaCents >= 0
-                  ? Symbols.trending_up_rounded
-                  : Symbols.trending_down_rounded,
-              label: l10n.todayThisMonthDelta(deltaText.replaceFirst('-', '−')),
-            ),
+          const SizedBox(height: 1),
+          Row(
+            children: [
+              Flexible(
+                child: Sensitive(
+                  child: HeroTag(
+                    icon: deltaCents >= 0
+                        ? Symbols.trending_up_rounded
+                        : Symbols.trending_down_rounded,
+                    label: l10n.todayThisMonthDelta(
+                      deltaText.replaceFirst('-', '−'),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              // Straight to the accounts behind the figure. The padding is
+              // part of the target, so the pill is easy to hit.
+              Pressable(
+                key: const Key('today_wallets'),
+                onTap: onWallets,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: HeroTag(
+                    icon: Symbols.account_balance_wallet_rounded,
+                    label: l10n.walletsTitle,
+                  ),
+                ),
+              ),
+            ],
           ),
         ],
       ),

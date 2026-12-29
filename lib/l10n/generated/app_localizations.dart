@@ -1818,12 +1818,6 @@ abstract class L10n {
   /// **'What is due, and what was missed'**
   String get settingsWhatIsDueAndWhat;
 
-  /// No description provided for @settingsAccounts.
-  ///
-  /// In en, this message translates to:
-  /// **'Accounts'**
-  String get settingsAccounts;
-
   /// No description provided for @settingsAddReorderAndEditYour.
   ///
   /// In en, this message translates to:
@@ -3936,11 +3930,11 @@ abstract class L10n {
   /// **'You owe'**
   String get creditYouOwe;
 
-  /// No description provided for @creditCollected.
+  /// No description provided for @creditMarkCollected.
   ///
   /// In en, this message translates to:
-  /// **'Collected'**
-  String get creditCollected;
+  /// **'Mark collected'**
+  String get creditMarkCollected;
 
   /// No description provided for @creditPaidOf.
   ///
@@ -4260,18 +4254,6 @@ abstract class L10n {
   /// **'More'**
   String get navMore;
 
-  /// No description provided for @walkthroughTodayTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your day at a glance'**
-  String get walkthroughTodayTitle;
-
-  /// No description provided for @walkthroughTodayBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Net worth, what you earned and spent, and today’s activity.'**
-  String get walkthroughTodayBody;
-
   /// No description provided for @walkthroughAddTitle.
   ///
   /// In en, this message translates to:
@@ -4296,28 +4278,28 @@ abstract class L10n {
   /// **'Charts by week, month and year, by category.'**
   String get walkthroughStatsBody;
 
-  /// No description provided for @walkthroughBellTitle.
+  /// No description provided for @walkthroughMoreTitle.
   ///
   /// In en, this message translates to:
-  /// **'Stay informed'**
-  String get walkthroughBellTitle;
+  /// **'The rest is under More'**
+  String get walkthroughMoreTitle;
 
-  /// No description provided for @walkthroughBellBody.
+  /// No description provided for @walkthroughMoreBody.
   ///
   /// In en, this message translates to:
-  /// **'Budget alerts and reminders appear here. You’re all set!'**
-  String get walkthroughBellBody;
+  /// **'Budgets, goals, loans, subscriptions, your money coach and settings. You’re all set!'**
+  String get walkthroughMoreBody;
 
   /// No description provided for @walkthroughBalanceTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your net worth'**
+  /// **'Net worth and wallets'**
   String get walkthroughBalanceTitle;
 
   /// No description provided for @walkthroughBalanceBody.
   ///
   /// In en, this message translates to:
-  /// **'Every wallet adds up here, with a bar showing how it splits.'**
+  /// **'Tap the card for the full picture, or Wallets for every account and its balance.'**
   String get walkthroughBalanceBody;
 
   /// No description provided for @txTransfer.
@@ -15116,12 +15098,6 @@ abstract class L10n {
   /// In en, this message translates to:
   /// **'Your zakat year completes on {date}. Tap to see what is due.'**
   String zakatReminderBodyOn(String date);
-
-  /// Error state when checking budgets for alerts failed.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to check budgets'**
-  String get budgetCheckFailed;
 
   /// Error state when budgets fail to load.
   ///

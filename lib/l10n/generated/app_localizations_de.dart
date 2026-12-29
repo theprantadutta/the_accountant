@@ -932,9 +932,6 @@ class L10nDe extends L10n {
       'Was fällig ist und was verpasst wurde';
 
   @override
-  String get settingsAccounts => 'Konten';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'Konten hinzufügen, sortieren und bearbeiten';
 
@@ -2152,7 +2149,7 @@ class L10nDe extends L10n {
   String get creditYouOwe => 'Du schuldest';
 
   @override
-  String get creditCollected => 'Erhalten';
+  String get creditMarkCollected => 'Als erhalten markieren';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2334,13 +2331,6 @@ class L10nDe extends L10n {
   String get navMore => 'Mehr';
 
   @override
-  String get walkthroughTodayTitle => 'Dein Tag auf einen Blick';
-
-  @override
-  String get walkthroughTodayBody =>
-      'Nettovermögen, Einnahmen und Ausgaben sowie die heutige Aktivität.';
-
-  @override
   String get walkthroughAddTitle => 'In Sekunden erfasst';
 
   @override
@@ -2355,18 +2345,18 @@ class L10nDe extends L10n {
       'Diagramme nach Woche, Monat und Jahr, nach Kategorie.';
 
   @override
-  String get walkthroughBellTitle => 'Bleib informiert';
+  String get walkthroughMoreTitle => 'Alles Weitere unter „Mehr“';
 
   @override
-  String get walkthroughBellBody =>
-      'Budgetwarnungen und Erinnerungen erscheinen hier. Alles bereit!';
+  String get walkthroughMoreBody =>
+      'Budgets, Ziele, Darlehen, Abos, dein Geldcoach und die Einstellungen. Alles bereit!';
 
   @override
-  String get walkthroughBalanceTitle => 'Dein Nettovermögen';
+  String get walkthroughBalanceTitle => 'Nettovermögen und Konten';
 
   @override
   String get walkthroughBalanceBody =>
-      'Hier summieren sich alle Konten, mit einem Balken für die Aufteilung.';
+      'Tippe auf die Karte für den ganzen Überblick oder auf Konten für jedes Konto mit Kontostand.';
 
   @override
   String get txTransfer => 'Umbuchung';
@@ -9198,9 +9188,6 @@ class L10nDe extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'Dein Zakat-Jahr endet am $date. Tippe, um zu sehen, was fällig ist.';
   }
-
-  @override
-  String get budgetCheckFailed => 'Budgets konnten nicht geprüft werden';
 
   @override
   String get budgetLoadFailed => 'Budgets konnten nicht geladen werden';

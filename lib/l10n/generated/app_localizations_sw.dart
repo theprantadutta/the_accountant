@@ -928,9 +928,6 @@ class L10nSw extends L10n {
       'Kinachopaswa kulipwa, na kilichokosekana';
 
   @override
-  String get settingsAccounts => 'Akaunti';
-
-  @override
   String get settingsAddReorderAndEditYour =>
       'Ongeza, panga upya na hariri akaunti zako';
 
@@ -2150,7 +2147,7 @@ class L10nSw extends L10n {
   String get creditYouOwe => 'Unadaiwa';
 
   @override
-  String get creditCollected => 'Imekusanywa';
+  String get creditMarkCollected => 'Weka kama imekusanywa';
 
   @override
   String creditPaidOf(String paid, String total) {
@@ -2333,13 +2330,6 @@ class L10nSw extends L10n {
   String get navMore => 'Zaidi';
 
   @override
-  String get walkthroughTodayTitle => 'Siku yako kwa haraka';
-
-  @override
-  String get walkthroughTodayBody =>
-      'Utajiri halisi, ulichopata na ulichotumia, na shughuli za leo.';
-
-  @override
   String get walkthroughAddTitle => 'Ongeza kwa sekunde';
 
   @override
@@ -2354,18 +2344,18 @@ class L10nSw extends L10n {
       'Chati kwa wiki, mwezi na mwaka, kwa kundi.';
 
   @override
-  String get walkthroughBellTitle => 'Pata taarifa';
+  String get walkthroughMoreTitle => 'Mengine yako kwenye Zaidi';
 
   @override
-  String get walkthroughBellBody =>
-      'Arifa za bajeti na vikumbusho vitaonekana hapa. Uko tayari!';
+  String get walkthroughMoreBody =>
+      'Bajeti, malengo, mikopo, usajili, kocha wako wa fedha na mipangilio. Uko tayari!';
 
   @override
-  String get walkthroughBalanceTitle => 'Utajiri wako halisi';
+  String get walkthroughBalanceTitle => 'Utajiri halisi na pochi';
 
   @override
   String get walkthroughBalanceBody =>
-      'Kila pochi inajumlishwa hapa, na upau unaoonyesha mgawanyo.';
+      'Gusa kadi kuona picha kamili, au Pochi kuona kila akaunti na salio lake.';
 
   @override
   String get txTransfer => 'Uhamisho';
@@ -9148,9 +9138,6 @@ class L10nSw extends L10n {
   String zakatReminderBodyOn(String date) {
     return 'Mwaka wako wa zaka unakamilika $date. Gusa kuona kinachodaiwa.';
   }
-
-  @override
-  String get budgetCheckFailed => 'Imeshindwa kukagua bajeti';
 
   @override
   String get budgetLoadFailed => 'Imeshindwa kupakia bajeti';
