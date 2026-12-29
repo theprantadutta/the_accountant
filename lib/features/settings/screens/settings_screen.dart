@@ -1,3 +1,5 @@
+import 'package:the_accountant/features/credit_debt/screens/credit_debt_screen.dart';
+import 'package:the_accountant/features/subscriptions/screens/subscription_dashboard_screen.dart';
 import 'package:the_accountant/core/services/review_prompt_service.dart';
 import 'package:the_accountant/core/dev/sample_data.dart';
 import 'package:the_accountant/features/cards/screens/card_bills_screen.dart';
@@ -373,6 +375,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
       ),
       _Entry(
+        title: l10n.walletsLendBorrow,
+        keywords: const ['lend', 'borrow', 'loan', 'credit', 'debt', 'owe'],
+        row: SettingsRow(
+          key: const Key('more_credit_debt'),
+          icon: Symbols.handshake_rounded,
+          title: l10n.walletsLendBorrow,
+          onTap: () => _push(const CreditDebtScreen()),
+        ),
+      ),
+      _Entry(
+        title: l10n.walletsSubscriptions,
+        keywords: const ['subscription', 'repeat', 'recurring', 'monthly'],
+        row: SettingsRow(
+          key: const Key('more_subscriptions'),
+          icon: Symbols.autorenew_rounded,
+          title: l10n.walletsSubscriptions,
+          onTap: () => _push(const SubscriptionDashboardScreen()),
+        ),
+      ),
+      _Entry(
         title: l10n.forecastTitle,
         keywords: const [
           'forecast',
@@ -505,11 +527,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ),
       ),
       _Entry(
-        title: l10n.settingsAccounts,
+        title: l10n.walletsTitle,
         keywords: const ['wallet', 'account', 'balance'],
         row: SettingsRow(
           icon: Symbols.account_balance_wallet_rounded,
-          title: l10n.settingsAccounts,
+          title: l10n.walletsTitle,
           subtitle: l10n.settingsAddReorderAndEditYour,
           onTap: () => _push(const WalletManagementScreen()),
         ),

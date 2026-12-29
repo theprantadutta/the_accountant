@@ -19,7 +19,7 @@ class WalkthroughService {
       _WalkthroughStep(
         key: keys['balance']!,
         align: ContentAlign.bottom,
-        icon: Symbols.receipt_long_rounded,
+        icon: Symbols.account_balance_wallet_rounded,
         title: l10n.walkthroughBalanceTitle,
         description: l10n.walkthroughBalanceBody,
       ),
@@ -29,13 +29,6 @@ class WalkthroughService {
         icon: Symbols.add_circle_rounded,
         title: l10n.walkthroughAddTitle,
         description: l10n.walkthroughAddBody,
-      ),
-      _WalkthroughStep(
-        key: keys['navToday']!,
-        align: ContentAlign.top,
-        icon: Symbols.sunny_rounded,
-        title: l10n.walkthroughTodayTitle,
-        description: l10n.walkthroughTodayBody,
       ),
       _WalkthroughStep(
         key: keys['navTransactions']!,
@@ -52,11 +45,11 @@ class WalkthroughService {
         description: l10n.walkthroughStatsBody,
       ),
       _WalkthroughStep(
-        key: keys['notification']!,
-        align: ContentAlign.bottom,
-        icon: Symbols.notifications_rounded,
-        title: l10n.walkthroughBellTitle,
-        description: l10n.walkthroughBellBody,
+        key: keys['navMore']!,
+        align: ContentAlign.top,
+        icon: Symbols.more_horiz_rounded,
+        title: l10n.walkthroughMoreTitle,
+        description: l10n.walkthroughMoreBody,
       ),
     ];
 

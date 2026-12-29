@@ -68,10 +68,9 @@ class _MainNavigationContainerState
   // Walkthrough targets.
   final GlobalKey _balanceKey = GlobalKey();
   final GlobalKey _addKey = GlobalKey();
-  final GlobalKey _notificationKey = GlobalKey();
-  final GlobalKey _navTodayKey = GlobalKey();
   final GlobalKey _navTransactionsKey = GlobalKey();
   final GlobalKey _navStatsKey = GlobalKey();
+  final GlobalKey _navMoreKey = GlobalKey();
 
   /// Crossfade plus a 6dp rise on every tab switch.
   late final AnimationController _tabFade = AnimationController(
@@ -81,10 +80,7 @@ class _MainNavigationContainerState
   );
 
   late final List<Widget> _screens = [
-    ResponsiveFinancialOverview(
-      balanceKey: _balanceKey,
-      notificationKey: _notificationKey,
-    ),
+    ResponsiveFinancialOverview(balanceKey: _balanceKey),
     // Transactions rather than wallets: what was spent, month by month, is
     // what people come back to every day. Wallets are under Net worth and More.
     const TransactionListScreen(),
@@ -320,10 +316,9 @@ class _MainNavigationContainerState
     WalkthroughService.showDashboardWalkthrough(context, ref, {
       'balance': _balanceKey,
       'add': _addKey,
-      'navToday': _navTodayKey,
       'navTransactions': _navTransactionsKey,
       'navStats': _navStatsKey,
-      'notification': _notificationKey,
+      'navMore': _navMoreKey,
     });
   }
 
@@ -355,7 +350,6 @@ class _MainNavigationContainerState
       SunriseTabItem(
         icon: Symbols.sunny_rounded,
         label: l10n.navToday,
-        key: _navTodayKey,
         badge: unread > 0 && _currentIndex != 0,
       ),
       SunriseTabItem(
@@ -368,7 +362,11 @@ class _MainNavigationContainerState
         label: l10n.navStats,
         key: _navStatsKey,
       ),
-      SunriseTabItem(icon: Symbols.more_horiz_rounded, label: l10n.navMore),
+      SunriseTabItem(
+        icon: Symbols.more_horiz_rounded,
+        label: l10n.navMore,
+        key: _navMoreKey,
+      ),
     ];
   }
 
