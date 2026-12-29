@@ -680,7 +680,7 @@ class _TransactionTypeScreenState extends ConsumerState<TransactionTypeScreen> {
     final sortedDates = groupedTransactions.keys.toList()
       ..sort((a, b) => b.compareTo(a));
 
-    if (isLoading) {
+    if (isLoading && allTransactions.isEmpty) {
       return const SingleChildScrollView(
         child: ShimmerTransactionList(itemCount: 8),
       );

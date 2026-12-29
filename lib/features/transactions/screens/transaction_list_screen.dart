@@ -674,7 +674,7 @@ class _TransactionListScreenState extends ConsumerState<TransactionListScreen> {
     final l10n = L10n.of(context);
     final c = context.sunrise;
 
-    if (isLoading) {
+    if (isLoading && allTransactions.isEmpty) {
       return _pageScroll(month, const [
         SliverPadding(
           padding: EdgeInsets.symmetric(horizontal: SunriseSpace.screenX),

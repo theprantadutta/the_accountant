@@ -148,9 +148,13 @@ class SubscriptionDashboardNotifier
     return total;
   }
 
+  /// Whether anything has been read yet. Only the first read shows a skeleton:
+  /// after it, what is on screen stays until the new rows replace it.
+  bool _loaded = false;
+
   /// Load all subscription recurring configs
   Future<void> loadSubscriptions() async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: !_loaded, error: null);
 
     try {
       // Get all recurring configs with their base transactions
@@ -186,6 +190,7 @@ class SubscriptionDashboardNotifier
         currency: currency,
         convertedMonthlyCost: await _convertedMonthly(items),
       );
+      _loaded = true;
     } catch (e) {
       state = state.copyWith(
         isLoading: false,

@@ -73,8 +73,13 @@ class FinancialDataNotifier extends Notifier<FinancialData> {
   late String _displayCurrency;
   late bool _includeCreditCards;
 
+  /// Whether anything has been read yet. Only the first read shows a skeleton:
+  /// after it, what is on screen stays until the new figures replace it.
+  bool _loaded = false;
+
   @override
   FinancialData build() {
+    _loaded = false;
     final db = ref.watch(databaseProvider);
     _includeCreditCards = ref.watch(creditCardsInNetWorthProvider);
     _currencyService = ref.watch(currencyServiceProvider);
@@ -100,7 +105,7 @@ class FinancialDataNotifier extends Notifier<FinancialData> {
   }
 
   Future<void> loadFinancialData({bool silent = false}) async {
-    if (!silent) state = state.copyWith(isLoading: true, error: null);
+    if (!silent) state = state.copyWith(isLoading: !_loaded, error: null);
 
     try {
       // Calculate current month date range
@@ -149,6 +154,7 @@ class FinancialDataNotifier extends Notifier<FinancialData> {
         displayCurrency: _displayCurrency,
         isLoading: false,
       );
+      _loaded = true;
     } catch (e) {
       if (!ref.mounted) return;
       state = state.copyWith(

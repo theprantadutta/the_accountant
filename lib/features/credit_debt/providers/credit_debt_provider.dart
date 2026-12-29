@@ -105,9 +105,13 @@ class CreditDebtNotifier extends StateNotifier<CreditDebtState> {
     loadData();
   }
 
+  /// Whether anything has been read yet. Only the first read shows a skeleton:
+  /// after it, what is on screen stays until the new rows replace it.
+  bool _loaded = false;
+
   /// Load credit and debt transactions
   Future<void> loadData() async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: !_loaded, error: null);
 
     try {
       final credit = await _db.getCreditTransactions();
@@ -118,6 +122,7 @@ class CreditDebtNotifier extends StateNotifier<CreditDebtState> {
         debtTransactions: debt,
         isLoading: false,
       );
+      _loaded = true;
     } catch (e) {
       state = state.copyWith(
         isLoading: false,

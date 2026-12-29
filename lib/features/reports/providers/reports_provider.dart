@@ -166,13 +166,18 @@ class ReportsNotifier extends StateNotifier<ReportsState> {
     loadReportsData();
   }
 
+  /// The period the charts are showing, null before the first read.
+  int? _loadedPeriod;
+
   /// Load all reports data based on timeframe
   /// timeframe: 0 = Week, 1 = Month, 2 = Year
   Future<void> loadReportsData({int? timeframe}) async {
     // A reload after a transaction changes keeps the period Stats is showing
     // rather than dropping back to the week.
     final int period = timeframe ?? _ref.read(statsPeriodProvider);
-    state = state.copyWith(isLoading: true, error: null);
+    // The same period read again keeps its charts on screen until the new
+    // ones are ready; a different period has nothing to show yet.
+    state = state.copyWith(isLoading: period != _loadedPeriod, error: null);
 
     try {
       final now = DateTime.now();
@@ -235,6 +240,7 @@ class ReportsNotifier extends StateNotifier<ReportsState> {
         totalIncome: totalIncome,
         isLoading: false,
       );
+      _loadedPeriod = period;
     } catch (e) {
       state = state.copyWith(
         isLoading: false,

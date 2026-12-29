@@ -63,7 +63,8 @@ class _ObjectivesListScreenState extends ConsumerState<ObjectivesListScreen> {
             ),
       body: CappedBody(
         child: switch (all) {
-          AsyncData(:final value) => _body(value, currency),
+          // Includes a reload in progress, which keeps the last list on screen.
+          AsyncValue(hasValue: true, :final value?) => _body(value, currency),
           AsyncError() => Center(child: Text(L10n.of(context).goalLoadFailed)),
           _ => const Padding(
             padding: EdgeInsets.all(16),
@@ -89,7 +90,7 @@ class _ObjectivesListScreenState extends ConsumerState<ObjectivesListScreen> {
     }
 
     return RefreshIndicator(
-      onRefresh: () async => ref.invalidate(allObjectivesProvider),
+      onRefresh: () => ref.refresh(allObjectivesProvider.future),
       child: ListView.builder(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
         itemCount: visible.length,
