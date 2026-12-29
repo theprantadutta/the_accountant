@@ -4,13 +4,13 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:logger/logger.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:the_accountant/core/services/notified_once.dart';
 import 'package:the_accountant/core/domain/app_destination.dart';
 import 'package:the_accountant/core/services/fcm_registration_service.dart';
 import 'package:the_accountant/core/services/daily_reminder_scheduler.dart';
 import 'package:the_accountant/core/constants/background_task_constants.dart';
 import 'package:the_accountant/core/services/notification_action_handler.dart';
+import 'package:the_accountant/features/budgets/services/budget_alerts.dart';
 import 'package:the_accountant/features/notifications/models/notification_item.dart';
 import 'package:the_accountant/features/notifications/services/local_notification_log.dart';
 import 'package:the_accountant/l10n/app_l10n.dart';
@@ -379,99 +379,24 @@ class NotificationService {
     data: data,
   );
 
-  // Local storage key prefix for budget notification tracking
-  static const String _keyLastBudgetNotification = 'last_budget_notification_';
-
-  /// Budget alerts being shown right now, so two checks at once post one.
-  static final Set<String> _budgetAlertsShowing = {};
-
-  /// Whether a budget notification should be shown.
-  ///
-  /// Per budget AND per state. Crossing the limit is a different event from
-  /// approaching it, so a warning at 80% this morning must not silence the
-  /// message that the budget is now spent — which is the one the user actually
-  /// needs. With a period in the key each is said once per period: a rolling
-  /// 24 hours repeated the same warning every day for the rest of the month.
-  Future<bool> _shouldShowBudgetNotification(
-    String key, {
-    required bool oncePerKey,
-  }) async {
-    final prefs = await SharedPreferences.getInstance();
-    final lastNotified = prefs.getString('$_keyLastBudgetNotification$key');
-    if (lastNotified == null) return true;
-    if (oncePerKey) return false;
-
-    final lastDate = DateTime.parse(lastNotified);
-    return DateTime.now().difference(lastDate).inHours >= 24;
-  }
-
-  /// Record that a budget notification was shown
-  Future<void> _recordBudgetNotification(String key) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(
-      '$_keyLastBudgetNotification$key',
-      DateTime.now().toIso8601String(),
-    );
-  }
-
-  Future<void> showBudgetWarningNotification(
-    String budgetName,
-    double percentage, {
-    String? budgetId,
-    DateTime? periodStart,
-  }) async {
-    // Use budgetName as ID if no specific ID provided
-    final id = budgetId ?? budgetName;
-    final exceeded = percentage >= 100;
-    final period = periodStart == null
-        ? ''
-        : ':${periodStart.toIso8601String().substring(0, 10)}';
-    final cooldownKey = '$id$period:${exceeded ? 'over' : 'warn'}';
-
-    if (!_budgetAlertsShowing.add(cooldownKey)) return;
-    try {
-      final shouldShow = await _shouldShowBudgetNotification(
-        cooldownKey,
-        oncePerKey: periodStart != null,
+  /// A budget near or past its limit. [quiet] puts it in the inbox only.
+  Future<void> showBudgetAlert(BudgetAlert alert, {bool quiet = false}) async {
+    if (quiet) {
+      await LocalNotificationLog.record(
+        type: alert.type,
+        title: alert.title,
+        body: alert.body,
       );
-      if (!shouldShow) {
-        _logger.d('Budget notification for $budgetName skipped (cooldown)');
-        return;
-      }
-      // Recorded before it is shown, so a check that starts meanwhile skips.
-      await _recordBudgetNotification(cooldownKey);
-      await _showBudgetAlert(budgetName, percentage, id, exceeded);
-    } finally {
-      _budgetAlertsShowing.remove(cooldownKey);
+      arrivals.value++;
+      return;
     }
-  }
-
-  Future<void> _showBudgetAlert(
-    String budgetName,
-    double percentage,
-    String id,
-    bool exceeded,
-  ) async {
-    // Past the limit and merely close to it are different situations, and one
-    // wording for both makes the serious case read like the routine one.
-    final title = exceeded
-        ? appL10n.notifOverBudgetTitle(budgetName)
-        : appL10n.notifBudgetAlertTitle(budgetName);
-    final percent = percentage.toStringAsFixed(0);
-    final body = exceeded
-        ? appL10n.notifOverBudgetBody(percent, budgetName)
-        : appL10n.notifBudgetAlertBody(percent, budgetName);
-
     await _showLocalNotification(
-      title,
-      body,
-      id: 2000 + (id.hashCode % 1000),
-      type: exceeded
-          ? NotificationType.budgetExceeded
-          : NotificationType.budgetWarning,
+      alert.title,
+      alert.body,
+      id: alert.notificationId,
+      type: alert.type,
       data: const {'action': 'open_budget'},
     );
-    _logger.i('Budget warning notification shown for $budgetName');
   }
 
   /// Premium is about to run out: told a week before, three days before and

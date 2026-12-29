@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:the_accountant/features/budgets/providers/budget_notification_provider.dart';
 import 'package:the_accountant/core/domain/transaction_policy.dart';
 import 'package:the_accountant/core/providers/currency_provider.dart';
 import 'package:the_accountant/core/utils/currency_formatter.dart';
@@ -2127,6 +2128,7 @@ class CoachToolRunner {
   Future<void> _refresh() async {
     await _read(transactionProvider.notifier).loadTransactions(silent: true);
     await _read(walletProvider.notifier).loadWallets();
+    await _read(budgetWatcherProvider).spendingChanged();
   }
 
   // ---------------------------------------------------------------- helpers

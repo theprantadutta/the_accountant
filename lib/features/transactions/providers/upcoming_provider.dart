@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
+import 'package:the_accountant/features/budgets/providers/budget_notification_provider.dart';
 import 'package:the_accountant/features/transactions/services/foreign_amount_service.dart';
 import 'package:the_accountant/core/services/wallet_balance_service.dart';
 import 'package:the_accountant/data/datasources/local/app_database.dart';
@@ -118,9 +121,13 @@ class UpcomingNotifier extends StateNotifier<UpcomingState> {
     return (ahead, behind);
   }
 
+  /// Whether anything has been read yet. Only the first read shows a skeleton:
+  /// after it, what is on screen stays until the new rows replace it.
+  bool _loaded = false;
+
   /// Load upcoming and overdue transactions
   Future<void> loadData() async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = state.copyWith(isLoading: !_loaded, error: null);
 
     try {
       final upcoming = await _db.getUpcomingTransactions();
@@ -134,6 +141,7 @@ class UpcomingNotifier extends StateNotifier<UpcomingState> {
         scheduledOverdue: scheduledOverdue,
         isLoading: false,
       );
+      _loaded = true;
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
@@ -166,6 +174,7 @@ class UpcomingNotifier extends StateNotifier<UpcomingState> {
       }
 
       await loadData(); // Refresh the list
+      unawaited(_ref.read(budgetWatcherProvider).spendingChanged());
     } catch (e) {
       state = state.copyWith(error: appL10n.txnMarkPaidFailed(e.toString()));
     }

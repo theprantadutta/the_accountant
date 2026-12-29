@@ -1,108 +1,42 @@
-import 'dart:async';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:the_accountant/core/services/notification_service.dart';
 import 'package:the_accountant/data/datasources/local/database_provider.dart';
-import 'package:the_accountant/features/budgets/domain/budget_engine.dart';
-import 'package:the_accountant/features/budgets/providers/budget_provider.dart';
-import 'package:the_accountant/features/settings/providers/notification_preferences_provider.dart';
-import 'package:the_accountant/l10n/app_l10n.dart';
+import 'package:the_accountant/features/budgets/services/budget_alerts.dart';
 
-class BudgetNotificationState {
-  final bool isLoading;
-  final String? errorMessage;
+/// Warns about budgets while the app is open. With it closed, the background
+/// worker does the same.
+class BudgetWatcher {
+  BudgetWatcher(this._ref);
 
-  const BudgetNotificationState({required this.isLoading, this.errorMessage});
-
-  BudgetNotificationState copyWith({bool? isLoading, String? errorMessage}) {
-    return BudgetNotificationState(
-      isLoading: isLoading ?? this.isLoading,
-      errorMessage: errorMessage,
-    );
-  }
-}
-
-/// Watches running budgets and warns when one is close to, or past, its limit.
-///
-/// The comparison used to be wrong twice over. It summed transaction amounts,
-/// which are integer cents, against a limit held in major-unit dollars, so any
-/// figure it produced was a hundred times too large. And it filtered on a
-/// deprecated `type` column that nothing writes, so the sum was always zero and
-/// no alert could fire regardless. Both are gone: consumption now comes from
-/// the one budget engine, in cents, through the shared eligibility policy.
-class BudgetNotificationNotifier
-    extends StateNotifier<BudgetNotificationState> {
   final Ref _ref;
-  Timer? _timer;
 
-  BudgetNotificationNotifier(this._ref)
-    : super(const BudgetNotificationState(isLoading: false)) {
-    // Once at startup, then hourly. Waiting a full hour meant a budget that was
-    // already over when the app opened stayed quiet until then.
-    scheduleMicrotask(_checkBudgets);
-    _timer = Timer.periodic(const Duration(hours: 1), (_) => _checkBudgets());
-  }
+  /// Checks run one after another: two at once both found nothing told yet
+  /// and both posted the alert.
+  Future<void> _last = Future.value();
 
-  @override
-  void dispose() {
-    _timer?.cancel();
-    super.dispose();
-  }
+  /// Something was spent: say so now if it brought a budget to its limit.
+  Future<void> spendingChanged() => _check(quiet: false);
 
-  /// The check in progress, if one is.
-  ///
-  /// Startup asks for a check while the constructor's own is still running;
-  /// two at once both found nothing shown yet and both posted the alert.
-  Future<void>? _running;
+  /// The app was opened. Anything not yet told goes in the inbox without a
+  /// notification: a pop-up about old spending, just for opening the app, is
+  /// not news.
+  Future<void> appOpened() => _check(quiet: true);
 
-  Future<void> _checkBudgets() =>
-      _running ??= _check().whenComplete(() => _running = null);
-
-  Future<void> _check() async {
-    // At startup this ran before the saved settings were read, so alerts the
-    // user had turned off, or a higher threshold, did not count.
-    await _ref.read(notificationPreferencesProvider.notifier).ensureLoaded();
-    final prefs = _ref.read(notificationPreferencesProvider);
-    if (!prefs.budgetAlertsEnabled) return;
-    final threshold = prefs.budgetWarningThreshold;
-
+  Future<void> _check({required bool quiet}) => _last = _last.then((_) async {
     try {
-      final engine = BudgetEngine(_ref.read(databaseProvider));
-      final notifier = _ref.read(budgetProvider.notifier);
-      // Read straight from the database rather than whatever the list screen
-      // last loaded, so the check does not depend on a screen having been open.
-      await notifier.loadBudgets(silent: true);
-
-      for (final budget in notifier.activeBudgets()) {
-        final progress = await engine.progressFor(budget);
-        if (progress.limit <= 0) continue;
-
-        final percentage = progress.fraction * 100;
-        if (percentage < threshold) continue;
-
-        await NotificationService().showBudgetWarningNotification(
-          budget.name,
-          percentage,
-          budgetId: budget.id,
-          periodStart: progress.window.start,
-        );
+      final alerts = await BudgetAlerts.take(
+        db: _ref.read(databaseProvider),
+        prefs: await SharedPreferences.getInstance(),
+      );
+      for (final alert in alerts) {
+        await NotificationService().showBudgetAlert(alert, quiet: quiet);
       }
     } catch (e) {
-      state = state.copyWith(errorMessage: appL10n.budgetCheckFailed);
+      debugPrint('BudgetWatcher: check failed: $e');
     }
-  }
-
-  Future<void> checkBudgetsNow() async {
-    state = state.copyWith(isLoading: true);
-    await _checkBudgets();
-    state = state.copyWith(isLoading: false);
-  }
+  });
 }
 
-final budgetNotificationProvider =
-    StateNotifierProvider<BudgetNotificationNotifier, BudgetNotificationState>((
-      ref,
-    ) {
-      return BudgetNotificationNotifier(ref);
-    });
+final budgetWatcherProvider = Provider<BudgetWatcher>(BudgetWatcher.new);

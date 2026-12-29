@@ -261,7 +261,7 @@ class _AuthWrapperState extends ConsumerState<AuthWrapper>
     await subscriptionChecker.checkOnAppOpen(ref);
 
     // Trigger budget notification check
-    ref.read(budgetNotificationProvider.notifier).checkBudgetsNow();
+    ref.read(budgetWatcherProvider).appOpened();
 
     await _collectPlans();
     await _warnOfShortfall();

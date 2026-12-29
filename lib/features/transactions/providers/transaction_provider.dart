@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:the_accountant/features/budgets/providers/budget_notification_provider.dart';
 import 'package:the_accountant/core/services/review_prompt_service.dart';
 import 'dart:typed_data';
 
@@ -359,6 +360,7 @@ class TransactionNotifier extends StateNotifier<TransactionState> {
       // Refresh dashboard and reports data for real-time updates
       _ref.read(financialDataProvider.notifier).refreshData();
       _ref.read(reportsProvider.notifier).loadReportsData();
+      unawaited(_ref.read(budgetWatcherProvider).spendingChanged());
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
@@ -452,6 +454,7 @@ class TransactionNotifier extends StateNotifier<TransactionState> {
       // Refresh dashboard and reports data for real-time updates
       _ref.read(financialDataProvider.notifier).refreshData();
       _ref.read(reportsProvider.notifier).loadReportsData();
+      unawaited(_ref.read(budgetWatcherProvider).spendingChanged());
 
       // Schedule a due-date reminder for applicable special types.
       // Subscription and repetitive types are excluded — their recurring config
@@ -670,6 +673,7 @@ class TransactionNotifier extends StateNotifier<TransactionState> {
       // Refresh dashboard and reports data for real-time updates
       _ref.read(financialDataProvider.notifier).refreshData();
       _ref.read(reportsProvider.notifier).loadReportsData();
+      unawaited(_ref.read(budgetWatcherProvider).spendingChanged());
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
@@ -727,6 +731,7 @@ class TransactionNotifier extends StateNotifier<TransactionState> {
       AnalyticsService().logTransactionUpdate();
       _ref.read(financialDataProvider.notifier).refreshData();
       _ref.read(reportsProvider.notifier).loadReportsData();
+      unawaited(_ref.read(budgetWatcherProvider).spendingChanged());
     } catch (e) {
       state = state.copyWith(
         isLoading: false,
@@ -1007,6 +1012,7 @@ class TransactionNotifier extends StateNotifier<TransactionState> {
         await loadTransactions();
         _ref.read(financialDataProvider.notifier).refreshData();
         _ref.read(reportsProvider.notifier).loadReportsData();
+        unawaited(_ref.read(budgetWatcherProvider).spendingChanged());
         return;
       }
 
@@ -1042,6 +1048,7 @@ class TransactionNotifier extends StateNotifier<TransactionState> {
       // Refresh dashboard and reports data for real-time updates
       _ref.read(financialDataProvider.notifier).refreshData();
       _ref.read(reportsProvider.notifier).loadReportsData();
+      unawaited(_ref.read(budgetWatcherProvider).spendingChanged());
     } catch (e) {
       state = state.copyWith(
         isLoading: false,

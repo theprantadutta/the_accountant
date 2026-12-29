@@ -25,6 +25,7 @@ import 'package:the_accountant/data/models/transaction.dart'
 import 'package:the_accountant/features/backup/services/drive_backup_service.dart';
 import 'package:the_accountant/features/backup/services/drive_client.dart';
 import 'package:the_accountant/features/backup/services/google_drive_authorization.dart';
+import 'package:the_accountant/features/budgets/services/budget_alerts.dart';
 import 'package:the_accountant/features/forecast/services/shortfall_alerts.dart';
 import 'package:the_accountant/features/notifications/models/notification_item.dart'
     show NotificationType;
@@ -124,6 +125,25 @@ class BackgroundTaskService {
         );
       } catch (e) {
         debugPrint('BackgroundTaskService: shortfall check failed: $e');
+      }
+
+      // Budgets that came close to their limit, or passed it, since the last
+      // look: a repeating payment recorded above can do that with the app shut.
+      try {
+        for (final alert in await BudgetAlerts.take(db: db, prefs: prefs)) {
+          await notifier.showNotification(
+            id: alert.notificationId,
+            title: alert.title,
+            body: alert.body,
+            channelId: NotificationChannels.budgets.id,
+            channelName: NotificationChannels.budgets.name,
+            channelDesc: NotificationChannels.budgets.description ?? '',
+            data: const {'action': 'open_budget'},
+            type: alert.type,
+          );
+        }
+      } catch (e) {
+        debugPrint('BackgroundTaskService: budget check failed: $e');
       }
 
       // The zakat date, a few days ahead and on the day. Shown once each,
