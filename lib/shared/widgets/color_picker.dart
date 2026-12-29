@@ -336,6 +336,16 @@ class InlineColorPicker extends StatelessWidget {
 
 /// Predefined wallet colors
 class WalletColors {
+  /// A wallet's own colour as a card fill, the same wherever its card shows.
+  static LinearGradient gradient(String hex) {
+    final tint = parseColor(hex);
+    return LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: [tint, Color.lerp(tint, Colors.black, .28)!],
+    );
+  }
+
   static const List<String> presetColors = [
     // Primary colors
     '#6366F1', // Indigo (default)

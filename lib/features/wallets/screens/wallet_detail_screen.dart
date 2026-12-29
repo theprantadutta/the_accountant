@@ -7,7 +7,7 @@ import 'package:the_accountant/core/domain/transaction_policy.dart';
 import 'package:the_accountant/core/themes/app_colors.dart';
 import 'package:the_accountant/core/themes/app_spacing.dart';
 import 'package:the_accountant/core/themes/app_typography.dart';
-import 'package:the_accountant/core/utils/color_utils.dart';
+import 'package:the_accountant/shared/widgets/color_picker.dart';
 import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/data/datasources/local/app_database.dart' as db;
 import 'package:the_accountant/data/datasources/local/database_provider.dart';
@@ -100,8 +100,6 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
       }
     }
 
-    final tint = ColorUtils.hexToColor(wallet.color);
-    final deep = Color.lerp(tint, Colors.black, .28)!;
     final onGlass = AppColors.onWallet.withValues(alpha: .22);
 
     return SunrisePushPage(
@@ -116,11 +114,7 @@ class _WalletDetailScreenState extends ConsumerState<WalletDetailScreen> {
       ],
       children: [
         GradientCard(
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [tint, deep],
-          ),
+          gradient: WalletColors.gradient(wallet.color),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

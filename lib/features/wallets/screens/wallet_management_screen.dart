@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:the_accountant/core/themes/app_colors.dart';
 import 'package:the_accountant/core/providers/currency_provider.dart';
 import 'package:the_accountant/core/utils/currency_formatter.dart';
 import 'package:the_accountant/data/datasources/local/app_database.dart';
@@ -317,7 +318,7 @@ String _typeLabel(L10n l10n, WalletType type) => switch (type) {
   _ => l10n.walletsTypeOther,
 };
 
-/// The default account on the brand gradient (height 176).
+/// The default account, in its own colour (height 176).
 class _FeaturedWalletCard extends ConsumerWidget {
   const _FeaturedWalletCard({
     required this.wallet,
@@ -349,6 +350,7 @@ class _FeaturedWalletCard extends ConsumerWidget {
             176 +
             110 * (MediaQuery.textScalerOf(context).scale(1) - 1).clamp(0, 2),
         radius: SunriseRadius.hero,
+        gradient: WalletColors.gradient(wallet.color),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -362,7 +364,7 @@ class _FeaturedWalletCard extends ConsumerWidget {
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: SunriseType.section.copyWith(
-                      color: context.sunrise.onHero,
+                      color: AppColors.onWallet,
                     ),
                   ),
                 ),
@@ -373,7 +375,7 @@ class _FeaturedWalletCard extends ConsumerWidget {
             Text(
               isCard ? l10n.walletOutstanding : l10n.walletBalance,
               style: SunriseType.label.copyWith(
-                color: context.sunrise.onHero.withValues(alpha: .85),
+                color: AppColors.onWallet.withValues(alpha: .85),
                 fontSize: 14,
               ),
             ),
