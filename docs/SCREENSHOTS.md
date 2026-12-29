@@ -1,6 +1,6 @@
 # Store screenshots
 
-Every store image is made by three commands, in all ten languages, each with
+Every store image is made by three commands, in all fifteen languages, each with
 its own currency, names and everyday purchases. Nothing is drawn by hand.
 
 | Step | What it does |
@@ -10,7 +10,7 @@ its own currency, names and everyday purchases. Nothing is drawn by hand.
 | `render.py` | Puts those captures in a device frame over the Alpine range, with the headline, using headless Chrome. |
 
 You need Flutter, Python 3 with Pillow (`pip install pillow`), Google Chrome,
-and the internet the first time (fonts for Bangla, Hindi, Persian and Amharic).
+and the internet the first time (fonts for Bangla, Hindi, Persian, Arabic, Amharic and Thai).
 
 **When to run it:** between the 20th and the 28th of a month, so the month has
 enough in it to look lived in, and in the daytime for "Good morning/afternoon".
@@ -70,12 +70,12 @@ python tool/screenshots/render.py phone tablet feature
    python3 tool/screenshots/capture.py build ios
    python3 tool/screenshots/capture.py shoot iphone --device "iPhone 17 Pro" --languages en
    # Look at build/screenshots/iphone/en before doing the rest.
-   python3 tool/screenshots/capture.py shoot iphone --device "iPhone 17 Pro" --languages en bn hi de fr pt ms
-   python3 tool/screenshots/capture.py shoot ipad --device "iPad Pro 13-inch (M5)" --languages en bn hi de fr pt ms
-   python3 tool/screenshots/render.py iphone ipad --languages en bn hi de fr pt ms
+   python3 tool/screenshots/capture.py shoot iphone --device "iPhone 17 Pro" --languages en bn hi de fr pt ms ar es id it th
+   python3 tool/screenshots/capture.py shoot ipad --device "iPad Pro 13-inch (M5)" --languages en bn hi de fr pt ms ar es id it th
+   python3 tool/screenshots/render.py iphone ipad --languages en bn hi de fr pt ms ar es id it th
    ```
 
-   The App Store has no Persian, Swahili or Amharic, hence seven languages. One
+   The App Store has no Persian, Swahili or Amharic, hence twelve languages. One
    simulator at a time: they share the Mac's port 8917.
 5. **Undo simulator mode:** `tools/simulator_mode.sh off`, then check that
    `git status` lists only images.

@@ -18,8 +18,13 @@ The store text lives in `docs/store_listing/<locale>.json`. Each file has three 
 | `short` | Short description | 80 | Subtitle is only **30**, so write a separate one |
 | `full` | Full description | 4000 | Description (4000) |
 
-Locales: `en`, `bn-BD`, `hi-IN`, `de-DE`, `fr-FR`, `pt-PT`, `ms`, `fa`, `sw`, `am`.
+Locales: `en`, `bn-BD`, `hi-IN`, `de-DE`, `fr-FR`, `pt-PT`, `ms`, `fa`, `sw`, `am`,
+and from 6.1.0 `ar`, `es-ES`, `id`, `it-IT`, `th`. Why these words: `store_listing/KEYWORDS.md`.
 These are the same languages the app ships in (`lib/l10n/app_*.arb`).
+
+**Waiting for 6.1.0:** the text in the repo is newer than Google Play's and says
+fifteen languages. Put it live only with 6.1.0. For iOS, start at
+[`IOS_RELEASE_6.1.0.md`](IOS_RELEASE_6.1.0.md).
 
 **Rule:** edit the JSON first, then copy it into the consoles. Never edit only
 the console, or the next session overwrites your change from a stale file.
@@ -130,7 +135,8 @@ were all set on the 5.2.1 version. For the next version, the same steps are:
 2. **Subtitle:** max 30 characters, from `docs/store_listing/ios_keywords.json` → `subtitle` (keyword-led since 2026-11-24). Don't reuse `short`; it's too long.
 3. **Promotional text:** max 170 characters, editable any time, even without a new version. Use a one-line pitch.
 4. **Keywords:** max 100 characters, comma-separated, no spaces. Don't repeat words already in the name. Per locale in `ios_keywords.json` → `keywords`.
-5. **Localizations:** Apple offers **7 of our 10**: English, **Bangla**
+5. **Localizations:** Apple offers **12 of our 15**: Arabic, Spanish (Spain),
+   Indonesian, Italian and Thai (new in 6.1.0), English, **Bangla**
    (it *is* offered now — the old note here was wrong), Hindi, German, French,
    Portuguese (Portugal) and Malay. **Persian, Swahili and Amharic are not
    offered** — skip them.
@@ -148,7 +154,7 @@ were all set on the 5.2.1 version. For the next version, the same steps are:
    6.0.0. How every image is made, on Windows and on a Mac, is in
    [`SCREENSHOTS.md`](SCREENSHOTS.md).
    - The Google Play set is in `play_store_screenshots/<locale>/`, ten
-     languages, each with a banner.
+     languages, each with a banner (fifteen once redone for 6.1.0).
    - The iOS set in the repo is still the old orange one until the Mac section of
      that guide has been run.
 7. "Submit for Review": leave it to the user **unless they ask for it in that

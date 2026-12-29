@@ -1,0 +1,108 @@
+<en-US>
+• A whole new look, light and dark, with a new app icon
+• Five new languages: Arabic, Spanish, Indonesian, Italian and Thai
+• The AI coach now answers in your app's language
+• A new floating tab bar. Hold + for shortcuts
+• Budget alerts come when you reach a limit, not every time you open the app
+• Wallets, subscriptions and lending are easier to find
+• Calmer colors for what you owe, and smoother refreshing
+</en-US>
+<bn-BD>
+• একদম নতুন চেহারা, লাইট ও ডার্ক দুটোতেই, সঙ্গে নতুন অ্যাপ আইকন
+• নতুন পাঁচটি ভাষা: আরবি, স্প্যানিশ, ইন্দোনেশীয়, ইতালীয় ও থাই
+• AI কোচ এখন আপনার অ্যাপের ভাষায় উত্তর দেয়
+• নতুন ভাসমান ট্যাব বার। শর্টকাটের জন্য + চেপে ধরুন
+• বাজেটের সতর্কতা আসে সীমায় পৌঁছালে, প্রতিবার অ্যাপ খুললে নয়
+• ওয়ালেট, সাবস্ক্রিপশন ও ধার-দেনা এখন সহজে খুঁজে পাবেন
+• দেনার জন্য আরও কোমল রং, আর মসৃণ রিফ্রেশ
+</bn-BD>
+<hi-IN>
+• बिल्कुल नया रूप, लाइट और डार्क दोनों में, साथ में नया ऐप आइकन
+• पाँच नई भाषाएँ: अरबी, स्पेनिश, इंडोनेशियाई, इतालवी और थाई
+• AI कोच अब आपके ऐप की भाषा में जवाब देता है
+• नया तैरता टैब बार। शॉर्टकट के लिए + दबाए रखें
+• बजट अलर्ट सीमा तक पहुँचने पर आता है, हर बार ऐप खोलने पर नहीं
+• वॉलेट, सदस्यताएँ और उधार ढूँढना अब आसान
+• उधार के लिए हल्के रंग और ज़्यादा स्मूद रिफ़्रेश
+</hi-IN>
+<de-DE>
+• Ein ganz neues Aussehen, hell und dunkel, mit neuem App-Symbol
+• Fünf neue Sprachen: Arabisch, Spanisch, Indonesisch, Italienisch und Thai
+• Der KI-Coach antwortet jetzt in deiner App-Sprache
+• Neue schwebende Tab-Leiste. Halte + für Schnellaktionen
+• Budget-Hinweise kommen beim Erreichen des Limits, nicht bei jedem Öffnen
+• Konten, Abos und Verliehenes sind leichter zu finden
+• Ruhigere Farben für Schulden und sanfteres Aktualisieren
+</de-DE>
+<fr-FR>
+• Un tout nouveau design, clair et sombre, avec une nouvelle icône
+• Cinq nouvelles langues : arabe, espagnol, indonésien, italien et thaï
+• Le coach IA répond maintenant dans la langue de l’app
+• Nouvelle barre d’onglets flottante. Maintenez + pour les raccourcis
+• Les alertes de budget arrivent quand le plafond est atteint, pas à chaque ouverture
+• Portefeuilles, abonnements et prêts plus faciles à trouver
+• Couleurs plus douces pour vos dettes, actualisation plus fluide
+</fr-FR>
+<pt-PT>
+• Um visual totalmente novo, claro e escuro, com um novo ícone
+• Cinco novos idiomas: árabe, espanhol, indonésio, italiano e tailandês
+• O coach de IA responde agora no idioma da app
+• Nova barra de separadores flutuante. Mantenha + premido para atalhos
+• Os alertas de orçamento chegam ao atingir o limite, não sempre que abre a app
+• Carteiras, subscrições e empréstimos mais fáceis de encontrar
+• Cores mais calmas para as dívidas e atualização mais suave
+</pt-PT>
+<ms>
+• Rupa baharu sepenuhnya, cerah dan gelap, dengan ikon aplikasi baharu
+• Lima bahasa baharu: Arab, Sepanyol, Indonesia, Itali dan Thai
+• Jurulatih AI kini menjawab dalam bahasa aplikasi anda
+• Bar tab terapung baharu. Tekan lama + untuk pintasan
+• Amaran bajet tiba apabila had dicapai, bukan setiap kali aplikasi dibuka
+• Dompet, langganan dan hutang lebih mudah dicari
+• Warna hutang yang lebih lembut dan muat semula yang lebih lancar
+</ms>
+<ar>
+• مظهر جديد بالكامل، فاتح وداكن، مع أيقونة جديدة
+• خمس لغات جديدة: العربية والإسبانية والإندونيسية والإيطالية والتايلاندية
+• يجيبك مدرب الذكاء الاصطناعي الآن بلغة تطبيقك
+• شريط تبويب عائم جديد. اضغط مطولًا على + للاختصارات
+• تصل تنبيهات الميزانية عند بلوغ الحد، لا في كل مرة تفتح فيها التطبيق
+• أصبح العثور على المحافظ والاشتراكات والديون أسهل
+• ألوان أهدأ لما عليك من ديون وتحديث أكثر سلاسة
+</ar>
+<es-ES>
+• Un aspecto totalmente nuevo, claro y oscuro, con un icono nuevo
+• Cinco idiomas nuevos: árabe, español, indonesio, italiano y tailandés
+• El coach de IA responde ahora en el idioma de tu app
+• Nueva barra de pestañas flotante. Mantén pulsado + para ver atajos
+• Los avisos de presupuesto llegan al alcanzar el límite, no cada vez que abres la app
+• Cuentas, suscripciones y préstamos, más fáciles de encontrar
+• Colores más suaves para lo que debes y actualización más fluida
+</es-ES>
+<id>
+• Tampilan yang benar-benar baru, terang dan gelap, dengan ikon baru
+• Lima bahasa baru: Arab, Spanyol, Indonesia, Italia, dan Thai
+• Coach AI kini menjawab dalam bahasa aplikasimu
+• Bilah tab mengambang baru. Tahan + untuk pintasan
+• Peringatan anggaran muncul saat batas tercapai, bukan setiap kali aplikasi dibuka
+• Dompet, langganan, dan utang piutang lebih mudah ditemukan
+• Warna utang lebih lembut dan penyegaran lebih mulus
+</id>
+<it-IT>
+• Un aspetto tutto nuovo, chiaro e scuro, con una nuova icona
+• Cinque nuove lingue: arabo, spagnolo, indonesiano, italiano e thailandese
+• Il coach AI ora risponde nella lingua dell’app
+• Nuova barra delle schede fluttuante. Tieni premuto + per le scorciatoie
+• Gli avvisi di budget arrivano quando raggiungi il limite, non a ogni apertura
+• Portafogli, abbonamenti e prestiti più facili da trovare
+• Colori più tenui per i debiti e aggiornamento più fluido
+</it-IT>
+<th>
+• โฉมใหม่ทั้งหมด ทั้งโหมดสว่างและมืด พร้อมไอคอนใหม่
+• ห้าภาษาใหม่: อาหรับ สเปน อินโดนีเซีย อิตาลี และไทย
+• โค้ช AI ตอบเป็นภาษาของแอปคุณแล้ว
+• แถบแท็บลอยแบบใหม่ กด + ค้างไว้เพื่อดูทางลัด
+• แจ้งเตือนงบประมาณเมื่อถึงวงเงิน ไม่ใช่ทุกครั้งที่เปิดแอป
+• ค้นหากระเป๋าเงิน ค่าสมาชิก และหนี้สินได้ง่ายขึ้น
+• สีหนี้สินที่นุ่มนวลขึ้น และรีเฟรชลื่นขึ้น
+</th>

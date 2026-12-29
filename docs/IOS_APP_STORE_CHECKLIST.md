@@ -7,6 +7,9 @@ This is the end-to-end checklist to get **The Accountant** onto the App Store
 2. 🔧 **Manual steps** you must do in Xcode, Apple Developer, Firebase, and
    App Store Connect (these cannot be done from code)
 
+> **Next release:** start at [`IOS_RELEASE_6.1.0.md`](IOS_RELEASE_6.1.0.md). The list
+> below is the original first-time setup.
+>
 > **Store text & privacy labels:** see `STORE_LISTING_AND_PRIVACY.md`. The
 > next iOS version still needs the new description pasted in.
 

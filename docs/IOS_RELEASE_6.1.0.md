@@ -1,0 +1,87 @@
+# iOS release 6.1.0: notes for the Mac session
+
+Written on Windows on 2026-12-29. **None of the iOS work since 5.2.1 (build 43)
+has been built or run on a Mac**, so test before trusting it.
+
+- Version: `6.1.0+51` in `pubspec.yaml`. iOS takes both numbers from there. If
+  App Store Connect already has build 51, raise only the number after `+`.
+- App: `com.pranta.theaccountant`, App Store id 6794265000.
+- iPhone users come from 5.2.1 or earlier, so they get 6.0.0 and 6.1.0 together.
+
+## What is new for iOS
+
+| Change | Where |
+|---|---|
+| Alpine violet design, light and dark, new app icon | `lib/core/themes`, `Assets.xcassets` |
+| Native animated splash with a tagline per language | `ios/Runner/AlpineSplash.swift`, `AppDelegate.swift` |
+| Five new languages: Arabic, Spanish, Indonesian, Italian, Thai (15 in all) | `lib/l10n/app_*.arb` |
+| iOS is told about all 15 languages. This also adds Language to the app's page in iOS Settings, and the App Store page lists them | `CFBundleLocalizations` in `Info.plist` |
+| Floating tab bar, hold + for quick add, tap the open tab to scroll up | `lib/features/dashboard` |
+| Budget alerts once per limit, after a save and in the background | `lib/features/budgets/services/budget_alerts.dart` |
+| AI answers in the app's language (the server must be deployed too) | `finance_context_builder.dart`, backend `AiPrompts.cs` |
+
+## Steps
+
+1. `git pull`, then `flutter pub get`, `dart run build_runner build`,
+   `cd ios && pod install --repo-update && cd ..`. The `.env` file is not in git;
+   ask the owner if it is missing.
+2. `flutter analyze` and `flutter test`.
+3. **Run it on a simulator.** On Apple Silicon use `tools/simulator_mode.sh on`
+   first and `off` afterwards. It rewrites `pubspec.yaml` and `ocr_service.dart`,
+   so never build the release while it is on: `git status` must be clean.
+4. Go through the checks below.
+5. **Screenshots:** the Mac section of [`SCREENSHOTS.md`](SCREENSHOTS.md), twelve
+   languages. The App Store still has the old orange images. Show the owner.
+6. `flutter build ipa --release`, then upload with Xcode Organizer or Transporter.
+   The owner signs in; never type a password for them.
+7. **App Store Connect text**, below. Then stop: the owner decides when to submit,
+   unless they ask for it in that session.
+
+## Check on iPhone and iPad
+
+- [ ] Splash plays once, in light and dark, with the right tagline. No white flash.
+- [ ] The tab bar clears the home indicator, and the last row of every tab can be
+      scrolled above it. Try a small iPhone, a large one and an iPad, both ways up.
+- [ ] Hold + opens the quick-add menu; VoiceOver reads the tabs.
+- [ ] **Arabic and Persian:** the layout is mirrored, arrows point the right way,
+      numbers and money read correctly.
+- [ ] **Thai:** tone marks are not cut off at the top of titles and buttons.
+- [ ] German, Spanish and Italian: no cut-off buttons or tab names.
+- [ ] iOS Settings > The Accountant > Language lists the languages, and changing it
+      changes the app when Regional settings is on the system language.
+- [ ] A budget passing its limit gives one notification. iOS decides when background
+      work runs, so test the one after saving a transaction.
+- [ ] The coach answers in Spanish when the app is in Spanish.
+- [ ] Voice entry listens in the app's language, if iOS has that voice installed.
+- [ ] Google sign-in, Apple sign-in, a sandbox purchase and Restore Purchases.
+- [ ] Receipt scanning on a real iPhone (not possible in the simulator).
+
+## App Store Connect
+
+Follow section 4 of [`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md).
+Files are in `docs/store_listing/`:
+
+| Field | From |
+|---|---|
+| Name (30), Description (4000) | `<locale>.json`: `title`, `full` |
+| Subtitle (30), Keywords (100) | `ios_keywords.json` |
+| Promotional text (170) | `<locale>.json`: `short` |
+| What's New | `release_notes_6.1.0_ios.txt` (not the Google Play file; it has the new look too) |
+
+- **Twelve languages:** English, Bangla, Hindi, German, French, Portuguese
+  (Portugal), Malay, and new: Arabic, Spanish (Spain), Indonesian, Italian, Thai.
+  Persian, Swahili and Amharic are not offered.
+- Do not use the 6.0.0 notes: they say Wallets has its own tab, and it no longer has.
+- The description must not name Google Play or Android; Apple rejects that.
+- Read each field back after saving, and check the language selector before typing.
+- Re-check App Privacy against section 3 of the same guide.
+
+## Not in this release
+
+- Unity and Liftoff ads: the iOS adapters are not in the app. See `AD_MEDIATION.md`.
+- The stray Hebrew listing (see the listing guide) is still there.
+
+## Afterwards
+
+Update "Last full update" in `STORE_LISTING_AND_PRIVACY.md`, correct anything here
+that turned out wrong, commit and push.

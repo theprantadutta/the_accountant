@@ -26,5 +26,25 @@
   "ms": {
     "subtitle": "Rekod Belanja & Wang",
     "keywords": "kewangan,perbelanjaan,simpanan,pinjaman,hutang,dompet,resit,pendapatan,akaun,duit,bil,expense,budget"
+  },
+  "ar": {
+    "subtitle": "المصروفات اليومية والميزانية",
+    "keywords": "ادخار,ديون,دفتر,إدارة,المال,الأموال,زكاة,اشتراكات,فواتير,إيصال,محفظة,دخل,إيرادات,المنزل,الشهرية"
+  },
+  "es-ES": {
+    "subtitle": "Presupuesto, deudas y ahorro",
+    "keywords": "control,finanzas,personales,ingresos,dinero,contabilidad,doméstica,mensuales,pagos,suscripciones"
+  },
+  "id": {
+    "subtitle": "Catatan Keuangan & Anggaran",
+    "keywords": "pengeluaran,pemasukan,harian,bulanan,hutang,piutang,tabungan,pribadi,dompet,zakat,tagihan,cicilan"
+  },
+  "it-IT": {
+    "subtitle": "Budget e bilancio familiare",
+    "keywords": "entrate,uscite,finanze,personali,risparmio,soldi,conti,debiti,prestiti,scontrini,rate,mensili"
+  },
+  "th": {
+    "subtitle": "บันทึกรายจ่าย งบประมาณ หนี้สิน",
+    "keywords": "ออมเงิน,การเงิน,บัญชี,กระเป๋าเงิน,บัตรเครดิต,หารบิล,ใบเสร็จ,ลงทุน,ผ่อน,เป้าหมาย,ค่าใช้จ่าย,สมุด"
   }
 }

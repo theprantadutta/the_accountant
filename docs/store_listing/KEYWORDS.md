@@ -1,0 +1,58 @@
+# Store keywords
+
+What people type into Google Play, checked per country on 2026-12-29. The names,
+short and full descriptions in `<locale>.json` use these words.
+
+A suggestion shows that people type something, not how many do. No free tool gave
+volumes.
+
+## How to check again
+- **Google Play itself** (used here): the suggestions of the web store's search
+  box, per language and country. Works for every country.
+- **AppTweak Keyword Suggest** (apptweak.com, free tools): the same suggestions
+  with a page to click. Wait 30 s between searches. It has no Bangladesh, Iran or
+  Ethiopia.
+- Look at the top apps for a word as well: if they are not money apps, the word
+  is wrong. Swahili "matumizi" alone fails this.
+
+## Words used
+| Listing | In the name | In the descriptions |
+|---|---|---|
+| en | money manager | daily expense tracker, income and expense, budget planner, debt tracker, net worth |
+| bn-BD | খরচের হিসাব | আয় ব্যয় হিসাব, হিসাবের খাতা, দৈনিক হিসাব, পাওনা টাকার হিসাব, মাসিক বাজেট |
+| hi-IN | खर्च डायरी | रोज का हिसाब, हिसाब किताब, खर्चा लिखने वाला ऐप, उधार |
+| de-DE | haushaltsbuch | einnahmen ausgaben, ausgaben manager, budgetplaner, schulden manager |
+| fr-FR | budget mensuel | gestion budget familial, dépenses quotidiennes / mensuelles, finances personnelles |
+| pt-PT | gastos diários | despesas mensais, despesas e receitas, finanças pessoais, orçamento pessoal |
+| ms | bajet (bulanan) | bajet gaji bulanan, perbelanjaan bulanan, simpan duit, catatan hutang |
+| fa | حسابداری شخصی | دخل و خرج روزانه, حساب کتاب شخصی, مدیریت مالی شخصی, بودجه بندی |
+| sw | bajeti yangu | matumizi, madeni, akiba. "mikopo" left the short text: it brings people looking for a loan |
+| am | ወጪና ገቢ መዝገብ | ገቢና ወጪ, ሂሳብ አያያዝ, በጀት |
+| ar | مصاريف وحسابات | المصروفات اليومية, مصروفات البيت, ميزانية المنزل, إدارة الأموال, دفتر الديون |
+| es-ES | gastos diarios | control de gastos e ingresos, finanzas personales, presupuesto personal, deudas |
+| id | atur uang | catatan keuangan harian / offline, pengeluaran dan pemasukan uang, hutang piutang |
+| it-IT | gestione spese | spese giornaliere / mensili, bilancio familiare, finanze personali |
+| th | รายรับรายจ่าย | บันทึกรายจ่ายรายวัน, งบประมาณ, หนี้สิน |
+
+## Where we stood on 2026-12-29
+Three days after the 26 Dec listing. The app was in the listed results (9 to 50
+apps) for one of the words checked: 27th for "ወጪና ገቢ መዝገብ" in Ethiopia. Compare
+in four weeks.
+
+Real users then: about 24 devices, in India (5), the USA (3) and other places
+with one each, Saudi Arabia and Syria among them.
+
+## Why these five new languages
+Arabic has users already and had no listing. Spanish, Indonesian, Italian and
+Thai have many real money-app suggestions. Turkish and Vietnamese do too, but the
+app's font (DM Sans, as bundled) lacks their letters (ğ ş İ, ạ ế ộ), so words
+would be drawn in two fonts. They need a fuller font file first.
+
+Another idea: a Brazilian Portuguese listing. People there type "controle
+financeiro pessoal", which the Portugal text does not use.
+
+## Rules
+- Name 30 characters, short description 80, full 4000.
+- No other app's name, no word lists, no "free" or "best" in the name, nothing untrue.
+- **The texts now say fifteen languages. Paste them only once the version that has
+  them (6.1.0) is being released.** The website's text waits for it too.
