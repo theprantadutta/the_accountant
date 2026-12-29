@@ -9836,11 +9836,11 @@ class L10nMs extends L10n {
   String get themeNetWorthPreview => 'Pratonton tema pada Hari ini';
 
   @override
-  String get walkthroughWalletsTitle => 'Dompet anda';
+  String get walkthroughTransactionsTitle => 'Transaksi anda';
 
   @override
-  String get walkthroughWalletsBody =>
-      'Setiap akaun dan bakinya, serta bayaran akan datang, matlamat dan bajet.';
+  String get walkthroughTransactionsBody =>
+      'Setiap transaksi, bulan demi bulan. Cari dan tapis untuk menemui apa sahaja.';
 
   @override
   String get paywallHeadline => 'Lihat ke mana wang anda pergi setiap bulan.';

@@ -10,6 +10,7 @@ import 'package:the_accountant/data/models/transaction.dart'
 import 'package:the_accountant/features/networth/screens/net_worth_screen.dart';
 import 'package:the_accountant/features/networth/services/asset_service.dart';
 import 'package:the_accountant/features/wallets/providers/wallet_provider.dart';
+import 'package:the_accountant/features/wallets/screens/wallet_management_screen.dart';
 
 import '../helpers/localized_app.dart';
 import '../helpers/test_database.dart';
@@ -80,6 +81,17 @@ void main() {
     expect(find.byKey(const Key('net_worth_part_lent')), findsOneWidget);
     expect(find.byKey(const Key('net_worth_part_assets')), findsOneWidget);
     expect(find.byKey(const Key('net_worth_part_borrowed')), findsNothing);
+
+    // Wallets has no tab of its own, so this is the way there from Today.
+    final wallets = find.byKey(const Key('net_worth_wallets'));
+    await tester.scrollUntilVisible(wallets, 200);
+    await tester.tap(wallets);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byType(WalletManagementScreen), findsOneWidget);
+    Navigator.of(tester.element(find.byType(WalletManagementScreen))).pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
 
     await tester.scrollUntilVisible(find.byKey(Key('asset_$plot')), 200);
     await tester.tap(find.byKey(Key('asset_$plot')));

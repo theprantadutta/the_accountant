@@ -9856,11 +9856,11 @@ class L10nPt extends L10n {
   String get themeNetWorthPreview => 'Prévia do tema em Hoje';
 
   @override
-  String get walkthroughWalletsTitle => 'As suas carteiras';
+  String get walkthroughTransactionsTitle => 'As suas transações';
 
   @override
-  String get walkthroughWalletsBody =>
-      'Todas as contas e respetivos saldos, além de pagamentos futuros, objetivos e orçamentos.';
+  String get walkthroughTransactionsBody =>
+      'Todas as transações, mês a mês. Pesquise e filtre para encontrar qualquer coisa.';
 
   @override
   String get paywallHeadline =>

@@ -9824,11 +9824,11 @@ class L10nSw extends L10n {
   String get themeNetWorthPreview => 'Onyesho la mandhari kwenye Leo';
 
   @override
-  String get walkthroughWalletsTitle => 'Pochi zako';
+  String get walkthroughTransactionsTitle => 'Miamala yako';
 
   @override
-  String get walkthroughWalletsBody =>
-      'Kila akaunti na salio lake, pamoja na malipo yajayo, malengo na bajeti.';
+  String get walkthroughTransactionsBody =>
+      'Kila muamala, mwezi kwa mwezi. Tafuta na chuja kupata chochote.';
 
   @override
   String get paywallHeadline => 'Ona pesa zako zinaenda wapi kila mwezi.';

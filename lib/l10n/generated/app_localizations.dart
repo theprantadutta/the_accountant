@@ -16089,17 +16089,17 @@ abstract class L10n {
   /// **'Preview of the theme on Today'**
   String get themeNetWorthPreview;
 
-  /// No description provided for @walkthroughWalletsTitle.
+  /// No description provided for @walkthroughTransactionsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your wallets'**
-  String get walkthroughWalletsTitle;
+  /// **'Your transactions'**
+  String get walkthroughTransactionsTitle;
 
-  /// No description provided for @walkthroughWalletsBody.
+  /// No description provided for @walkthroughTransactionsBody.
   ///
   /// In en, this message translates to:
-  /// **'Every account and its balance, plus upcoming payments, goals and budgets.'**
-  String get walkthroughWalletsBody;
+  /// **'Every transaction, month by month. Search and filter to find anything.'**
+  String get walkthroughTransactionsBody;
 
   /// No description provided for @paywallHeadline.
   ///

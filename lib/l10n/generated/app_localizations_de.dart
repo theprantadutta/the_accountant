@@ -9878,11 +9878,11 @@ class L10nDe extends L10n {
   String get themeNetWorthPreview => 'Vorschau des Themas auf Heute';
 
   @override
-  String get walkthroughWalletsTitle => 'Deine Konten';
+  String get walkthroughTransactionsTitle => 'Deine Buchungen';
 
   @override
-  String get walkthroughWalletsBody =>
-      'Alle Konten mit Kontostand, dazu anstehende Zahlungen, Ziele und Budgets.';
+  String get walkthroughTransactionsBody =>
+      'Jede Buchung, Monat für Monat. Suche und filtere, um alles zu finden.';
 
   @override
   String get paywallHeadline => 'Sieh, wohin dein Geld jeden Monat geht.';

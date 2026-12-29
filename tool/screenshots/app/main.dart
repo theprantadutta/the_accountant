@@ -50,7 +50,7 @@ import 'package:the_accountant/features/premium/providers/premium_provider.dart'
 import 'package:the_accountant/features/settings/providers/settings_provider.dart';
 import 'package:the_accountant/features/settings/screens/theme_selection_screen.dart';
 import 'package:the_accountant/features/transactions/screens/add_transaction_screen.dart';
-import 'package:the_accountant/features/transactions/screens/transaction_list_screen.dart';
+import 'package:the_accountant/features/wallets/screens/wallet_management_screen.dart';
 import 'package:the_accountant/l10n/app_l10n.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/shared/widgets/app_background.dart';
@@ -235,7 +235,7 @@ class _StageState extends State<_Stage> {
       case 'home':
         await _tap(l10n.navToday, _tabBars);
       case 'wallets':
-        await _tap(l10n.walletsTitle, _tabBars);
+        open(const WalletManagementScreen());
       case 'stats':
         await _tap(l10n.navStats, _tabBars);
         await _settle(900);
@@ -268,7 +268,7 @@ class _StageState extends State<_Stage> {
         );
         open(MonthlySummaryScreen(month: month));
       case 'activity':
-        open(const TransactionListScreen(standalone: true));
+        await _tap(l10n.navTransactions, _tabBars);
       case 'budgets':
         open(const BudgetListScreen());
       case 'encryption':
@@ -355,7 +355,7 @@ class _StageState extends State<_Stage> {
             .perform();
         await _settle(1500);
       case 'wallets':
-        await _touch(l10n.walletsTitle, _tabBars);
+        _push(const WalletManagementScreen());
         await _settle(1700);
         await _scroll(420, 1400);
         await _settle(700);

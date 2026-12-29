@@ -9771,11 +9771,11 @@ class L10nFa extends L10n {
   String get themeNetWorthPreview => 'پیش‌نمایش تم در صفحه امروز';
 
   @override
-  String get walkthroughWalletsTitle => 'کیف‌پول‌های شما';
+  String get walkthroughTransactionsTitle => 'تراکنش‌های شما';
 
   @override
-  String get walkthroughWalletsBody =>
-      'همه حساب‌ها و موجودی‌شان، به‌همراه پرداخت‌های پیش رو، اهداف و بودجه‌ها.';
+  String get walkthroughTransactionsBody =>
+      'همه تراکنش‌ها، ماه به ماه. با جستجو و فیلتر هر چیزی را پیدا کنید.';
 
   @override
   String get paywallHeadline => 'ببینید پولتان هر ماه کجا می‌رود.';

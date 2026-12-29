@@ -9719,11 +9719,11 @@ class L10nBn extends L10n {
   String get themeNetWorthPreview => 'আজ স্ক্রিনে থিমের প্রিভিউ';
 
   @override
-  String get walkthroughWalletsTitle => 'আপনার ওয়ালেট';
+  String get walkthroughTransactionsTitle => 'আপনার লেনদেন';
 
   @override
-  String get walkthroughWalletsBody =>
-      'প্রতিটি অ্যাকাউন্ট ও তার ব্যালেন্স, সঙ্গে আসন্ন পেমেন্ট, লক্ষ্য ও বাজেট।';
+  String get walkthroughTransactionsBody =>
+      'মাস অনুযায়ী সব লেনদেন। যেকোনো কিছু খুঁজে পেতে সার্চ ও ফিল্টার করুন।';
 
   @override
   String get paywallHeadline => 'প্রতি মাসে আপনার টাকা কোথায় যায় দেখুন।';

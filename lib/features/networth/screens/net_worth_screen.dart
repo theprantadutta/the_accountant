@@ -13,6 +13,7 @@ import 'package:the_accountant/features/networth/services/asset_service.dart';
 import 'package:the_accountant/features/networth/services/net_worth_service.dart';
 import 'package:the_accountant/features/networth/widgets/net_worth_labels.dart';
 import 'package:the_accountant/features/plans/widgets/plan_labels.dart';
+import 'package:the_accountant/features/wallets/screens/wallet_management_screen.dart';
 import 'package:the_accountant/l10n/generated/app_localizations.dart';
 import 'package:the_accountant/shared/widgets/sensitive.dart';
 import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
@@ -62,6 +63,21 @@ class NetWorthScreen extends ConsumerWidget {
               const SizedBox(height: 18),
               SectionLabel(l10n.netWorthBreakdown),
               _BreakdownCard(summary: s),
+              const SizedBox(height: 14),
+              SettingsGroup(
+                children: [
+                  SettingsRow(
+                    key: const Key('net_worth_wallets'),
+                    icon: Symbols.account_balance_wallet_rounded,
+                    title: l10n.walletsTitle,
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const WalletManagementScreen(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 18),
               const _AssetsSection(),
             ],

@@ -9771,11 +9771,11 @@ class L10nHi extends L10n {
   String get themeNetWorthPreview => 'आज स्क्रीन पर थीम का पूर्वावलोकन';
 
   @override
-  String get walkthroughWalletsTitle => 'आपके वॉलेट';
+  String get walkthroughTransactionsTitle => 'आपके लेन-देन';
 
   @override
-  String get walkthroughWalletsBody =>
-      'हर खाता और उसका बैलेंस, साथ ही आने वाले भुगतान, लक्ष्य और बजट।';
+  String get walkthroughTransactionsBody =>
+      'हर लेन-देन, महीने-दर-महीने। कुछ भी ढूँढने के लिए खोजें और फ़िल्टर करें।';
 
   @override
   String get paywallHeadline => 'देखें हर महीने आपका पैसा कहाँ जाता है।';

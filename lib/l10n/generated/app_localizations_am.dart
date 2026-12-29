@@ -9579,11 +9579,11 @@ class L10nAm extends L10n {
   String get themeNetWorthPreview => 'የገጽታው ቅድመ እይታ በዛሬ ገጽ';
 
   @override
-  String get walkthroughWalletsTitle => 'የእርስዎ ዋሌቶች';
+  String get walkthroughTransactionsTitle => 'ግብይቶችዎ';
 
   @override
-  String get walkthroughWalletsBody =>
-      'ሁሉም መለያዎች ከነሂሳባቸው፣ እንዲሁም መጪ ክፍያዎች፣ ግቦች እና በጀቶች።';
+  String get walkthroughTransactionsBody =>
+      'እያንዳንዱ ግብይት፣ በየወሩ። ማንኛውንም ለማግኘት ይፈልጉ እና ያጣሩ።';
 
   @override
   String get paywallHeadline => 'ገንዘብዎ በየወሩ የት እንደሚሄድ ይመልከቱ።';

@@ -9769,11 +9769,11 @@ class L10nEn extends L10n {
   String get themeNetWorthPreview => 'Preview of the theme on Today';
 
   @override
-  String get walkthroughWalletsTitle => 'Your wallets';
+  String get walkthroughTransactionsTitle => 'Your transactions';
 
   @override
-  String get walkthroughWalletsBody =>
-      'Every account and its balance, plus upcoming payments, goals and budgets.';
+  String get walkthroughTransactionsBody =>
+      'Every transaction, month by month. Search and filter to find anything.';
 
   @override
   String get paywallHeadline => 'See where your money goes each month.';

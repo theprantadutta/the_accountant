@@ -9911,11 +9911,11 @@ class L10nFr extends L10n {
   String get themeNetWorthPreview => 'Aperçu du thème sur Aujourd\'hui';
 
   @override
-  String get walkthroughWalletsTitle => 'Vos comptes';
+  String get walkthroughTransactionsTitle => 'Vos opérations';
 
   @override
-  String get walkthroughWalletsBody =>
-      'Tous vos comptes et leurs soldes, ainsi que les paiements à venir, objectifs et budgets.';
+  String get walkthroughTransactionsBody =>
+      'Toutes vos opérations, mois par mois. Recherchez et filtrez pour tout retrouver.';
 
   @override
   String get paywallHeadline => 'Voyez où va votre argent chaque mois.';

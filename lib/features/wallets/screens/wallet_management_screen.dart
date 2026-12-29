@@ -35,11 +35,9 @@ import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 /// add row, and the Planning group (upcoming, lend & borrow, goals, budgets,
 /// subscriptions, transfers).
 ///
-/// A tab root in the shell ([asTab]) and still pushable from elsewhere.
+/// Opened from Net worth, More, and wherever an account is needed.
 class WalletManagementScreen extends ConsumerStatefulWidget {
-  const WalletManagementScreen({super.key, this.asTab = false});
-
-  final bool asTab;
+  const WalletManagementScreen({super.key});
 
   @override
   ConsumerState<WalletManagementScreen> createState() =>
@@ -223,7 +221,6 @@ class _WalletManagementScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = L10n.of(context);
-    final c = context.sunrise;
     final walletState = ref.watch(walletProvider);
     final wallets = walletState.wallets;
 
@@ -294,38 +291,10 @@ class _WalletManagementScreenState
       _PlanningGroup(onOpen: _push),
     ];
 
-    if (!widget.asTab) {
-      return SunrisePushPage(
-        title: l10n.walletsTitle,
-        actions: [newButton],
-        children: content,
-      );
-    }
-
-    return SunriseTabPage(
-      child: RefreshIndicator(
-        color: c.accent,
-        backgroundColor: c.surface,
-        onRefresh: () => ref.read(walletProvider.notifier).loadWallets(),
-        child: ListView(
-          physics: const AlwaysScrollableScrollPhysics(
-            parent: BouncingScrollPhysics(),
-          ),
-          padding: const EdgeInsets.only(bottom: SunriseSpace.tabBarClearance),
-          children: [
-            LargeTitleHeader(title: l10n.walletsTitle, trailing: newButton),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: SunriseSpace.screenX,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: content,
-              ),
-            ),
-          ],
-        ),
-      ),
+    return SunrisePushPage(
+      title: l10n.walletsTitle,
+      actions: [newButton],
+      children: content,
     );
   }
 }
