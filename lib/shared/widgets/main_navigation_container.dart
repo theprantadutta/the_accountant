@@ -44,11 +44,10 @@ import 'package:the_accountant/shared/widgets/sunrise/sunrise.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:the_accountant/features/encryption/widgets/encryption_intro.dart';
 
-/// The signed-in shell: Today, Wallets, the Add pill, Stats and More.
+/// The signed-in shell: Today, Transactions, Add, Stats and More.
 ///
-/// Activity used to be a tab; it is now pushed from Today. The AI assistant
-/// used to be a tab; it is reached from cards on Today and Stats and from
-/// More. Neither lost a way in.
+/// The AI assistant used to be a tab; it is reached from cards on Today and
+/// Stats and from More.
 class MainNavigationContainer extends ConsumerStatefulWidget {
   const MainNavigationContainer({super.key});
 
@@ -86,6 +85,11 @@ class _MainNavigationContainerState
     const TransactionListScreen(),
     const ReportsScreen(),
     const SettingsScreen(),
+  ];
+
+  /// One per tab, picked up by its page's own list.
+  late final List<ScrollController> _tabScrolls = [
+    for (final _ in _screens) ScrollController(),
   ];
 
   /// Stable English names, for analytics. Event identifiers, not labels.
@@ -218,6 +222,9 @@ class _MainNavigationContainerState
   void dispose() {
     _deepLinks?.pending.removeListener(_followPendingLink);
     _tabFade.dispose();
+    for (final scroll in _tabScrolls) {
+      scroll.dispose();
+    }
     super.dispose();
   }
 
@@ -333,10 +340,30 @@ class _MainNavigationContainerState
   }
 
   void _select(int index) {
-    if (index == _currentIndex) return;
+    if (index == _currentIndex) {
+      _scrollToTop(index);
+      return;
+    }
     setState(() => _currentIndex = index);
     _tabFade.forward(from: 0);
     AnalyticsService().logScreenView(screenName: _screenTitles[index]);
+  }
+
+  /// Choosing the tab already shown takes it back to its top.
+  void _scrollToTop(int index) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    for (final position in _tabScrolls[index].positions) {
+      if (position.pixels <= 0) continue;
+      if (still) {
+        position.jumpTo(0);
+      } else {
+        position.animateTo(
+          0,
+          duration: const Duration(milliseconds: 420),
+          curve: SunriseMotion.emphasized,
+        );
+      }
+    }
   }
 
   void _openAdd() {
@@ -344,27 +371,55 @@ class _MainNavigationContainerState
     showAddTransactionScreen(context);
   }
 
+  /// Holding Add: straight to the kind of entry wanted.
+  List<SunriseAddAction> _addActions(L10n l10n) => [
+    SunriseAddAction(
+      icon: Symbols.north_east_rounded,
+      label: l10n.shortcutAddExpense,
+      onTap: _openAdd,
+    ),
+    SunriseAddAction(
+      icon: Symbols.south_west_rounded,
+      label: l10n.shortcutAddIncome,
+      onTap: () => showAddTransactionScreen(
+        context,
+        initialType: TransactionTypeSelection.income,
+      ),
+    ),
+    SunriseAddAction(
+      icon: Symbols.document_scanner_rounded,
+      label: l10n.shortcutScanReceipt,
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => const ReceiptScannerScreenGated()),
+      ),
+    ),
+  ];
+
   List<SunriseTabItem> _tabs(L10n l10n) {
     final unread = ref.watch(unreadNotificationCountProvider);
     return [
       SunriseTabItem(
         icon: Symbols.sunny_rounded,
         label: l10n.navToday,
+        motion: SunriseTabMotion.turn,
         badge: unread > 0 && _currentIndex != 0,
       ),
       SunriseTabItem(
         icon: Symbols.receipt_long_rounded,
         label: l10n.navTransactions,
+        motion: SunriseTabMotion.hop,
         key: _navTransactionsKey,
       ),
       SunriseTabItem(
         icon: Symbols.leaderboard_rounded,
         label: l10n.navStats,
+        motion: SunriseTabMotion.grow,
         key: _navStatsKey,
       ),
       SunriseTabItem(
         icon: Symbols.more_horiz_rounded,
         label: l10n.navMore,
+        motion: SunriseTabMotion.spread,
         key: _navMoreKey,
       ),
     ];
@@ -478,7 +533,16 @@ class _MainNavigationContainerState
         children: [
           Positioned.fill(
             child: _tabBody(
-              IndexedStack(index: _currentIndex, children: _screens),
+              IndexedStack(
+                index: _currentIndex,
+                children: [
+                  for (final (i, screen) in _screens.indexed)
+                    PrimaryScrollController(
+                      controller: _tabScrolls[i],
+                      child: screen,
+                    ),
+                ],
+              ),
             ),
           ),
           if (showFab)
@@ -525,6 +589,7 @@ class _MainNavigationContainerState
         onTap: _select,
         onAdd: _openAdd,
         addLabel: l10n.navAdd,
+        addActions: _addActions(l10n),
         addKey: _addKey,
       ),
     );
