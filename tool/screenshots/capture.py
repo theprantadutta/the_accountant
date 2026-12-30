@@ -148,18 +148,20 @@ class Simulator:
         shim = OUT / "clock.dylib"
         run("xcrun", "--sdk", "iphonesimulator", "clang", "-dynamiclib",
             "-target", "arm64-apple-ios15.0-simulator", HERE / "clock.c", "-o", shim)
-        # A whole date, not only the hour: an iPad shows the day as well.
-        clock = staged.astimezone().isoformat(timespec="milliseconds")
-        self.simctl("status_bar", self.name, "override", "--time", clock,
-                    "--batteryState", "discharging", "--batteryLevel", "100",
-                    "--wifiBars", "3", "--cellularBars", "4",
-                    "--operatorName", "")
         self.simctl("install", self.name, str(OUT / "Runner.app"))
         subprocess.run(["xcrun", "simctl", "terminate", self.name, IOS_ID],
                        capture_output=True)
         run("xcrun", "simctl", "launch", self.name, IOS_ID, capture_output=True,
             env=dict(os.environ, SIMCTL_CHILD_DYLD_INSERT_LIBRARIES=str(shim),
                      SIMCTL_CHILD_SCREENSHOTS_CLOCK_SHIFT=str(int((staged - now).total_seconds()))))
+        time.sleep(3)
+        # A whole date, not only the hour: an iPad shows the day as well. Once
+        # the app is up, or the iPad puts the wrong weekday over it.
+        clock = staged.astimezone().isoformat(timespec="milliseconds")
+        self.simctl("status_bar", self.name, "override", "--time", clock,
+                    "--batteryState", "discharging", "--batteryLevel", "100",
+                    "--wifiBars", "3", "--cellularBars", "4",
+                    "--operatorName", "")
 
     def capture(self, path):
         self.simctl("io", self.name, "screenshot", "--type=png", str(path))

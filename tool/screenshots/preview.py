@@ -30,7 +30,7 @@ FADE, FPS = .4, 30
 # clip, its caption, where to start in the recording and how long to stay.
 SCENES = [
     ("home", "home", .3, 4.2),
-    ("add", "add", .3, 8.2),
+    ("add", "add", .3, 7.8),
     ("stats", "stats", .3, 5.2),
     ("budgets", "budgets", .4, 4.4),
     ("coach", "coach", .3, 6.0),
@@ -119,7 +119,7 @@ def cut(kind, language):
         graph.append(
             f"[{2 * i}:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim={start}:{start + stay},setpts=PTS-STARTPTS,"
             f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,crop={width}:{height},setsar=1[a{i}];"
-            f"[{2 * i + 1}:v]fps={FPS},format=rgba,fade=in:st=.35:d=.35:alpha=1[b{i}];"
+            f"[{2 * i + 1}:v]fps={FPS},format=rgba,fade=in:st=0.35:d=0.35:alpha=1[b{i}];"
             f"[a{i}][b{i}]overlay=format=auto,format=yuv420p,settb=1/{FPS}[c{i}]")
     last, at = "c0", SCENES[0][3]
     for i in range(1, len(SCENES)):
@@ -132,7 +132,7 @@ def cut(kind, language):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *map(str, inputs), "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo",
                     "-filter_complex", ";".join(graph), "-map", f"[{last}]", "-map", f"{silence}:a", "-t", f"{LENGTH:.3f}",
                     # Under 10 MB, the most the browser tool uploads in one go.
-                    "-c:v", "libx264", "-profile:v", "high", "-level", "4.0", "-preset", "medium",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.0", "-preset", "medium",
                     "-crf", "19", "-maxrate", "2300k", "-bufsize", "4600k", "-r", str(FPS),
                     "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", str(out)], check=True)
     print(f"{out.relative_to(ROOT)}: {out.stat().st_size / 1e6:.1f} MB, {LENGTH:.1f}s", flush=True)
