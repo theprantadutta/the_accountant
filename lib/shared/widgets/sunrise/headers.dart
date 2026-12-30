@@ -182,8 +182,9 @@ class PushHeader extends StatelessWidget {
         SunriseSpace.screenX,
         SunriseSpace.sectionTight,
       ),
-      child: SizedBox(
-        height: 44,
+      // At least: taller scripts (Arabic, Thai) and larger text need more.
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
         child: Row(
           children: [
             if (canPop) ...[
