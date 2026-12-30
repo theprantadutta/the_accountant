@@ -558,14 +558,8 @@ class _NetWorthCard extends ConsumerWidget {
           ),
           const SizedBox(height: 6),
           Sensitive(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                '$signMark${total < 0 ? '−' : ''}${total.abs().formatCurrency(currency, useDecimals: decimals && total.abs() < 10000000, numberFormat: nf)}',
-                maxLines: 1,
-                style: SunriseType.balance.copyWith(color: c.onHero),
-              ),
+            child: HeroFigure(
+              '$signMark${total < 0 ? '−' : ''}${total.abs().formatCurrency(currency, useDecimals: decimals && total.abs() < 10000000, numberFormat: nf)}',
             ),
           ),
           const SizedBox(height: 1),

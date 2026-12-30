@@ -186,6 +186,28 @@ class GradientCard extends StatelessWidget {
   }
 }
 
+/// The big figure in a hero sky. A long one shrinks to stop short of the sun
+/// or moon, which would swallow its end.
+class HeroFigure extends StatelessWidget {
+  const HeroFigure(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => FractionallySizedBox(
+    widthFactor: .73,
+    child: FittedBox(
+      fit: BoxFit.scaleDown,
+      alignment: AlignmentDirectional.centerStart,
+      child: Text(
+        text,
+        maxLines: 1,
+        style: SunriseType.balance.copyWith(color: context.sunrise.onHero),
+      ),
+    ),
+  );
+}
+
 /// A small frosted pill on a hero sky ("+৳3,198 this month").
 class HeroTag extends StatelessWidget {
   const HeroTag({super.key, required this.label, this.icon});

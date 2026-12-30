@@ -189,16 +189,7 @@ class _Totals extends ConsumerWidget {
             style: SunriseType.label.copyWith(color: c.onHero, fontSize: 14),
           ),
           const SizedBox(height: 4),
-          Sensitive(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerLeft,
-              child: Text(
-                _money(ref, spent, currency),
-                style: SunriseType.balance.copyWith(color: c.onHero),
-              ),
-            ),
-          ),
+          Sensitive(child: HeroFigure(_money(ref, spent, currency))),
           const SizedBox(height: 10),
           Wrap(
             spacing: 8,
