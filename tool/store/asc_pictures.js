@@ -45,7 +45,9 @@
   const own = () => [...panel().parentElement.innerText.matchAll(/(\d+) of \d+ (App Previews?|App Screenshots?|Header Asset|Search Results Asset)/g)]
     .reduce((sum, m) => sum + +m[1], 0);
   // An upload that broke on the way is counted too, as a red box without a picture.
-  const broken = () => [...panel().querySelectorAll('[data-testid^="asset-"]')].filter((e) => !e.querySelector('img')).length;
+  // Not the preview in front: that is a grey cloud for up to an hour while Apple works on it.
+  const broken = () => [...panel().querySelectorAll('[data-testid^="asset-"]')]
+    .slice(/[1-3] of 3 App Preview/.test(panel().parentElement.innerText) ? 1 : 0).filter((e) => !e.querySelector('img')).length;
   const busy = () => /Uploading|Processing(\.\.\.|…)|Preparing/.test(panel().parentElement.innerText) ||
     !!panel().querySelector('[role=progressbar]');
   const until = async (ok, what, ms) => {
