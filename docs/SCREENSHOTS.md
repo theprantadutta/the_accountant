@@ -47,6 +47,8 @@ python tool/screenshots/render.py phone tablet feature
 - The tablet is drawn at 1600×2560 while it is captured and put back after. If a
   run is killed, put it back yourself: `adb shell wm size reset` and
   `adb shell wm density reset`.
+- Message banners are switched off while it captures and put back after. If a
+  run is killed: `adb shell settings put global heads_up_notifications_enabled 1`.
 - The phone draws its own tidy status bar, because Android's demo mode has no
   effect on Samsung.
 

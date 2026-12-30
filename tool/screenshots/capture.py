@@ -76,6 +76,7 @@ class Android:
         self.adb = ["adb", "-s", serial]
         self.tablet = kind == "tablet"
         self.port = PORT
+        self.banners = None
 
     def shell(self, *args):
         return run(*self.adb, "shell", *args, capture_output=True, text=True).stdout
@@ -88,6 +89,10 @@ class Android:
             time.sleep(3)
         # No "viewing full screen" bubble over the first picture.
         self.shell("settings", "put", "secure", "immersive_mode_confirmations", "confirmed")
+        # No message banner over one either; put back in stop().
+        self.banners = self.shell("settings", "get", "global",
+                                  "heads_up_notifications_enabled").strip()
+        self.shell("settings", "put", "global", "heads_up_notifications_enabled", "0")
         self.shell("input", "keyevent", "KEYCODE_WAKEUP")
         self.shell("am", "force-stop", ANDROID_ID)
         self.shell("am", "start", "-n",
@@ -101,6 +106,13 @@ class Android:
             run(*self.adb, "exec-out", "screencap", "-p", stdout=f)
 
     def stop(self):
+        if self.banners is None:
+            pass  # start() never got as far as changing it
+        elif self.banners in ("", "null"):
+            self.shell("settings", "delete", "global", "heads_up_notifications_enabled")
+        else:
+            self.shell("settings", "put", "global", "heads_up_notifications_enabled",
+                       self.banners)
         self.shell("am", "force-stop", ANDROID_ID)
         subprocess.run([*self.adb, "forward", "--remove", f"tcp:{self.port}"],
                        capture_output=True)
