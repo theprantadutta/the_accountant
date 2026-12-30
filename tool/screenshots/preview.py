@@ -61,10 +61,15 @@ def film(kind, device, languages, clips):
                 for line in recorder.stderr:  # it says when it has begun
                     if "Recording started" in line:
                         break
-                capture.ask(target.port, f"/play?clip={clip}")
-                time.sleep(.6)
-                recorder.send_signal(signal.SIGINT)
-                recorder.wait(30)
+                try:
+                    capture.ask(target.port, f"/play?clip={clip}")
+                except SystemExit as e:
+                    if "nothing to scroll" not in str(e):  # an iPad shows it all at once
+                        raise
+                finally:
+                    time.sleep(.6)
+                    recorder.send_signal(signal.SIGINT)
+                    recorder.wait(30)
             print(f"{kind} {language}: {len(clips)} clips, {time.time() - started:.0f}s", flush=True)
     finally:
         target.stop()
@@ -109,6 +114,13 @@ span {{ display: block; white-space: nowrap; width: max-content; margin: 0 auto 
     return out
 
 
+def pace(recording):
+    """How much faster to play it: amounts with more digits take longer to type."""
+    seconds = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                    str(recording)], check=True, capture_output=True, text=True).stdout)
+    return max(1, seconds / 9.5)
+
+
 def cut(kind, language):
     width, height = SIZES[kind]
     folder = WORK / kind / language
@@ -117,7 +129,7 @@ def cut(kind, language):
         inputs += ["-i", folder / f"{clip}.mov", "-loop", "1", "-t", str(stay), "-i", caption(kind, language, words)]
         # The simulator records a picture only when something moves: fill in the rest.
         graph.append(
-            f"[{2 * i}:v]fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim={start}:{start + stay},setpts=PTS-STARTPTS,"
+            f"[{2 * i}:v]setpts=(PTS-STARTPTS)/{pace(folder / f'{clip}.mov'):.3f},fps={FPS},tpad=stop_mode=clone:stop_duration=12,trim={start}:{start + stay},setpts=PTS-STARTPTS,"
             f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,crop={width}:{height},setsar=1[a{i}];"
             f"[{2 * i + 1}:v]fps={FPS},format=rgba,fade=in:st=0.35:d=0.35:alpha=1[b{i}];"
             f"[a{i}][b{i}]overlay=format=auto,format=yuv420p,settb=1/{FPS}[c{i}]")

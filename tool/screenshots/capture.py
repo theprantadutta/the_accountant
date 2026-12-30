@@ -154,14 +154,14 @@ class Simulator:
         run("xcrun", "simctl", "launch", self.name, IOS_ID, capture_output=True,
             env=dict(os.environ, SIMCTL_CHILD_DYLD_INSERT_LIBRARIES=str(shim),
                      SIMCTL_CHILD_SCREENSHOTS_CLOCK_SHIFT=str(int((staged - now).total_seconds()))))
-        time.sleep(3)
-        # A whole date, not only the hour: an iPad shows the day as well. Once
-        # the app is up, or the iPad puts the wrong weekday over it.
-        clock = staged.astimezone().isoformat(timespec="milliseconds")
-        self.simctl("status_bar", self.name, "override", "--time", clock,
+        self.simctl("status_bar", self.name, "override",
                     "--batteryState", "discharging", "--batteryLevel", "100",
                     "--wifiBars", "3", "--cellularBars", "4",
                     "--operatorName", "")
+        # A whole date, not only the hour: an iPad shows the day as well. By
+        # itself and last, or the iPad shows another year's weekday.
+        self.simctl("status_bar", self.name, "override", "--time",
+                    staged.astimezone().isoformat(timespec="milliseconds"))
 
     def capture(self, path):
         self.simctl("io", self.name, "screenshot", "--type=png", str(path))
