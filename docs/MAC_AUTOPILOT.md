@@ -10,8 +10,9 @@ What is special about the next version is in [`IOS_RELEASE_6.1.0.md`](IOS_RELEAS
   stop to ask about things this guide answers.
 - **Never idle on a slow step.** Run builds and captures in the background and do
   the next independent thing (store text, notes) meanwhile.
-- **Fix and carry on.** The iOS half of the scripts was written on Windows, so
-  expect small repairs. Commit each fix by itself, push to master, no pull
+- **But film and photograph alone.** An 8 GB Mac that also builds or tests makes
+  jerky films and half-drawn pictures.
+- **Fix and carry on.** Commit each fix by itself, push to master, no pull
   requests. No co-author lines and no AI names in commit messages.
 - **Prove it.** Look at the pictures yourself. Say what you did not check.
 - Write what you learn into these guides in the same commit.
@@ -62,7 +63,7 @@ python3 tool/screenshots/capture.py shoot iphone --device "iPhone 17 Pro" --lang
 ```
 Look at `build/screenshots/iphone/en/` before spending time on the rest. Then
 follow "iPhone and iPad" in [`SCREENSHOTS.md`](SCREENSHOTS.md) for all twelve
-languages, `render.py`, and removing the old orange set.
+languages, `render.py` and the app previews.
 
 **How the seeding works**
 - `tool/screenshots/app/main.dart` is the real app over an empty database in
@@ -105,11 +106,16 @@ release: give new text at least four weeks first.
 tools/simulator_mode.sh off && git status   # clean, or the build has no receipt scanning
 flutter build ipa --release
 ```
-Upload with Xcode Organizer or Transporter. Processing takes a while; do step 7.
+Check the finished file before handing it over: `tool/checks`. ML Kit's text
+models must be inside, or a receipt scan crashes.
+
+**The owner uploads the `.ipa` with Transporter.** Do not upload it yourself;
+attach it to the version once it shows up. Processing takes a while; do step 7.
 
 ### 7. App Store Connect
-"App Store Connect" in the release notes file. Use the browser; reload and read
-each field back after saving. Close the tab when you are done.
+"App Store Connect" in the release notes file, by script: see section 4 of
+[`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md). Use the browser;
+reload and read each field back after saving. Close the tab when you are done.
 
 **What filling 15 languages in Play Console taught us** (30 Dec 2026). App Store
 Connect is a different page, so take the method, not the code:
@@ -122,8 +128,8 @@ Connect is a different page, so take the method, not the code:
   `change` and `blur` events. Typing long text by hand loses characters.
 - **Keep the tab in front.** Chrome slows a background tab to a crawl.
 - **The browser tool sends at most 10 MB a call.** `tool/store/play_pack.py`
-  gets round that with packs that the page unpacks. It packs the Play pictures;
-  for iOS, copy the idea with `app_store_screenshots/`.
+  gets round that with packs that the page unpacks; `asc_pack.py` does the same
+  for the App Store.
 - **The page may refuse `eval`** (Trusted Types). Pass the script through the
   browser's JavaScript tool instead.
 - **Prove it after a reload:** compare every text, picture count, order and

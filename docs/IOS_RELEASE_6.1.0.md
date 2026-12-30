@@ -1,7 +1,7 @@
 # iOS release 6.1.0: notes for the Mac session
 
-Written on Windows, last updated 2026-12-30. **None of the iOS work since 5.2.1 (build 43)
-has been built or run on a Mac**, so test before trusting it.
+Written on Windows, last updated 2026-12-30, when the Mac session was done. What it
+found is under "What the Mac session found" at the end.
 
 **To do the whole release without help, follow [`MAC_AUTOPILOT.md`](MAC_AUTOPILOT.md)**
 and use this page for what is special about 6.1.0.
@@ -28,10 +28,10 @@ and use this page for what is special about 6.1.0.
 | Code, 6.1.1+52 | On master. All tests pass and `dart analyze` is clean, on Windows |
 | Google Play | 6.1.0 is live with text and pictures in 15 languages. 6.1.1 is in review and goes live by itself when approved |
 | Backend | Live, nothing to deploy for iOS |
-| Website | **To do on the Mac:** new design and iPhone pictures, see [`WEBSITE_REFRESH.md`](WEBSITE_REFRESH.md) |
-| Text for the App Store | Ready: `<locale>.json`, `ios_keywords.json`, `release_notes_6.1.0_ios.txt` |
-| iPhone and iPad pictures | **To do on the Mac.** The seed, words and page design are done and used for Android |
-| iOS build | **To do on the Mac** |
+| Website | New design and iPhone pictures are on master in the backend repo. Shows once the owner deploys, see [`WEBSITE_REFRESH.md`](WEBSITE_REFRESH.md) |
+| Text for the App Store | In App Store Connect on 6.1.1, twelve languages |
+| iPhone and iPad pictures, previews, header, search picture | The same, in `app_store_screenshots/` |
+| iOS build | 6.1.1 (52), uploaded by the owner |
 
 If a bug turns up on the Mac, fix it on master as usual, but tell the owner:
 Android already has build 52, so a fix in shared Dart code also needs a new
@@ -124,9 +124,16 @@ Files are in `docs/store_listing/`:
 ## Not in this release
 
 - Unity and Liftoff ads: the iOS adapters are not in the app. See `AD_MEDIATION.md`.
-- The stray Hebrew listing (see the listing guide) is still there.
+- The stray Hebrew listing (see the listing guide) is still there, with English
+  text and pictures.
 
-## Afterwards
+## What the Mac session found
 
-Update "Last full update" in `STORE_LISTING_AND_PRIVACY.md`, correct anything here
-that turned out wrong, commit and push.
+- **A receipt scan crashed in every build without ML Kit's text models inside.**
+  Fixed in 6.1.1. Tried on a simulator only; try it on a real iPhone.
+- A page header with a second line was cut off in Arabic and Thai. Fixed in shared Dart code,
+  so **Android build 52 still has it** and needs a new Android build.
+- Age rating is 13+, and the app is no longer sold in China mainland. Both are
+  explained in [`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md).
+- **Not tried:** a real iPhone, Google and Apple sign-in, a sandbox purchase,
+  Restore Purchases, voice entry, background budget alerts.

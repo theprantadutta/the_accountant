@@ -22,10 +22,6 @@ Locales: `en`, `bn-BD`, `hi-IN`, `de-DE`, `fr-FR`, `pt-PT`, `ms`, `fa`, `sw`, `a
 and from 6.1.0 `ar`, `es-ES`, `id`, `it-IT`, `th`. Why these words: `store_listing/KEYWORDS.md`.
 These are the same languages the app ships in (`lib/l10n/app_*.arb`).
 
-**App Store still behind:** Google Play has the fifteen-language text and pictures.
-The App Store has the 5.2.1 ones until the Mac session is done. Start at
-[`IOS_RELEASE_6.1.0.md`](IOS_RELEASE_6.1.0.md).
-
 **Rule:** edit the JSON first, then copy it into the consoles. Never edit only
 the console, or the next session overwrites your change from a stale file.
 Check limits with Python `len()`, not by eye.
@@ -119,6 +115,26 @@ about 140 MB, too big for the browser upload tool, so the user uploads it.
 App id `6794265000`, bundle `com.pranta.theaccountant`.
 See also `docs/IOS_APP_STORE_CHECKLIST.md`.
 
+**By script (the quick way):** `tool/store/asc_pack.py` packs the text and the
+pictures, `asc_listing.js` fills and checks the text, `asc_pictures.js` puts up
+the pictures and previews. The steps are at the top of each file. What it taught us:
+- A language you add starts as a **copy of the English text**, and the copy can
+  land after you typed. Save, reload, compare, and fill again if needed.
+- Wait until **Save** turns grey and dialogs have closed before leaving a page.
+  Leaving early loses the change without a word.
+- Languages without pictures of their own show English ones, greyed, under
+  "Using Existing Assets". The page's "0 of 10" is the honest count.
+- The browser tool refuses hard links and takes 10 MB a call, all files together.
+
+**Age rating: 13+** since 30 Dec 2026. The answers alone give 4+, but our Terms
+set 13 as the youngest age, so the higher rating is chosen by hand.
+*Advertising* is Yes (AdMob rewarded videos).
+
+**China mainland: not sold there**, since 30 Dec 2026, by the owner's decision.
+The app, the lifetime purchase and both subscriptions are off there. Selling
+there again needs Chinese paperwork, for the AI above all. A new product must be
+taken out of China too.
+
 **App Privacy:** Distribution → App Privacy. Changes go live immediately when
 you click *Publish* on each data type; no app version is needed. As of
 29 Oct 2026 it declares:
@@ -167,8 +183,8 @@ were all set on the 5.2.1 version. For the next version, the same steps are:
    [`SCREENSHOTS.md`](SCREENSHOTS.md).
    - The Google Play set is in `play_store_screenshots/<locale>/`,
      fifteen languages, each with a banner.
-   - The iOS set in the repo is still the old orange one until the Mac section of
-     that guide has been run.
+   - The App Store set is in `app_store_screenshots/<locale>/`, twelve languages,
+     each with a header, a search picture and two previews.
 7. "Submit for Review": leave it to the user **unless they ask for it in that
    session** — they have asked for it directly on several releases.
 
@@ -182,10 +198,7 @@ remove it with the App Store Connect API:
 `DELETE /v1/appStoreVersionLocalizations/{id}` (and the matching
 `appInfoLocalizations` entry).
 
-### ⚠️ Still to do on iOS: new screenshots
-
-The App Store still has the orange set, without the encryption page. Run the Mac
-section of [`SCREENSHOTS.md`](SCREENSHOTS.md); its page 07 is the encryption one.
+### Always
 
 - **Wording rule:** never claim "only you can open it" without the passphrase
   condition. Without a passphrase our server holds the key.

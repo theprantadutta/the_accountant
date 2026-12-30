@@ -71,6 +71,26 @@
     const start = `${l === 'en' || l === 'he' ? 'en-US' : l}--${kind}--`;
     return Object.keys(w.F).filter((n) => n.startsWith(start)).sort((a, b) => b.endsWith('mp4') - a.endsWith('mp4') || (a < b ? -1 : 1));
   };
+  const one = async (kind, l, names, wanted) => {
+    await w.choose(l);
+    await open(kind);
+    if (/error loading your assets/.test(panel().parentElement.innerText)) throw Error('Apple did not load the pictures');
+    if (own()) await removeAll();
+    for (const [i, n] of names.entries()) {
+      const field = () => [...document.querySelectorAll('input[type=file][accept]')].find((e) => /\.png/.test(e.accept));
+      await until(() => wanted() && field(), 'the upload field', 60000);
+      const input = field();
+      const t = new DataTransfer();
+      t.items.add(w.F[n]);
+      input.files = t.files;
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      await until(() => own() > i && !busy(), n, 180000);
+      await wait(600);
+      // It says once that other sizes and languages borrow these.
+      const told = [...document.querySelectorAll('[role=dialog]')].filter(seen).pop();
+      if (/Screenshots, and Localizations/.test(told?.innerText)) buttons(told).find((x) => x.innerText.trim() === 'OK').click();
+    }
+  };
   w.place = (kind, languages = Object.keys(w.MENU)) => {
     w.now = 'running';
     const run = w.run = Date.now(); // a newer run ends an older one
@@ -78,22 +98,17 @@
       for (const l of languages) {
         const names = files(kind, l);
         if (!names.length) throw Error('nothing loaded for ' + l);
-        await w.choose(l);
-        await open(kind);
-        if (own()) await removeAll();
-        for (const [i, n] of names.entries()) {
-          const field = () => [...document.querySelectorAll('input[type=file][accept]')].find((e) => /\.png/.test(e.accept));
-          await until(() => run === w.run && field(), 'the upload field', 60000);
-          const input = field();
-          const t = new DataTransfer();
-          t.items.add(w.F[n]);
-          input.files = t.files;
-          input.dispatchEvent(new Event('change', { bubbles: true }));
-          await until(() => own() > i && !busy(), n, 300000);
-          await wait(600);
-          // It says once that other sizes and languages borrow these.
-          const told = [...document.querySelectorAll('[role=dialog]')].filter(seen).pop();
-          if (/Screenshots, and Localizations/.test(told?.innerText)) buttons(told).find((x) => x.innerText.trim() === 'OK').click();
+        // A slow upload now and then: start that language again, twice at most.
+        for (let go = 1; ; go++) {
+          try {
+            await one(kind, l, names, () => run === w.run);
+            break;
+          } catch (e) {
+            if (run !== w.run || go === 3) throw e;
+            w.steps.push(`${l} ${kind}: again (${e.message})`);
+            await wait(5000);
+            await w.choose(Object.keys(w.MENU).find((other) => other !== l)); // loads it afresh
+          }
         }
         w.steps.push(`${l} ${kind}: ${own()}`);
       }

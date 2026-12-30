@@ -146,8 +146,11 @@ has the pending redesign with iPhone pictures.
 
 ## Store Screenshots
 All store images (Play, App Store, every language) are generated. Read
-`docs/SCREENSHOTS.md` before touching them. The iPhone and iPad sets need a Mac
-and are still the old orange ones until its Mac section has been run.
+`docs/SCREENSHOTS.md` before touching them. The iPhone and iPad sets and the App
+Store's previews need a Mac.
+
+**Filling App Store Connect in every language:** `tool/store/asc_pack.py`, then
+`asc_listing.js` (text) and `asc_pictures.js` (steps at their tops).
 
 The promo video is generated too: see `docs/store_listing/video/README.md`.
 

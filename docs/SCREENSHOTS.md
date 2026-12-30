@@ -25,6 +25,9 @@ The status bar shows the current hour and :41, so it agrees with the greeting.
 | `play_store_screenshots/<locale>/feature-graphic.png` | Google Play banner | 1024×500 |
 | `app_store_screenshots/<locale>/iphone/` | App Store, iPhone | 1206×2622 |
 | `app_store_screenshots/<locale>/ipad/` | App Store, 13-inch iPad | 2064×2752 |
+| `app_store_screenshots/<locale>/product-page-header.png` | App Store, header of the product page | 3840×1646 |
+| `app_store_screenshots/<locale>/search-results.jpg` | App Store, picture in the search results | 3840×2560 |
+| `app_store_screenshots/<locale>/{iphone,ipad}/app-preview.mp4` | App Store, app preview, about 30 s | 886×1920, 1200×1600 |
 | `screenshots/`, `tablet_screenshots/`, `ios_screenshots/`, `ipad_screenshots/` | Plain English captures, no frame. The README shows the first. | device |
 
 The eight pages, in order: overview, AI coach, add, stats, budgets, accounts,
@@ -54,9 +57,7 @@ python tool/screenshots/render.py phone tablet feature
 
 ## iPhone and iPad (Mac only)
 
-> Not yet run on a Mac. The scripts were written on Windows and only the Android
-> half has been tried, so expect to fix a small thing or two in the `Simulator`
-> class of `capture.py`.
+> Run on a Mac on 30 Dec 2026 for 6.1.1, all twelve languages.
 
 1. **Start clean.** `git status` must show nothing in `pubspec.yaml` or
    `lib/features/ai/services/ocr_service.dart`; the next step rewrites them.
@@ -64,7 +65,9 @@ python tool/screenshots/render.py phone tablet feature
    build, so this swaps receipt scanning for a stub.
 3. **Pick simulators of the right size.** `xcrun simctl list devices available`.
    iPhone 17 Pro captures 1206×2622, iPad Pro 13-inch 2064×2752. Create one in
-   Xcode (Window › Devices and Simulators) if it is missing.
+   Xcode (Window › Devices and Simulators) if it is missing. Better: make two of
+   your own with `xcrun simctl create`, and delete them afterwards. A simulator
+   somebody has used brings its own banners and settings into the pictures.
 4. **Build, capture, render:**
 
    ```bash
@@ -81,12 +84,21 @@ python tool/screenshots/render.py phone tablet feature
    simulator at a time: they share the Mac's port 8917.
 5. **Undo simulator mode:** `tools/simulator_mode.sh off`, then check that
    `git status` lists only images.
-6. **Remove the old orange set**, which the new folders replace: the loose
-   `app_store_screenshots/*.png`, all of `ipad_app_store_screenshots/`, and
-   `app_store_creative_assets/` once it has been redrawn. `render.py` has already
-   replaced `ios_screenshots/` and `ipad_screenshots/`.
+6. **App previews** (the videos), with the same staged app, before step 5:
+
+   ```bash
+   python3 tool/screenshots/preview.py --help
+   ```
+
+   It films each scene, then `cut` joins them at the size Apple takes.
+   **Film with nothing else running.** On a Mac with 8 GB, a render or a test run
+   at the same time makes the films jerky and several times slower.
 7. **Look at every image** (see below), commit, push. Show the owner before
    uploading anything to App Store Connect.
+
+The iPad's status bar shows the weekday. `simctl status_bar --time` with a full
+date sets it, but only in a call of its own after the battery and Wi-Fi ones;
+together with them the weekday is wrong.
 
 If the app does not come up, run
 `flutter run -t tool/screenshots/app/main.dart -d "iPhone 17 Pro"` and read the
