@@ -6,7 +6,11 @@ has been built or run on a Mac**, so test before trusting it.
 **To do the whole release without help, follow [`MAC_AUTOPILOT.md`](MAC_AUTOPILOT.md)**
 and use this page for what is special about 6.1.0.
 
-- Version: `6.1.0+51` in `pubspec.yaml`. iOS takes both numbers from there. If
+- **Update, 30 Dec 2026:** master is now `6.1.1+52`. The only change to the app is
+  the bottom bar (a pill behind the icon, all words one size). Release that on
+  iOS and read "6.1.0" below as 6.1.1; the store text and notes still fit. Store
+  images taken before this show the old bar.
+- Version: `6.1.1+52` in `pubspec.yaml`. iOS takes both numbers from there. If
   App Store Connect already has build 51, raise only the number after `+`.
 - App: `com.pranta.theaccountant`, App Store id 6794265000.
 - Android 6.1.0 (build 51) was sent to Google for review on 2026-12-30, and the

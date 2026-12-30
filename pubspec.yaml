@@ -3,7 +3,7 @@ description: "A personal finance management application with a focus on privacy,
 
 publish_to: 'none'
 
-version: 6.1.0+51
+version: 6.1.1+52
 
 environment:
   sdk: ^3.12.0
