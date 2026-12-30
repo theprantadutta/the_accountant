@@ -58,8 +58,9 @@ class SunriseAddAction {
 
 /// The five-slot tab bar: two tabs, the Add button, two tabs.
 ///
-/// A pill floating over the page, with one highlight that glides to the
-/// chosen tab. The page changes on the tap; the motion runs alongside it.
+/// A pill floating over the page. The chosen tab's icon sits in a smaller pill
+/// of the same shape, which glides from tab to tab with the words left clear
+/// below it. The page changes on the tap; the motion runs alongside it.
 class SunriseTabBar extends StatelessWidget {
   const SunriseTabBar({
     super.key,
@@ -86,6 +87,51 @@ class SunriseTabBar extends StatelessWidget {
 
   static const double _height = 64;
   static const double _side = 14;
+
+  /// Between the bar's ends and its first and last tab.
+  static const double _ends = 8;
+
+  /// Add needs less room than a tab, and the words need all they can get.
+  static const double _addSlot = 60;
+
+  /// The highlight, and the space each icon sits in.
+  static const Size _pill = Size(56, 30);
+  static const double _pillTop = 8;
+  static const double _labelGap = 3;
+
+  /// Clear space either side of a word.
+  static const double _labelPad = 3;
+
+  /// The smallest the words are set to make the longest one fit. A word too
+  /// long even for that shrinks by itself.
+  static const double _minLabelSize = 9.5;
+
+  /// One size for all four words, so that a long one does not look like a
+  /// smaller tab than its neighbours.
+  double _labelSize(BuildContext context, double slot) {
+    final full = SunriseType.tabLabel.fontSize!;
+    var widest = 0.0;
+    for (final item in items) {
+      final painter = TextPainter(
+        // As wide as it gets, so nothing changes size on being chosen.
+        text: TextSpan(
+          text: item.label,
+          style: SunriseType.tabLabel.copyWith(
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0,
+          ),
+        ),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      widest = math.max(widest, painter.width);
+      painter.dispose();
+    }
+    final room = slot - _labelPad * 2;
+    if (widest <= room) return full;
+    return math.max(_minLabelSize, full * room / widest);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -135,10 +181,12 @@ class SunriseTabBar extends StatelessWidget {
                 height: _height,
                 child: LayoutBuilder(
                   builder: (context, box) {
-                    final slot = (box.maxWidth - 12) / 5;
-                    final at = currentIndex < 2
-                        ? currentIndex
-                        : currentIndex + 1;
+                    final slot = (box.maxWidth - _ends * 2 - _addSlot) / 4;
+                    final size = _labelSize(context, slot);
+                    final at =
+                        _ends +
+                        slot * currentIndex +
+                        (currentIndex < 2 ? 0 : _addSlot);
                     return Stack(
                       children: [
                         AnimatedPositionedDirectional(
@@ -148,24 +196,30 @@ class SunriseTabBar extends StatelessWidget {
                             const Duration(milliseconds: 340),
                           ),
                           curve: SunriseMotion.emphasized,
-                          start: 6 + slot * at,
-                          width: slot,
-                          top: 6,
-                          bottom: 6,
+                          start: at + (slot - _pill.width) / 2,
+                          width: _pill.width,
+                          top: _pillTop,
+                          height: _pill.height,
                           child: DecoratedBox(
                             decoration: BoxDecoration(
                               color: c.tintPeach,
-                              borderRadius: BorderRadius.circular(22),
+                              borderRadius: BorderRadius.circular(
+                                _pill.height / 2,
+                              ),
                             ),
                           ),
                         ),
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: _ends,
+                          ),
                           child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              _tab(context, 0),
-                              _tab(context, 1),
-                              Expanded(
+                              _tab(context, 0, size),
+                              _tab(context, 1, size),
+                              SizedBox(
+                                width: _addSlot,
                                 child: _AddButton(
                                   key: addKey,
                                   onTap: onAdd,
@@ -173,8 +227,8 @@ class SunriseTabBar extends StatelessWidget {
                                   actions: addActions,
                                 ),
                               ),
-                              _tab(context, 2),
-                              _tab(context, 3),
+                              _tab(context, 2, size),
+                              _tab(context, 3, size),
                             ],
                           ),
                         ),
@@ -190,7 +244,7 @@ class SunriseTabBar extends StatelessWidget {
     );
   }
 
-  Widget _tab(BuildContext context, int i) {
+  Widget _tab(BuildContext context, int i, double labelSize) {
     final c = context.sunrise;
     final item = items[i];
     final active = i == currentIndex;
@@ -208,56 +262,66 @@ class SunriseTabBar extends StatelessWidget {
           },
           scale: .92,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(end: active ? 1 : 0),
-                    duration: SunriseMotion.of(
-                      context,
-                      const Duration(milliseconds: 340),
-                    ),
-                    builder: (_, t, _) => _moved(
-                      item.motion,
-                      t,
-                      active,
-                      Icon(item.icon, size: 24, color: color, fill: t),
-                    ),
-                  ),
-                  if (item.badge)
-                    PositionedDirectional(
-                      top: 0,
-                      end: -2,
-                      child: Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: c.negative,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: c.base, width: 1.5),
+              const SizedBox(height: _pillTop),
+              SizedBox(
+                height: _pill.height,
+                child: Center(
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(end: active ? 1 : 0),
+                        duration: SunriseMotion.of(
+                          context,
+                          const Duration(milliseconds: 340),
+                        ),
+                        builder: (_, t, _) => _moved(
+                          item.motion,
+                          t,
+                          active,
+                          Icon(item.icon, size: 24, color: color, fill: t),
                         ),
                       ),
-                    ),
-                ],
+                      if (item.badge)
+                        PositionedDirectional(
+                          top: 0,
+                          end: -2,
+                          child: Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: c.negative,
+                              shape: BoxShape.circle,
+                              border: Border.all(color: c.base, width: 1.5),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
               ),
-              const SizedBox(height: 2),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                // Shrinks rather than cuts: some languages' words are long.
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    item.label,
-                    maxLines: 1,
-                    style: SunriseType.tabLabel.copyWith(
-                      color: color,
-                      fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+              const SizedBox(height: _labelGap),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: _labelPad),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.topCenter,
+                    child: Text(
+                      item.label,
+                      maxLines: 1,
+                      style: SunriseType.tabLabel.copyWith(
+                        color: color,
+                        fontSize: labelSize,
+                        letterSpacing: 0,
+                        fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),
               ),
+              const SizedBox(height: 7),
             ],
           ),
         ),

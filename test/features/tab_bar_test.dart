@@ -90,6 +90,46 @@ void main() {
     expect(to, closeTo(tester.getCenter(find.text('More')).dx, 1));
   });
 
+  testWidgets('the highlight is a pill behind the icon, clear of the word', (
+    tester,
+  ) async {
+    await pump(tester);
+    await tester.tap(find.text('Transactions'));
+    await tester.pumpAndSettle();
+    final pill = find.byKey(const Key('tab_highlight'));
+    final box = tester.widget<DecoratedBox>(
+      find.descendant(of: pill, matching: find.byType(DecoratedBox)),
+    );
+    final size = tester.getSize(pill);
+    expect(
+      (box.decoration as BoxDecoration).borderRadius,
+      BorderRadius.circular(size.height / 2),
+    );
+    expect(
+      tester.getBottomLeft(pill).dy,
+      lessThan(tester.getTopLeft(find.text('Transactions')).dy),
+    );
+    expect(
+      tester.getBottomRight(pill).dx,
+      lessThan(tester.getTopLeft(find.byIcon(Symbols.add_rounded)).dx - 11),
+    );
+  });
+
+  testWidgets('every word is the same size, and none changes when chosen', (
+    tester,
+  ) async {
+    await pump(tester);
+    const words = ['Today', 'Transactions', 'Stats', 'More'];
+    Set<double?> sizes() => {
+      for (final w in words) tester.widget<Text>(find.text(w)).style?.fontSize,
+    };
+    final before = sizes();
+    expect(before, hasLength(1));
+    await tester.tap(find.text('Transactions'));
+    await tester.pumpAndSettle();
+    expect(sizes(), before);
+  });
+
   testWidgets('it sits under the right tab right-to-left', (tester) async {
     await pump(tester, locale: const Locale('fa'));
     final more = find.text(lookupL10n(const Locale('fa')).navMore);
