@@ -135,6 +135,9 @@ every language lives in `docs/store_listing/*.json`.
 **On a Mac, for the iOS release:** follow `docs/MAC_AUTOPILOT.md` from top to
 bottom; `docs/IOS_RELEASE_6.1.0.md` has what is special about this version.
 
+**Filling the Play listing in every language:** `tool/store/play_pack.py`, then
+`tool/store/play_listing.js` (steps at its top).
+
 **Keywords:** `tool/store/keywords.py` and `docs/store_listing/KEYWORDS.md`.
 **Adding a language:** `tool/l10n/README.md`.
 

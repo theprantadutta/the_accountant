@@ -1,6 +1,6 @@
 # iOS release 6.1.0: notes for the Mac session
 
-Written on Windows on 2026-12-29. **None of the iOS work since 5.2.1 (build 43)
+Written on Windows, last updated 2026-12-30. **None of the iOS work since 5.2.1 (build 43)
 has been built or run on a Mac**, so test before trusting it.
 
 **To do the whole release without help, follow [`MAC_AUTOPILOT.md`](MAC_AUTOPILOT.md)**
@@ -13,6 +13,21 @@ and use this page for what is special about 6.1.0.
   backend it needs (AI answers in 15 languages) is already live.
 - iPhone users come from 5.2.1 or earlier, so they get 6.0.0 and 6.1.0 together.
 
+## Where everything stands (2026-12-30)
+
+| Part | State |
+|---|---|
+| Code, 6.1.0+51 | On master. 2,196 tests pass and `dart analyze` is clean, on Windows |
+| Google Play | In review: full rollout, notes, text and pictures in 15 languages. It goes live by itself when approved |
+| Backend and website | Live, nothing to deploy for iOS |
+| Text for the App Store | Ready: `<locale>.json`, `ios_keywords.json`, `release_notes_6.1.0_ios.txt` |
+| iPhone and iPad pictures | **To do on the Mac.** The seed, words and page design are done and used for Android |
+| iOS build | **To do on the Mac** |
+
+If a bug turns up on the Mac, fix it on master as usual, but tell the owner:
+Android already has build 51, so a fix in shared Dart code also needs a new
+Android build.
+
 ## What is new for iOS
 
 | Change | Where |
@@ -23,6 +38,9 @@ and use this page for what is special about 6.1.0.
 | iOS is told about all 15 languages. This also adds Language to the app's page in iOS Settings, and the App Store page lists them | `CFBundleLocalizations` in `Info.plist` |
 | Floating tab bar, hold + for quick add, tap the open tab to scroll up | `lib/features/dashboard` |
 | Budget alerts once per limit, after a save and in the background | `lib/features/budgets/services/budget_alerts.dart` |
+| Wallets under Net worth and More, Transactions as the second tab again | `lib/features/dashboard`, `lib/features/settings` |
+| Minus and plus signs, clocks and long words right in every language, Arabic and Persian included | `signMark` in `currency_formatter.dart`, `notification_tile.dart` |
+| A long balance stays clear of the sun and moon | `HeroFigure` in `lib/shared/widgets/sunrise/cards.dart` |
 | AI answers in the app's language (the server is live since 2026-12-30) | `finance_context_builder.dart`, backend `AiPrompts.cs` |
 
 ## Steps
@@ -50,6 +68,10 @@ and use this page for what is special about 6.1.0.
 - [ ] Hold + opens the quick-add menu; VoiceOver reads the tabs.
 - [ ] **Arabic and Persian:** the layout is mirrored, arrows point the right way,
       numbers and money read correctly.
+- [ ] **A long balance** (Persian or Indonesian, in the dark) does not touch the moon,
+      on Today and on the monthly summary.
+- [ ] Notification times follow the 24-hour setting, and the time picker is not
+      mirrored in Arabic.
 - [ ] **Thai:** tone marks are not cut off at the top of titles and buttons.
 - [ ] German, Spanish and Italian: no cut-off buttons or tab names.
 - [ ] iOS Settings > The Accountant > Language lists the languages, and changing it
@@ -80,6 +102,13 @@ Files are in `docs/store_listing/`:
 - The description must not name Google Play or Android; Apple rejects that.
 - Read each field back after saving, and check the language selector before typing.
 - Re-check App Privacy against section 3 of the same guide.
+
+## Decided by the owner: do not "fix" these
+
+- A tap on + opens Add straight away. The quick-add menu is on **hold** only.
+- The category picker shows **all** categories, for expenses and income alike.
+- No new gestures, menus or flows without asking first.
+- Never tick or choose an "AI-generated" label for store pictures.
 
 ## Not in this release
 

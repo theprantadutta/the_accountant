@@ -68,5 +68,7 @@ financeiro pessoal", which the Portugal text does not use.
 ## Rules
 - Name 30 characters, short description 80, full 4000.
 - No other app's name, no word lists, no "free" or "best" in the name, nothing untrue.
-- **The texts now say fifteen languages. Paste them only once the version that has
-  them (6.1.0) is being released.** The website's text waits for it too.
+- **The texts say fifteen languages.** On Google Play they were sent with 6.1.0 on
+  30 Dec 2026, and the website has them. On the App Store, paste them only with 6.1.0.
+- **Measure the effect** with `keywords.py rank` no sooner than four weeks after
+  6.1.0 is approved, and leave the wording alone until then.

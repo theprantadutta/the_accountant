@@ -165,8 +165,8 @@ were all set on the 5.2.1 version. For the next version, the same steps are:
 6. **Screenshots:** they must show the violet Alpine design of
    6.0.0. How every image is made, on Windows and on a Mac, is in
    [`SCREENSHOTS.md`](SCREENSHOTS.md).
-   - The Google Play set is in `play_store_screenshots/<locale>/`, ten
-     languages, each with a banner (fifteen once redone for 6.1.0).
+   - The Google Play set is in `play_store_screenshots/<locale>/`,
+     fifteen languages, each with a banner.
    - The iOS set in the repo is still the old orange one until the Mac section of
      that guide has been run.
 7. "Submit for Review": leave it to the user **unless they ask for it in that

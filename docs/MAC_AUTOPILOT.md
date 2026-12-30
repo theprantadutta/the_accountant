@@ -111,6 +111,29 @@ Upload with Xcode Organizer or Transporter. Processing takes a while; do step 7.
 "App Store Connect" in the release notes file. Use the browser; reload and read
 each field back after saving. Close the tab when you are done.
 
+**What filling 15 languages in Play Console taught us** (30 Dec 2026). App Store
+Connect is a different page, so take the method, not the code:
+- **Add the languages first.** Notes and pictures can only go to languages the
+  listing already has.
+- **One picture at a time, waiting for each.** Several at once land in random
+  order. If one hangs, send the same file again.
+- **Check the language selector before writing and again before saving.**
+- **Set text by script** with the field's native value setter, then `input`,
+  `change` and `blur` events. Typing long text by hand loses characters.
+- **Keep the tab in front.** Chrome slows a background tab to a crawl.
+- **The browser tool sends at most 10 MB a call.** `tool/store/play_pack.py`
+  gets round that with packs that the page unpacks. It packs the Play pictures;
+  for iOS, copy the idea with `app_store_screenshots/`.
+- **The page may refuse `eval`** (Trusted Types). Pass the script through the
+  browser's JavaScript tool instead.
+- **Prove it after a reload:** compare every text, picture count, order and
+  language with the files. `verify` in `tool/store/play_listing.js` does this for Play.
+- **Read the full list of changes before sending**, then wait until the site says
+  "in review". On Play the quick checks run first and take up to 13 minutes.
+
+**Is Android approved yet?** Play Console > Publishing overview. "Changes in
+review" means not yet. Only look; nothing there needs doing for iOS.
+
 ### 8. Finish
 - Update "Last full update" in [`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md).
 - `git status` clean and pushed; simulator mode off; shut down the simulators you started.
@@ -121,6 +144,7 @@ each field back after saving. Close the tab when you are done.
 
 | For | Read |
 |---|---|
+| Filling the Play listing by script | top of [`../tool/store/play_listing.js`](../tool/store/play_listing.js) |
 | Android and iOS store pictures | [`SCREENSHOTS.md`](SCREENSHOTS.md) |
 | Promo video | [`store_listing/video/README.md`](store_listing/video/README.md) |
 | Store text rules, privacy forms | [`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md) |
