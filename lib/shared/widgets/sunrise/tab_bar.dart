@@ -85,19 +85,19 @@ class SunriseTabBar extends StatelessWidget {
   final List<SunriseAddAction> addActions;
   final GlobalKey? addKey;
 
-  static const double _height = 64;
+  static const double _height = 70;
   static const double _side = 14;
 
   /// Between the bar's ends and its first and last tab.
   static const double _ends = 8;
 
   /// Add needs less room than a tab, and the words need all they can get.
-  static const double _addSlot = 60;
+  static const double _addSlot = 62;
 
   /// The highlight, and the space each icon sits in.
-  static const Size _pill = Size(56, 30);
-  static const double _pillTop = 8;
-  static const double _labelGap = 3;
+  static const Size _pill = Size(58, 32);
+  static const double _pillTop = 10;
+  static const double _labelGap = 4;
 
   /// Clear space either side of a word.
   static const double _labelPad = 3;
@@ -361,7 +361,7 @@ class SunriseTabBar extends StatelessWidget {
   }
 }
 
-const double _addSize = 48;
+const double _addSize = 52;
 
 class _AddButton extends StatelessWidget {
   const _AddButton({

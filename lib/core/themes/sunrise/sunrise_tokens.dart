@@ -50,7 +50,7 @@ abstract final class SunriseSpace {
   static const double gap = 12;
 
   /// Bottom padding a scrollable needs to clear the floating tab bar.
-  static const double tabBarClearance = 128;
+  static const double tabBarClearance = 134;
 
   /// Widest a phone-shaped column grows on tablets.
   static const double maxContentWidth = 600;

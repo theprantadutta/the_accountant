@@ -6,10 +6,13 @@ has been built or run on a Mac**, so test before trusting it.
 **To do the whole release without help, follow [`MAC_AUTOPILOT.md`](MAC_AUTOPILOT.md)**
 and use this page for what is special about 6.1.0.
 
-- **Update, 30 Dec 2026:** master is now `6.1.1+52`. The only change to the app is
-  the bottom bar (a pill behind the icon, all words one size). Release that on
-  iOS and read "6.1.0" below as 6.1.1; the store text and notes still fit. Store
-  images taken before this show the old bar.
+- **Release 6.1.1, not 6.1.0.** Master is `6.1.1+52`, and 6.1.0 never shipped on iOS.
+  The app's only change since 6.1.0 is the bottom bar: a pill behind the chosen
+  icon, all four words one size, and slightly taller (70, was 64). Wherever this
+  page says 6.1.0, the same steps, store text and `release_notes_6.1.0_ios.txt`
+  are right for 6.1.1.
+- **Take the iPhone and iPad pictures from 6.1.1.** The Android store pictures
+  still show the older bar.
 - Version: `6.1.1+52` in `pubspec.yaml`. iOS takes both numbers from there. If
   App Store Connect already has build 51, raise only the number after `+`.
 - App: `com.pranta.theaccountant`, App Store id 6794265000.
@@ -21,7 +24,7 @@ and use this page for what is special about 6.1.0.
 
 | Part | State |
 |---|---|
-| Code, 6.1.0+51 | On master. 2,196 tests pass and `dart analyze` is clean, on Windows |
+| Code, 6.1.1+52 | On master. All tests pass and `dart analyze` is clean, on Windows |
 | Google Play | In review: full rollout, notes, text and pictures in 15 languages. It goes live by itself when approved |
 | Backend and website | Live, nothing to deploy for iOS |
 | Text for the App Store | Ready: `<locale>.json`, `ios_keywords.json`, `release_notes_6.1.0_ios.txt` |
@@ -70,6 +73,8 @@ Android build.
 - [ ] The tab bar clears the home indicator, and the last row of every tab can be
       scrolled above it. Try a small iPhone, a large one and an iPad, both ways up.
 - [ ] Hold + opens the quick-add menu; VoiceOver reads the tabs.
+- [ ] Tab bar (new in 6.1.1): the pill glides behind the icon on each tab, "Transactions"
+      is as big as the other words, and nothing is cut off with larger text.
 - [ ] **Arabic and Persian:** the layout is mirrored, arrows point the right way,
       numbers and money read correctly.
 - [ ] **A long balance** (Persian or Indonesian, in the dark) does not touch the moon,
