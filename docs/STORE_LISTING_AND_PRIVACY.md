@@ -124,6 +124,8 @@ the pictures and previews. The steps are at the top of each file. What it taught
   Leaving early loses the change without a word.
 - Languages without pictures of their own show English ones, greyed, under
   "Using Existing Assets". The page's "0 of 10" is the honest count.
+- **A picture can break on the way and still be counted**: a red box where it
+  should be. `list()` says BROKEN; put that language up again.
 - The browser tool refuses hard links and takes 10 MB a call, all files together.
 
 **Age rating: 13+** since 30 Dec 2026. The answers alone give 4+, but our Terms

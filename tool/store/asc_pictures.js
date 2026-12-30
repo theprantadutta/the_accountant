@@ -44,6 +44,8 @@
   // show as well, but the page does not count it.
   const own = () => [...panel().parentElement.innerText.matchAll(/(\d+) of \d+ (App Previews?|App Screenshots?|Header Asset|Search Results Asset)/g)]
     .reduce((sum, m) => sum + +m[1], 0);
+  // An upload that broke on the way is counted too, as a red box without a picture.
+  const broken = () => [...panel().querySelectorAll('[data-testid^="asset-"]')].filter((e) => !e.querySelector('img')).length;
   const busy = () => /Uploading|Processing(\.\.\.|…)|Preparing/.test(panel().parentElement.innerText) ||
     !!panel().querySelector('[role=progressbar]');
   const until = async (ok, what, ms) => {
@@ -90,6 +92,7 @@
       const told = [...document.querySelectorAll('[role=dialog]')].filter(seen).pop();
       if (/Screenshots, and Localizations/.test(told?.innerText)) buttons(told).find((x) => x.innerText.trim() === 'OK').click();
     }
+    await until(() => !broken(), 'a picture that broke on the way', 120000);
   };
   w.place = (kind, languages = Object.keys(w.MENU)) => {
     w.now = 'running';
@@ -123,7 +126,8 @@
       for (const l of languages) {
         await w.choose(l);
         await open(kind);
-        w.steps.push(`${l} ${own()}: ` + [...panel().querySelectorAll('[data-testid^="asset-"]')].map((e) => (e.querySelector('[aria-label]')?.getAttribute('aria-label') || '?')
+        for (let i = 0; i < 20 && broken(); i++) await wait(500);
+        w.steps.push(`${l} ${own()}${broken() ? `, ${broken()} BROKEN` : ''}: ` + [...panel().querySelectorAll('[data-testid^="asset-"]')].map((e) => (e.querySelector('[aria-label]')?.getAttribute('aria-label') || '?')
           .replace(/^(App )?(Screenshot|Preview) /, '').replace(/\.\w+$/, '')).join(','));
       }
       w.now = 'finished';
