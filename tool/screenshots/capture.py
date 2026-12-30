@@ -10,9 +10,11 @@ Raw captures land in build/screenshots/<kind>/<language>/<scene>.png, which
 render.py turns into the store images. See docs/SCREENSHOTS.md.
 """
 import argparse
+import datetime
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import time
@@ -69,6 +71,11 @@ def build(platform):
     else:
         run(FLUTTER, "build", "ios", "--simulator", "--debug", *common,
             cwd=ROOT, env=env)
+        # Kept aside: any other simulator build would overwrite it.
+        OUT.mkdir(parents=True, exist_ok=True)
+        shutil.rmtree(OUT / "Runner.app", ignore_errors=True)
+        shutil.copytree(ROOT / "build/ios/iphonesimulator/Runner.app",
+                        OUT / "Runner.app", symlinks=True)
 
 
 class Android:
@@ -124,9 +131,10 @@ class Android:
 class Simulator:
     """An iPhone or iPad simulator. It shares this Mac's own network."""
 
-    def __init__(self, name, _kind):
+    def __init__(self, name, kind):
         self.name = name
-        self.port = PORT
+        # They share this Mac's network, so an iPad listens beside an iPhone.
+        self.port = PORT + (kind == "ipad")
 
     def simctl(self, *args):
         return run("xcrun", "simctl", *args, capture_output=True)
@@ -134,16 +142,24 @@ class Simulator:
     def start(self):
         subprocess.run(["xcrun", "simctl", "boot", self.name], capture_output=True)
         self.simctl("bootstatus", self.name, "-b")
-        # The real hour, so it agrees with "Good afternoon".
-        clock = f"{time.localtime().tm_hour % 12 or 12}:41"
+        # The app believes it is 10:41 on the 22nd: a month lived in, a morning.
+        now = datetime.datetime.now()
+        staged = now.replace(day=22, hour=10, minute=41, second=0)
+        shim = OUT / "clock.dylib"
+        run("xcrun", "--sdk", "iphonesimulator", "clang", "-dynamiclib",
+            "-target", "arm64-apple-ios15.0-simulator", HERE / "clock.c", "-o", shim)
+        # A whole date, not only the hour: an iPad shows the day as well.
+        clock = staged.astimezone().isoformat(timespec="milliseconds")
         self.simctl("status_bar", self.name, "override", "--time", clock,
-                    "--batteryState", "charged", "--batteryLevel", "100",
+                    "--batteryState", "discharging", "--batteryLevel", "100",
                     "--wifiBars", "3", "--cellularBars", "4",
                     "--operatorName", "")
-        self.simctl("install", self.name, str(ROOT / "build/ios/iphonesimulator/Runner.app"))
+        self.simctl("install", self.name, str(OUT / "Runner.app"))
         subprocess.run(["xcrun", "simctl", "terminate", self.name, IOS_ID],
                        capture_output=True)
-        self.simctl("launch", self.name, IOS_ID)
+        run("xcrun", "simctl", "launch", self.name, IOS_ID, capture_output=True,
+            env=dict(os.environ, SIMCTL_CHILD_DYLD_INSERT_LIBRARIES=str(shim),
+                     SIMCTL_CHILD_SCREENSHOTS_CLOCK_SHIFT=str(int((staged - now).total_seconds()))))
 
     def capture(self, path):
         self.simctl("io", self.name, "screenshot", "--type=png", str(path))

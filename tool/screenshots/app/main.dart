@@ -15,6 +15,7 @@ library;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:drift/native.dart';
 import 'package:flutter/gestures.dart';
@@ -59,7 +60,15 @@ import 'package:the_accountant/shared/widgets/main_navigation_container.dart';
 import 'seed.dart';
 import 'status_bar.dart';
 
-const port = 8917;
+/// An iPad has its own, so it can work beside an iPhone: simulators share the
+/// Mac's network. (iOS shows an app no environment to pick one by.)
+int get port {
+  if (!Platform.isIOS) return 8917;
+  final display = PlatformDispatcher.instance.displays.first;
+  return display.size.shortestSide / display.devicePixelRatio > 600
+      ? 8918
+      : 8917;
+}
 
 final _stage = GlobalKey<_StageState>();
 
@@ -83,6 +92,8 @@ void main() {
 }
 
 Future<void> _serve() async {
+  // The screen's size is known once something has been drawn.
+  await WidgetsBinding.instance.endOfFrame;
   final server = await HttpServer.bind(InternetAddress.loopbackIPv4, port);
   debugPrint('screenshots: ready on $port');
   await for (final request in server) {
@@ -593,7 +604,14 @@ class _StageState extends State<_Stage> {
             child: child ?? const SizedBox.shrink(),
           ),
         );
-        if (!Platform.isAndroid) return page;
+        if (!Platform.isAndroid) {
+          return Stack(
+            children: [
+              Positioned.fill(child: page),
+              Positioned.fill(child: _Finger(at: _finger)),
+            ],
+          );
+        }
         final view = View.of(context);
         _insets ??= EdgeInsets.only(
           top: view.viewPadding.top > 0

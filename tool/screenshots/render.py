@@ -1,12 +1,13 @@
 """Turns raw captures into the store images.
 
     python tool/screenshots/render.py phone tablet feature
-    python3 tool/screenshots/render.py iphone ipad
+    python3 tool/screenshots/render.py iphone ipad header search
 
 Reads build/screenshots/<kind>/<language>/ (see capture.py) and writes
   play_store_screenshots/<locale>/phone|tablet/01-overview.jpg ...
   play_store_screenshots/<locale>/feature-graphic.png
   app_store_screenshots/<locale>/iphone|ipad/01-overview.jpg ...
+  app_store_screenshots/<locale>/product-page-header.png, search-results.jpg
 and the plain English captures the README shows, in screenshots/ and so on.
 Needs Pillow and Google Chrome, and the internet once, for the fonts.
 """
@@ -138,9 +139,42 @@ def feature(language):
     ), ROOT / "play_store_screenshots" / content["play"] / "feature-graphic.png"
 
 
+def creative(kind, language):
+    """Apple's product page header (21:9) and search results picture (3:2).
+
+    Everything that matters stays in the safe area of Apple's templates, the
+    middle: the rest is cropped differently on every device.
+    """
+    content = json.loads((HERE / "locales" / f"{language}.json").read_text("utf8"))
+    raw = RAW / "iphone" / language
+    header = kind == "header"
+    width, height = (3840, 1646) if header else (3840, 2560)
+    u = width / 100
+    # Safe area: x, y, width, height.
+    x, y, w, h = (1097, 493, 1646, 661) if header else (836, 765, 2168, 1030)
+    phone = lambda name, wide, left, top, turn: dict(
+        image=(raw / f"{name}.png").as_uri(), imageWidth=1206, width=wide, x=left, y=top,
+        bezel=.02 * wide, radius=.15 * wide, turn=turn)
+    if header:
+        devices = [phone("stats", 15, 8, 9, -8), phone("home", 15, 77, 9, 8)]
+    else:
+        devices = [phone("stats", 19, 21.5, 39, -7), phone("budgets", 19, 59.5, 39, 7), phone("home", 22, 39, 36.5, 0)]
+    return dict(
+        width=width, height=height, index=2, look="violet", snow=False,
+        sun=(.655, .2) if header else (.8, .15), sunSize=3.4 if header else 4.6, land=.5 if header else .4,
+        latin=language in LATIN, dir="rtl" if language in RTL else "ltr",
+        headSize=5.4 if header else 6.4, subSize=1, wordsWidth=w / u,
+        wordsStyle=f"left:{x}px;right:auto;width:{w}px;top:{y}px;height:{h}px;padding:0;display:flex;"
+                   f"flex-direction:column;align-items:center;justify-content:{'center' if header else 'flex-start'}",
+        icon=(ROOT / "assets/launcher/app-icon-1024.png").as_uri() if header else None, iconSize=3.6,
+        top=content["feature"]["top"], accent=content["feature"]["accent"], sub="",
+        devices=devices,
+    ), folder("iphone", content).parent / ("product-page-header.png" if header else "search-results.jpg")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("kinds", nargs="+", choices=[*KINDS, "feature"])
+    p.add_argument("kinds", nargs="+", choices=[*KINDS, "feature", "header", "search"])
     p.add_argument("--languages", nargs="+")
     a = p.parse_args()
     if not CHROME:
@@ -149,8 +183,10 @@ def main():
     jobs = []
     for kind in a.kinds:
         for language in languages:
-            jobs += [feature(language)] if kind == "feature" else list(pages(kind, language))
-        if kind != "feature" and "en" in languages:
+            jobs += ([feature(language)] if kind == "feature" else
+                     [creative(kind, language)] if kind in ("header", "search") else
+                     list(pages(kind, language)))
+        if kind in KINDS and "en" in languages:
             kept = ROOT / RAW_FOLDERS[kind]
             kept.mkdir(exist_ok=True)
             for old in kept.glob("*.png"):

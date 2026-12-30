@@ -85,7 +85,7 @@ if (S.look === 'night') {
   }
 }
 {
-  const sx = W * S.sun[0], sy = H * S.sun[1], r = 8 * u;
+  const sx = W * S.sun[0], sy = H * S.sun[1], r = (S.sunSize || 8) * u;
   art += `<circle cx="${sx}" cy="${sy}" r="${r * 3.4}" fill="url(#glow)"/>`;
   art += S.look === 'night'
     ? `<path d="M${sx - r * .2} ${sy - r}a${r} ${r} 0 1 0 ${r * 1.15} ${r * 1.3}a${r * .85} ${r * .85} 0 0 1 ${-r * 1.15} ${-r * 1.3}z" fill="${L.sun}"/>`
@@ -126,8 +126,8 @@ const words = document.createElement('div');
 words.className = 'words';
 words.style.cssText = S.wordsStyle || `top:${S.textTop * u}px`;
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-words.innerHTML = `<h1><span>${esc(S.top)}</span><span class="accent">${esc(S.accent)}</span></h1><p>${esc(S.sub)}</p>`;
-if (S.icon) words.insertAdjacentHTML('afterbegin', `<img src="${S.icon}" style="width:${6.4 * u}px;display:block;margin-bottom:${2.4 * u}px">`);
+words.innerHTML = `<h1><span>${esc(S.top)}</span><span class="accent">${esc(S.accent)}</span></h1>${S.sub ? `<p>${esc(S.sub)}</p>` : ''}`;
+if (S.icon) words.insertAdjacentHTML('afterbegin', `<img src="${S.icon}" style="width:${(S.iconSize || 6.4) * u}px;display:block;margin-bottom:${(S.iconSize || 6.4) * .3 * u}px">`);
 shot.append(words);
 
 // ---- The devices.
@@ -153,7 +153,7 @@ for (const d of S.devices) {
 document.fonts.ready.then(async () => {
   await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
   const h1 = words.querySelector('h1'), p = words.querySelector('p');
-  p.style.fontSize = S.subSize * u + 'px';
+  if (p) p.style.fontSize = S.subSize * u + 'px';
   const room = (S.wordsWidth || 90) * u;
   let size = S.headSize * u;
   h1.style.fontSize = size + 'px';
