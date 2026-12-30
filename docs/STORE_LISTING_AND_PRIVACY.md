@@ -4,7 +4,7 @@ Instructions for a future Claude Code session (usually on the Mac, where the
 iOS release is built). Read this before touching Google Play Console or
 App Store Connect.
 
-Last full update: Google Play **30 Dec 2026** (all 15 languages, text and images, live with 6.1.0; 6.1.1 changed only the release notes). App Store: **4 Nov 2026** (iOS 5.2.1 build 43 prepared; iOS live version was 4.2.0).
+Last full update: Google Play **30 Dec 2026** (all 15 languages, text and images, live with 6.1.0; 6.1.1 changed only the release notes). App Store: **30 Dec 2026** (6.1.1 build 52 sent for review: twelve languages, text, pictures and previews; 5.2.6 was live).
 
 ---
 

@@ -31,7 +31,7 @@ and use this page for what is special about 6.1.0.
 | Website | New design and iPhone pictures are on master in the backend repo. Shows once the owner deploys, see [`WEBSITE_REFRESH.md`](WEBSITE_REFRESH.md) |
 | Text for the App Store | In App Store Connect on 6.1.1, twelve languages |
 | iPhone and iPad pictures, previews, header, search picture | The same, in `app_store_screenshots/` |
-| iOS build | 6.1.1 (52), uploaded by the owner |
+| iOS build | 6.1.1 (52), uploaded by the owner, sent for review on 2026-12-30. Goes live by itself when approved |
 
 If a bug turns up on the Mac, fix it on master as usual, but tell the owner:
 Android already has build 52, so a fix in shared Dart code also needs a new
