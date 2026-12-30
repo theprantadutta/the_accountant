@@ -9,6 +9,8 @@ and use this page for what is special about 6.1.0.
 - Version: `6.1.0+51` in `pubspec.yaml`. iOS takes both numbers from there. If
   App Store Connect already has build 51, raise only the number after `+`.
 - App: `com.pranta.theaccountant`, App Store id 6794265000.
+- Android 6.1.0 (build 51) was sent to Google for review on 2026-12-30, and the
+  backend it needs (AI answers in 15 languages) is already live.
 - iPhone users come from 5.2.1 or earlier, so they get 6.0.0 and 6.1.0 together.
 
 ## What is new for iOS
@@ -21,7 +23,7 @@ and use this page for what is special about 6.1.0.
 | iOS is told about all 15 languages. This also adds Language to the app's page in iOS Settings, and the App Store page lists them | `CFBundleLocalizations` in `Info.plist` |
 | Floating tab bar, hold + for quick add, tap the open tab to scroll up | `lib/features/dashboard` |
 | Budget alerts once per limit, after a save and in the background | `lib/features/budgets/services/budget_alerts.dart` |
-| AI answers in the app's language (the server must be deployed too) | `finance_context_builder.dart`, backend `AiPrompts.cs` |
+| AI answers in the app's language (the server is live since 2026-12-30) | `finance_context_builder.dart`, backend `AiPrompts.cs` |
 
 ## Steps
 

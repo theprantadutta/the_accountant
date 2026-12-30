@@ -4,7 +4,7 @@ Instructions for a future Claude Code session (usually on the Mac, where the
 iOS release is built). Read this before touching Google Play Console or
 App Store Connect.
 
-Last full update: Google Play **26 Dec 2026** (all 10 languages, new text and violet images, going live with 6.0.0). App Store: **4 Nov 2026** (iOS 5.2.1 build 43 prepared; iOS live version was 4.2.0).
+Last full update: Google Play **30 Dec 2026** (all 15 languages, text and images, sent for review with 6.1.0). App Store: **4 Nov 2026** (iOS 5.2.1 build 43 prepared; iOS live version was 4.2.0).
 
 ---
 
@@ -22,8 +22,8 @@ Locales: `en`, `bn-BD`, `hi-IN`, `de-DE`, `fr-FR`, `pt-PT`, `ms`, `fa`, `sw`, `a
 and from 6.1.0 `ar`, `es-ES`, `id`, `it-IT`, `th`. Why these words: `store_listing/KEYWORDS.md`.
 These are the same languages the app ships in (`lib/l10n/app_*.arb`).
 
-**Waiting for 6.1.0:** the text in the repo is newer than Google Play's and says
-fifteen languages. Put it live only with 6.1.0. For iOS, start at
+**App Store still behind:** Google Play has the fifteen-language text and pictures.
+The App Store has the 5.2.1 ones until the Mac session is done. Start at
 [`IOS_RELEASE_6.1.0.md`](IOS_RELEASE_6.1.0.md).
 
 **Rule:** edit the JSON first, then copy it into the consoles. Never edit only
@@ -52,7 +52,18 @@ changing the text, check each claim against the code:
 
 App: *The Accountant: Money Manager*. Developer id `7767660740826235740`, app id `4974858725143724828`.
 
-**Store listing:** Grow users → Store presence → Main store listing.
+**The whole listing by script (the quick way):** `tool/store/play_pack.py` packs
+the text and pictures, `tool/store/play_listing.js` fills, saves and then checks
+every language in the open page. The steps are at the top of the `.js` file.
+About 2 minutes a language. The upload used the same code before it was tidied
+into this file; only its checking half has been run in this form, so watch the
+first language.
+
+**A new language:** language chip → **Manage languages** → tick → **Apply**. Do
+this *before* the release notes: a release only takes notes for languages the
+listing has.
+
+**Store listing by hand:** Grow users → Store presence → Main store listing.
 1. Use the language chip at the top, or **Next language**, to switch locale.
 2. Paste the title, short and full text for each locale.
 3. Click **Save as draft** after each language.
@@ -95,8 +106,9 @@ Not declared, on purpose:
 - **Photos:** receipt OCR runs on-device with ML Kit (`lib/features/ai/services/ocr_service.dart`).
 - **Audio:** voice entry uses the platform speech recognizer.
 
-Clicking **Save** puts the change into *Publishing overview*. The user sends
-everything for review themselves. **Never press "Send for review".**
+Clicking **Save** puts the change into *Publishing overview*. Press **Submit
+changes for review** only when the owner asks for it in that session, and read
+the list of changes first.
 
 **Releases:** Production track. Bump `version:` in `pubspec.yaml` (minor bump
 plus build number), then run `flutter build appbundle --release`. The AAB is
