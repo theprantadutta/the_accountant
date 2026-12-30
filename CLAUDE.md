@@ -135,6 +135,9 @@ every language lives in `docs/store_listing/*.json`.
 **On a Mac, for the iOS release:** follow `docs/MAC_AUTOPILOT.md` from top to
 bottom; `docs/IOS_RELEASE_6.1.0.md` has what is special about this version.
 
+**Website** (theaccountant.pranta.dev, in the backend repo): `docs/WEBSITE_REFRESH.md`
+has the pending redesign with iPhone pictures.
+
 **Filling the Play listing in every language:** `tool/store/play_pack.py`, then
 `tool/store/play_listing.js` (steps at its top).
 

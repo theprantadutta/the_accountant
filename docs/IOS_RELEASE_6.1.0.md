@@ -16,8 +16,9 @@ and use this page for what is special about 6.1.0.
 - Version: `6.1.1+52` in `pubspec.yaml`. iOS takes both numbers from there. If
   App Store Connect already has build 51, raise only the number after `+`.
 - App: `com.pranta.theaccountant`, App Store id 6794265000.
-- Android 6.1.0 (build 51) was sent to Google for review on 2026-12-30, and the
-  backend it needs (AI answers in 15 languages) is already live.
+- Android 6.1.0 (build 51) has been live since 2026-12-30. 6.1.1 (build 52) was sent
+  for review the same day. The backend they need (AI answers in 15 languages) is
+  already live.
 - iPhone users come from 5.2.1 or earlier, so they get 6.0.0 and 6.1.0 together.
 
 ## Where everything stands (2026-12-30)
@@ -25,14 +26,15 @@ and use this page for what is special about 6.1.0.
 | Part | State |
 |---|---|
 | Code, 6.1.1+52 | On master. All tests pass and `dart analyze` is clean, on Windows |
-| Google Play | In review: full rollout, notes, text and pictures in 15 languages. It goes live by itself when approved |
-| Backend and website | Live, nothing to deploy for iOS |
+| Google Play | 6.1.0 is live with text and pictures in 15 languages. 6.1.1 is in review and goes live by itself when approved |
+| Backend | Live, nothing to deploy for iOS |
+| Website | **To do on the Mac:** new design and iPhone pictures, see [`WEBSITE_REFRESH.md`](WEBSITE_REFRESH.md) |
 | Text for the App Store | Ready: `<locale>.json`, `ios_keywords.json`, `release_notes_6.1.0_ios.txt` |
 | iPhone and iPad pictures | **To do on the Mac.** The seed, words and page design are done and used for Android |
 | iOS build | **To do on the Mac** |
 
 If a bug turns up on the Mac, fix it on master as usual, but tell the owner:
-Android already has build 51, so a fix in shared Dart code also needs a new
+Android already has build 52, so a fix in shared Dart code also needs a new
 Android build.
 
 ## What is new for iOS

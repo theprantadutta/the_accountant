@@ -134,7 +134,12 @@ Connect is a different page, so take the method, not the code:
 **Is Android approved yet?** Play Console > Publishing overview. "Changes in
 review" means not yet. Only look; nothing there needs doing for iOS.
 
-### 8. Finish
+### 8. The website
+The owner asked for it: the marketing and support pages in the new design, with the
+iPhone pictures from step 3. Follow [`WEBSITE_REFRESH.md`](WEBSITE_REFRESH.md). It
+does not depend on the build, so it can fill the waiting time in step 6.
+
+### 9. Finish
 - Update "Last full update" in [`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md).
 - `git status` clean and pushed; simulator mode off; shut down the simulators you started.
 - Report: the version and build, what is uploaded, what you checked and did not,
@@ -146,6 +151,7 @@ review" means not yet. Only look; nothing there needs doing for iOS.
 |---|---|
 | Filling the Play listing by script | top of [`../tool/store/play_listing.js`](../tool/store/play_listing.js) |
 | Android and iOS store pictures | [`SCREENSHOTS.md`](SCREENSHOTS.md) |
+| Website, marketing and support pages | [`WEBSITE_REFRESH.md`](WEBSITE_REFRESH.md) |
 | Promo video | [`store_listing/video/README.md`](store_listing/video/README.md) |
 | Store text rules, privacy forms | [`STORE_LISTING_AND_PRIVACY.md`](STORE_LISTING_AND_PRIVACY.md) |
 | Another language | [`../tool/l10n/README.md`](../tool/l10n/README.md) |
