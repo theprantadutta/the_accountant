@@ -89,7 +89,7 @@
           t.items.add(w.F[n]);
           input.files = t.files;
           input.dispatchEvent(new Event('change', { bubbles: true }));
-          await until(() => own() > i && !busy(), n, 120000);
+          await until(() => own() > i && !busy(), n, 300000);
           await wait(600);
           // It says once that other sizes and languages borrow these.
           const told = [...document.querySelectorAll('[role=dialog]')].filter(seen).pop();

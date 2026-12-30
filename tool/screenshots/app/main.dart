@@ -332,7 +332,7 @@ class _StageState extends State<_Stage> {
         await _touch(l10n.txnTapToEnterAmount);
         await _settle(650);
         final amount = scaled(_content, add['amount'] as num) / 100;
-        for (final key in '$amount'.split('')) {
+        for (final key in '$amount'.replaceFirst(RegExp(r'\.0$'), '').split('')) {
           await _touch(key);
           await _settle(170);
         }
